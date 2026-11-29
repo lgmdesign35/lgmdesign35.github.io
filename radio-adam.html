@@ -25,8 +25,6 @@ body{font-family:'Quicksand',sans-serif}
 .brand-font{font-family:'Fredoka',sans-serif}
 .tile{display:flex;align-items:center;justify-content:center;font-size:34px;border-radius:16px;flex:none}
 input[type=range]{accent-color:#f59e0b}
-.tgl[aria-pressed="true"]{background:#f59e0b!important;color:#fff!important;border-color:#f59e0b!important}
-.row-playing{background:#fef3c7!important}
 #yt-box iframe{width:100%;height:100%;border-radius:16px}
 </style>
 </head>
@@ -44,14 +42,14 @@ input[type=range]{accent-color:#f59e0b}
     <p class="mt-2 font-semibold" style="color:#78716c">Les podcasts d'Adam et du Père Noël, à écouter en continu.</p>
   </section>
 
-  <!-- Lecteur -->
+  <!-- Lecteur : un seul programme, en continu -->
   <section class="bg-white rounded-3xl shadow-md border border-amber-100 p-5">
     <div class="flex items-center gap-4">
       <div id="now-cover" class="tile w-24 h-24" style="background:linear-gradient(135deg,#fde68a,#fca5a5)">🌟</div>
       <div class="min-w-0 flex-1">
         <p class="text-xs font-bold tracking-wide uppercase" style="color:#b45309">En cours</p>
         <h2 id="now-title" class="brand-font text-xl font-semibold leading-snug truncate">Prêt à écouter</h2>
-        <p id="now-badge" class="text-sm font-bold" style="color:#78716c">Choisis un titre ci-dessous</p>
+        <p id="now-badge" class="text-sm font-bold" style="color:#78716c">Appuie sur lecture et laisse jouer</p>
       </div>
     </div>
 
@@ -61,9 +59,7 @@ input[type=range]{accent-color:#f59e0b}
     </div>
 
     <div class="flex items-center justify-center gap-4 mt-5">
-      <button id="btn-prev" aria-label="Titre précédent" class="w-12 h-12 rounded-full bg-white border-2 border-amber-200 text-2xl font-bold" style="color:#92400e">⏮</button>
       <button id="btn-play" aria-label="Lecture ou pause" class="w-20 h-20 rounded-full text-white text-4xl shadow-lg" style="background:#f59e0b">▶</button>
-      <button id="btn-next" aria-label="Titre suivant" class="w-12 h-12 rounded-full bg-white border-2 border-amber-200 text-2xl font-bold" style="color:#92400e">⏭</button>
     </div>
 
     <div id="bar" class="h-3 rounded-full mt-5 cursor-pointer" style="background:#fde68a">
@@ -73,32 +69,18 @@ input[type=range]{accent-color:#f59e0b}
       <span id="t-cur">0:00</span><span id="t-tot">0:00</span>
     </div>
 
-    <div class="flex items-center justify-between gap-3 mt-4 flex-wrap">
-      <div class="flex items-center gap-2">
-        <span class="text-lg">🔊</span>
-        <input id="vol" type="range" min="0" max="1" step="0.05" value="1" class="w-28" aria-label="Volume">
-      </div>
-      <div class="flex gap-2">
-        <button id="btn-shuffle" class="tgl font-bold text-sm rounded-full border-2 border-amber-200 bg-white px-3 py-2" style="color:#92400e" aria-pressed="false">🔀 Aléatoire</button>
-        <button id="btn-loop" class="tgl font-bold text-sm rounded-full border-2 border-amber-200 bg-white px-3 py-2" style="color:#92400e" aria-pressed="false">🔁 Tout répéter</button>
-      </div>
+    <div class="flex items-center gap-2 mt-4">
+      <span class="text-lg">🔊</span>
+      <input id="vol" type="range" min="0" max="1" step="0.05" value="1" class="w-28" aria-label="Volume">
     </div>
     <audio id="player" preload="metadata"></audio>
   </section>
 
-  <!-- Programme du jour -->
+  <!-- Programme du jour : un seul programme -->
   <section class="mt-8">
     <h2 class="brand-font text-2xl font-semibold" style="color:#7c2d12">📻 Programme du jour</h2>
     <p class="font-semibold mt-1" style="color:#78716c">La sélection du <span id="prog-day">—</span> — appuie sur lecture et laisse jouer. <span id="prog-dur"></span></p>
     <button id="btn-prog" class="mt-3 w-full font-bold text-white rounded-full py-3 text-lg shadow" style="background:#ea580c">▶ Écouter le programme</button>
-    <ol id="prog-list" class="mt-4 space-y-2"></ol>
-  </section>
-
-  <!-- Playlist complète -->
-  <section class="mt-8">
-    <h2 class="brand-font text-2xl font-semibold" style="color:#7c2d12">🎶 Toute la playlist</h2>
-    <p class="font-semibold mt-1" style="color:#78716c"><span id="full-count"></span></p>
-    <div id="full-list" class="mt-4 space-y-2"></div>
   </section>
 
   <footer class="text-center mt-10">
@@ -108,20 +90,21 @@ input[type=range]{accent-color:#f59e0b}
 </div>
 
 <script>
-/* Radio Adam — podcasts seulement. La chanson vient de YouTube (lecteur YouTube, pas de copie sur le site). */
+/* Radio Adam — un seul programme en continu. La chanson vient de YouTube (lecteur YouTube, pas de copie sur le site). */
 var TRACKS=[
 {id:'lettre',t:'La lettre d’Adam',k:'Podcast',papa:false,src:'audio/podcast/la-lettre-dadam.mp3',tile:'🎄',bg:'linear-gradient(135deg,#fca5a5,#fde68a)',d:293.25,link:null},
 {id:'adam-intro',t:'Allez, on écoute une chanson !',k:'Adam',papa:false,src:'audio/podcast/adam-intro-chanson.mp3',tile:'⭐',bg:'linear-gradient(135deg,#fde68a,#fca5a5)',d:4.27,link:null},
 {id:'yt-noel',t:'Petit Papa Noël',k:'Chanson · YouTube',papa:false,yt:'TNViwumIf58',tile:'🎵',bg:'linear-gradient(135deg,#fda4af,#fde68a)',d:238,link:'https://www.youtube.com/watch?v=TNViwumIf58'},
 {id:'adam-retour',t:'On est de retour !',k:'Adam',papa:false,src:'audio/podcast/adam-retour-chanson.mp3',tile:'⭐',bg:'linear-gradient(135deg,#fde68a,#fca5a5)',d:6.58,link:null},
-{id:'apresnoel',t:'Après Noël',k:'Podcast',papa:false,src:'audio/podcast/apres-noel.mp3',tile:'❄️',bg:'linear-gradient(135deg,#bfdbfe,#fde68a)',d:265.56,link:null}
+{id:'apresnoel',t:'Après Noël',k:'Podcast',papa:false,src:'audio/podcast/apres-noel.mp3',tile:'❄️',bg:'linear-gradient(135deg,#bfdbfe,#fde68a)',d:265.56,link:null},
+{id:'adam-fin',t:'À lundi prochain !',k:'Adam',papa:false,src:'audio/podcast/adam-fin-lundi.mp3',tile:'⭐',bg:'linear-gradient(135deg,#fde68a,#fca5a5)',d:3.60,link:null}
 ];
-var PROG={0:[0,1,2,3,4],1:[0,1,2,3,4],2:[0,1,2,3,4],3:[0,1,2,3,4],4:[0,1,2,3,4],5:[0,1,2,3,4],6:[0,1,2,3,4]};
+var PROG={0:[0,1,2,3,4,5],1:[0,1,2,3,4,5],2:[0,1,2,3,4,5],3:[0,1,2,3,4,5],4:[0,1,2,3,4,5],5:[0,1,2,3,4,5],6:[0,1,2,3,4,5]};
 var DAYS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
-var FULL=[0,1,2,3,4];
+var FULL=[0,1,2,3,4,5];
 var A=document.getElementById('player');
-var queue=FULL.slice(),qi=-1,shuffle=false,loop=false;
-var YTP=null,ytApiReady=false,ytPending=false,ytDurKnown=false;
+var queue=FULL.slice(),qi=-1;
+var YTP=null,ytApiReady=false,ytPending=false,ytDurKnown=false,pendingSeek=null;
 
 function onYouTubeIframeAPIReady(){
   ytApiReady=true;
@@ -135,7 +118,8 @@ function createYT(){
     playerVars:{rel:0,modestbranding:1,playsinline:1},
     events:{onReady:function(){
       var dur=YTP.getDuration();
-      if(dur&&!ytDurKnown){ytDurKnown=true;tr.d=dur;renderLists();document.getElementById('t-tot').textContent=fmt(dur);}
+      if(dur&&!ytDurKnown){ytDurKnown=true;tr.d=dur;renderProg();document.getElementById('t-tot').textContent=fmt(totalDur());}
+      if(pendingSeek!=null){try{YTP.seekTo(pendingSeek,true);}catch(e){}pendingSeek=null;}
       YTP.playVideo();
     },
     onStateChange:function(e){
@@ -146,53 +130,37 @@ function createYT(){
 }
 function curTrack(){return qi>=0?TRACKS[queue[qi]]:null;}
 function isYT(tr){return tr&&!!tr.yt;}
+function totalDur(){var t=0;FULL.forEach(function(i){t+=TRACKS[i].d;});return t;}
+function globalPos(){
+  var pos=0;
+  for(var j=0;j<qi;j++){pos+=TRACKS[queue[j]].d;}
+  var tr=curTrack();
+  if(!tr)return 0;
+  if(isYT(tr)){if(YTP&&YTP.getCurrentTime){try{pos+=YTP.getCurrentTime();}catch(e){}}}
+  else{pos+=A.currentTime||0;}
+  return pos;
+}
+function updateProgress(){
+  var tot=totalDur();
+  if(tot>0){document.getElementById('fill').style.width=(globalPos()/tot*100)+'%';}
+  document.getElementById('t-cur').textContent=fmt(globalPos());
+}
 
 function fmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
 function mins(s){var m=Math.round(s/60);return 'Environ '+m+' minutes';}
-function coverHTML(tr,cls){if(tr.img){return '<img src="'+tr.img+'" alt="" class="'+cls+'" style="object-fit:cover">';}return '<div class="tile '+cls+'" style="background:'+(tr.bg||'#fde68a')+'">'+(tr.tile||'🎵')+'</div>';}
 function badge(tr){return tr.k+(tr.papa?' · 🎙️ Lu par papa':'');}
 
-function renderLists(){
+function renderProg(){
   var today=new Date().getDay();
   document.getElementById('prog-day').textContent=DAYS[today];
-  var pl=PROG[today],tot=0;pl.forEach(function(i){tot+=TRACKS[i].d;});
-  document.getElementById('prog-dur').textContent='· '+mins(tot)+' · '+pl.length+' titres';
-  var ph=document.getElementById('prog-list');ph.innerHTML='';
-  pl.forEach(function(i,pos){
-    var tr=TRACKS[i],li=document.createElement('li');
-    li.className='row flex items-center gap-3 bg-white rounded-2xl border border-amber-100 p-2 cursor-pointer';
-    li.dataset.q='prog';li.dataset.pos=pos;
-    li.innerHTML='<span class="font-bold w-5 text-center" style="color:#b45309">'+(pos+1)+'</span>'+coverHTML(tr,'w-12 h-12 rounded-xl')+'<span class="flex-1 min-w-0"><span class="block font-bold truncate">'+tr.t+'</span><span class="block text-xs font-bold" style="color:#a8a29e">'+badge(tr)+'</span></span><span class="font-bold text-sm" style="color:#78716c">'+fmt(tr.d)+'</span>';
-    li.onclick=function(){playQueue(pl,pos);};
-    ph.appendChild(li);
-  });
-  var fh=document.getElementById('full-list');fh.innerHTML='';
-  var ftot=0;FULL.forEach(function(i){ftot+=TRACKS[i].d;});
-  document.getElementById('full-count').textContent=FULL.length+' titres · '+mins(ftot);
-  FULL.forEach(function(i,pos){
-    var tr=TRACKS[i],li=document.createElement('div');
-    li.className='row flex items-center gap-3 bg-white rounded-2xl border border-amber-100 p-2 cursor-pointer';
-    li.dataset.q='full';li.dataset.pos=pos;
-    var link=tr.link?'<a href="'+tr.link+'" target="_blank" rel="noopener" class="text-xs font-bold underline shrink-0" style="color:#b45309" onclick="event.stopPropagation()">'+(tr.yt?'Voir sur YouTube →':'Lire le livre →')+'</a>':'';
-    li.innerHTML=coverHTML(tr,'w-14 h-14 rounded-xl')+'<span class="flex-1 min-w-0"><span class="block font-bold truncate">'+tr.t+'</span><span class="block text-xs font-bold" style="color:#a8a29e">'+badge(tr)+'</span></span>'+link+'<span class="font-bold text-sm shrink-0" style="color:#78716c">'+fmt(tr.d)+'</span>';
-    li.onclick=function(){playQueue(FULL,pos);};
-    fh.appendChild(li);
-  });
-}
-function markPlaying(){
-  document.querySelectorAll('.row').forEach(function(r){r.classList.remove('row-playing');});
-  if(qi<0)return;
-  var mode=(queue===PROG[new Date().getDay()])?'prog':'full';
-  var sel=document.querySelector('.row[data-q="'+mode+'"][data-pos="'+qi+'"]');
-  if(sel)sel.classList.add('row-playing');
+  document.getElementById('prog-dur').textContent='· '+mins(totalDur());
+  document.getElementById('t-tot').textContent=fmt(totalDur());
 }
 function loadTrack(){
   var tr=curTrack();
   document.getElementById('now-title').textContent=tr.t;
   document.getElementById('now-badge').textContent=badge(tr);
-  document.getElementById('t-tot').textContent=fmt(tr.d);
-  document.getElementById('t-cur').textContent='0:00';
-  document.getElementById('fill').style.width='0%';
+  document.getElementById('t-tot').textContent=fmt(totalDur());
   var c=document.getElementById('now-cover');
   if(tr.img){c.outerHTML='<img id="now-cover" src="'+tr.img+'" alt="" class="w-24 h-24 rounded-2xl" style="object-fit:cover;flex:none">';}
   else{c.outerHTML='<div id="now-cover" class="tile w-24 h-24" style="background:'+(tr.bg||'#fde68a')+'">'+(tr.tile||'🎵')+'</div>';}
@@ -205,8 +173,14 @@ function loadTrack(){
     document.getElementById('yt-box').classList.add('hidden');
     if(YTP&&YTP.pauseVideo){try{YTP.pauseVideo();}catch(e){}}
     A.src=tr.src;
+    if(pendingSeek!=null){
+      var off=pendingSeek;pendingSeek=null;
+      var onMeta=function(){try{A.currentTime=off;}catch(e){}A.removeEventListener('loadedmetadata',onMeta);};
+      if(A.readyState>=1){try{A.currentTime=off;}catch(e){}}
+      else{A.addEventListener('loadedmetadata',onMeta);}
+    }
   }
-  markPlaying();
+  updateProgress();
 }
 function playQueue(list,pos){
   queue=list.slice();qi=pos;loadTrack();
@@ -217,15 +191,27 @@ function playQueue(list,pos){
 function nextTrack(){
   if(qi<0){playQueue(queue.length?queue:FULL,0);return;}
   if(qi<queue.length-1){qi++;loadTrack();var tr=curTrack();if(!isYT(tr)){A.play();document.getElementById('btn-play').textContent='⏸';}}
-  else if(loop){qi=0;loadTrack();var tr2=curTrack();if(!isYT(tr2)){A.play();document.getElementById('btn-play').textContent='⏸';}}
   else{document.getElementById('btn-play').textContent='▶';}
 }
-function prevTrack(){
-  var tr=curTrack();
-  if(isYT(tr)){
-    if(YTP&&YTP.getCurrentTime&&YTP.getCurrentTime()>3){YTP.seekTo(0,true);return;}
-  }else if(A.currentTime>3){A.currentTime=0;return;}
-  if(qi>0){qi--;loadTrack();var tr2=curTrack();if(!isYT(tr2)){A.play();document.getElementById('btn-play').textContent='⏸';}}
+function seekGlobal(t){
+  var acc=0;
+  for(var i=0;i<FULL.length;i++){
+    var d=TRACKS[FULL[i]].d;
+    if(t<acc+d||i===FULL.length-1){
+      var off=Math.max(0,t-acc);
+      if(i===qi){
+        if(isYT(curTrack())){if(YTP&&YTP.seekTo){try{YTP.seekTo(off,true);}catch(e){}}}
+        else{try{A.currentTime=off;}catch(e){}}
+        updateProgress();
+        return;
+      }
+      queue=FULL.slice();qi=i;pendingSeek=off;loadTrack();
+      var tr=curTrack();
+      if(!isYT(tr)){A.play();document.getElementById('btn-play').textContent='⏸';}
+      return;
+    }
+    acc+=d;
+  }
 }
 document.getElementById('btn-play').onclick=function(){
   if(qi<0){playQueue(FULL,0);return;}
@@ -241,43 +227,27 @@ document.getElementById('btn-play').onclick=function(){
   if(A.paused){A.play();this.textContent='⏸';}
   else{A.pause();this.textContent='▶';}
 };
-document.getElementById('btn-next').onclick=nextTrack;
-document.getElementById('btn-prev').onclick=prevTrack;
 document.getElementById('btn-prog').onclick=function(){playQueue(PROG[new Date().getDay()],0);};
-document.getElementById('btn-shuffle').onclick=function(){
-  shuffle=!shuffle;this.setAttribute('aria-pressed',shuffle);
-  if(shuffle&&qi>=0){var cur=queue[qi],rest=queue.filter(function(_,j){return j!==qi;});
-    for(var i=rest.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=rest[i];rest[i]=rest[j];rest[j]=t;}
-    queue=[cur].concat(rest);qi=0;}
-};
-document.getElementById('btn-loop').onclick=function(){loop=!loop;this.setAttribute('aria-pressed',loop);};
 document.getElementById('vol').oninput=function(){
   var v=parseFloat(this.value);A.volume=v;
   if(YTP&&YTP.setVolume){try{YTP.setVolume(Math.round(v*100));}catch(e){}}
 };
 A.addEventListener('ended',nextTrack);
-A.addEventListener('timeupdate',function(){
-  if(A.duration){document.getElementById('fill').style.width=(A.currentTime/A.duration*100)+'%';}
-  document.getElementById('t-cur').textContent=fmt(A.currentTime);
-});
+A.addEventListener('timeupdate',updateProgress);
 setInterval(function(){
   var tr=curTrack();
   if(isYT(tr)&&YTP&&YTP.getDuration){
     try{
-      var d=YTP.getDuration(),c=YTP.getCurrentTime();
-      if(d){document.getElementById('fill').style.width=(c/d*100)+'%';}
-      document.getElementById('t-cur').textContent=fmt(c);
+      if(pendingSeek!=null&&YTP.getDuration()>0){YTP.seekTo(pendingSeek,true);pendingSeek=null;}
     }catch(e){}
+    updateProgress();
   }
 },500);
 document.getElementById('bar').onclick=function(e){
-  var tr=curTrack();
   var r=this.getBoundingClientRect(),f=(e.clientX-r.left)/r.width;
-  if(isYT(tr)){
-    if(YTP&&YTP.getDuration){try{YTP.seekTo(f*YTP.getDuration(),true);}catch(e){}}
-  }else if(A.duration){A.currentTime=f*A.duration;}
+  seekGlobal(f*totalDur());
 };
-renderLists();
+renderProg();
 </script>
 <script>
 /* Mesure du temps de visite (événements GoatCounter, sans témoins) */
