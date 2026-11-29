@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test XO — diagnostic (page temporaire)</title>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<style>body{font-family:sans-serif;padding:16px}pre{background:#111;color:#0f0;padding:12px;border-radius:8px;min-height:200px;white-space:pre-wrap}</style>
+</head>
+<body>
+<h1>Test XO — diagnostic</h1>
+<p>Mode : <b id="mode">—</b> — Code : <b id="code">—</b></p>
+<pre id="log"></pre>
+<script>
+var PREFIX = 'lgm-xo-test-';
+function log(m) {
+  var el = document.getElementById('log');
+  el.textContent += new Date().toLocaleTimeString() + ' ' + m + '\n';
+}
+var params = new URLSearchParams(location.search);
+var mode = params.has('host') ? 'host' : 'guest';
+var code = params.get('join') || String(Math.floor(1000 + Math.random() * 9000));
+document.getElementById('mode').textContent = mode;
+document.getElementById('code').textContent = code;
+log('page loaded, mode=' + mode + ', code=' + code);
+var peer, conn;
+function watchIce(c, label) {
+  var last = '';
+  setInterval(function () {
+    try {
+      var pc = c.peerConnection;
+      if (pc) {
+        var st = 'ice=' + pc.iceConnectionState + ' conn=' + pc.connectionState + ' sig=' + pc.signalingState;
+        if (st !== last) { last = st; log(label + ' ' + st); }
+      }
+    } catch (e) {}
+  }, 500);
+}
+if (mode === 'host') {
+  peer = new Peer(PREFIX + code);
+  peer.on('open', function (id) { log('HOST peer open: ' + id); });
+  peer.on('connection', function (c) {
+    log('HOST connection received from ' + c.peer);
+    conn = c;
+    c.on('open', function () { log('HOST conn OPEN'); try { c.send('pong'); } catch (e) {} });
+    c.on('data', function (d) { log('HOST got data: ' + d); });
+    c.on('error', function (e) { log('HOST conn error: ' + (e && e.type)); });
+    c.on('close', function () { log('HOST conn closed'); });
+    watchIce(c, 'HOST');
+  });
+  peer.on('disconnected', function () { log('HOST peer disconnected'); });
+  peer.on('error', function (e) { log('HOST peer error: ' + (e && e.type)); });
+} else {
+  peer = new Peer();
+  peer.on('open', function (id) {
+    log('GUEST peer open: ' + id);
+    conn = peer.connect(PREFIX + code, { reliable: true });
+    log('GUEST connect() called to ' + PREFIX + code);
+    conn.on('open', function () { log('GUEST conn OPEN'); try { conn.send('ping'); } catch (e) {} });
+    conn.on('data', function (d) { log('GUEST got data: ' + d); });
+    conn.on('error', function (e) { log('GUEST conn error: ' + (e && e.type)); });
+    conn.on('close', function () { log('GUEST conn closed'); });
+    watchIce(conn, 'GUEST');
+  });
+  peer.on('disconnected', function () { log('GUEST peer disconnected'); });
+  peer.on('error', function (e) { log('GUEST peer error: ' + (e && e.type)); });
+}
+setTimeout(function () { log('--- 25s elapsed ---'); }, 25000);
+</script>
+</body>
+</html>
