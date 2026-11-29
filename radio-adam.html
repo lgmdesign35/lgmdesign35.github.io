@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr-CA" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radio Adam — Histoires et chansons en continu | LGMDesign35</title>
+<meta name="description" content="Radio Adam : des histoires et des chansons pour les 0 à 6 ans, à écouter en continu. Des livres lus par papa et des comptines en boîte à musique.">
+<link rel="icon" href="data:,">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GN5N4XJKB1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GN5N4XJKB1');
+</script>
+<script data-goatcounter="https://lgmdesign35.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+body{font-family:'Quicksand',sans-serif}
+.brand-font{font-family:'Fredoka',sans-serif}
+.tile{display:flex;align-items:center;justify-content:center;font-size:34px;border-radius:16px;flex:none}
+input[type=range]{accent-color:#f59e0b}
+.tgl[aria-pressed="true"]{background:#f59e0b!important;color:#fff!important;border-color:#f59e0b!important}
+.row-playing{background:#fef3c7!important}
+</style>
+</head>
+<body class="min-h-screen" style="background:#FFF8EC;color:#292524">
+<div class="max-w-2xl mx-auto px-4 pb-16">
+
+  <header class="pt-5 pb-2 flex items-center justify-between">
+    <a href="index.html" class="font-bold text-sm" style="color:#7a4a21">← lgmdesign35.com</a>
+    <span class="brand-font font-semibold text-sm" style="color:#b45309">LGMDesign35</span>
+  </header>
+
+  <section class="text-center pt-4 pb-6">
+    <div class="text-6xl leading-none">📻</div>
+    <h1 class="brand-font text-4xl sm:text-5xl font-bold mt-2" style="color:#7c2d12">Radio Adam</h1>
+    <p class="mt-2 font-semibold" style="color:#78716c">Des histoires et des chansons pour les 0 à 6 ans, à écouter en continu.</p>
+  </section>
+
+  <!-- Lecteur -->
+  <section class="bg-white rounded-3xl shadow-md border border-amber-100 p-5">
+    <div class="flex items-center gap-4">
+      <div id="now-cover" class="tile w-24 h-24" style="background:linear-gradient(135deg,#fde68a,#fca5a5)">🌟</div>
+      <div class="min-w-0 flex-1">
+        <p class="text-xs font-bold tracking-wide uppercase" style="color:#b45309">En cours</p>
+        <h2 id="now-title" class="brand-font text-xl font-semibold leading-snug truncate">Prêt à écouter</h2>
+        <p id="now-badge" class="text-sm font-bold" style="color:#78716c">Choisis un titre ci-dessous</p>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-center gap-4 mt-5">
+      <button id="btn-prev" aria-label="Titre précédent" class="w-12 h-12 rounded-full bg-white border-2 border-amber-200 text-2xl font-bold" style="color:#92400e">⏮</button>
+      <button id="btn-play" aria-label="Lecture ou pause" class="w-20 h-20 rounded-full text-white text-4xl shadow-lg" style="background:#f59e0b">▶</button>
+      <button id="btn-next" aria-label="Titre suivant" class="w-12 h-12 rounded-full bg-white border-2 border-amber-200 text-2xl font-bold" style="color:#92400e">⏭</button>
+    </div>
+
+    <div id="bar" class="h-3 rounded-full mt-5 cursor-pointer" style="background:#fde68a">
+      <div id="fill" class="h-3 rounded-full" style="background:#f59e0b;width:0%"></div>
+    </div>
+    <div class="flex justify-between text-sm font-bold mt-1" style="color:#78716c">
+      <span id="t-cur">0:00</span><span id="t-tot">0:00</span>
+    </div>
+
+    <div class="flex items-center justify-between gap-3 mt-4 flex-wrap">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">🔊</span>
+        <input id="vol" type="range" min="0" max="1" step="0.05" value="1" class="w-28" aria-label="Volume">
+      </div>
+      <div class="flex gap-2">
+        <button id="btn-shuffle" class="tgl font-bold text-sm rounded-full border-2 border-amber-200 bg-white px-3 py-2" style="color:#92400e" aria-pressed="false">🔀 Aléatoire</button>
+        <button id="btn-loop" class="tgl font-bold text-sm rounded-full border-2 border-amber-200 bg-white px-3 py-2" style="color:#92400e" aria-pressed="false">🔁 Tout répéter</button>
+      </div>
+    </div>
+    <audio id="player" preload="metadata"></audio>
+  </section>
+
+  <!-- Programme du jour -->
+  <section class="mt-8">
+    <h2 class="brand-font text-2xl font-semibold" style="color:#7c2d12">📻 Programme du jour</h2>
+    <p class="font-semibold mt-1" style="color:#78716c">La sélection du <span id="prog-day">—</span> — appuie sur lecture et laisse jouer. <span id="prog-dur"></span></p>
+    <button id="btn-prog" class="mt-3 w-full font-bold text-white rounded-full py-3 text-lg shadow" style="background:#ea580c">▶ Écouter le programme</button>
+    <ol id="prog-list" class="mt-4 space-y-2"></ol>
+  </section>
+
+  <!-- Playlist complète -->
+  <section class="mt-8">
+    <h2 class="brand-font text-2xl font-semibold" style="color:#7c2d12">🎶 Toute la playlist</h2>
+    <p class="font-semibold mt-1" style="color:#78716c"><span id="full-count"></span></p>
+    <div id="full-list" class="mt-4 space-y-2"></div>
+  </section>
+
+  <footer class="text-center mt-10">
+    <a href="index.html" class="font-bold underline" style="color:#7a4a21">← Retour à l’accueil</a>
+    <p class="text-sm font-semibold mt-2" style="color:#a8a29e">LGMDesign35 — des livres gratuits en français, sans publicité.</p>
+  </footer>
+</div>
+
+<script>
+/* Radio Adam — lecteur continu, sans serveur. Pistes vérifiées en ligne (200). */
+var TRACKS=[
+{id:'noel',t:'Le premier Noël de Bébé Adam',k:'Histoire',papa:true,src:'audio/bebe-adam-noel-narration.mp3',img:'images/bebe-noel/page-01.jpg',d:145.40,link:'bebe-adam-noel.html'},
+{id:'nuit',t:'Bonne nuit, Bébé Adam',k:'Histoire',papa:true,src:'audio/bebe-adam-bonne-nuit-narration.mp3',img:'images/bebe-nuit/page-01.jpg',d:115.79,link:'bebe-adam-bonne-nuit.html'},
+{id:'couleurs',t:'Les couleurs de Bébé Adam',k:'Histoire',papa:false,src:'audio/bebe-adam-couleurs-narration.mp3',tile:'🌈',bg:'linear-gradient(135deg,#fca5a5,#fcd34d,#86efac,#93c5fd,#c4b5fd)',d:65.45,link:'bebe-adam-couleurs.html'},
+{id:'animaux',t:'Les animaux et leurs sons',k:'Histoire',papa:false,src:'audio/bebe-adam-animaux-narration.mp3',img:'images/bebe-animaux/page-01.jpg',d:70.05,link:'bebe-adam-animaux.html'},
+{id:'mots',t:'Mes premiers mots',k:'Histoire',papa:false,src:'audio/bebe-adam-premiers-mots-narration.mp3',img:'images/bebe-premiers-mots/page-01.jpg',d:60.44,link:'bebe-adam-premiers-mots.html'},
+{id:'etoile',t:'L’étoile de Noël',k:'Histoire',papa:false,src:'audio/etoile-de-noel-narration.mp3',img:'images/noel/page-01.jpg',d:234.13,link:'etoile-de-noel.html'},
+{id:'maman',t:'Ah ! vous dirai-je, maman',k:'Comptine',papa:false,src:'audio/comptines/ah-vous-dirai-je-maman.mp3',tile:'🎵',bg:'linear-gradient(135deg,#fde68a,#fda4af)',d:51.80,link:null},
+{id:'lune',t:'Au clair de la lune',k:'Comptine',papa:false,src:'audio/comptines/au-clair-de-la-lune.mp3',tile:'🌙',bg:'linear-gradient(135deg,#c7d2fe,#fbcfe8)',d:75.60,link:null},
+{id:'canon',t:'Frère Jacques en canon',k:'Comptine',papa:false,src:'audio/comptines/frere-jacques-canon.mp3',tile:'🎶',bg:'linear-gradient(135deg,#a7f3d0,#fde68a)',d:35.00,link:null},
+{id:'jacques',t:'Frère Jacques',k:'Comptine',papa:false,src:'audio/comptines/frere-jacques.mp3',tile:'🔔',bg:'linear-gradient(135deg,#fbcfe8,#fde68a)',d:33.16,link:null},
+{id:'escargot',t:'Petit escargot',k:'Comptine',papa:false,src:'audio/comptines/petit-escargot.mp3',tile:'🐌',bg:'linear-gradient(135deg,#bbf7d0,#a5f3fc)',d:37.84,link:null},
+{id:'lettre',t:'La lettre d’Adam',k:'Podcast',papa:false,src:'audio/podcast/la-lettre-dadam.mp3',tile:'🎄',bg:'linear-gradient(135deg,#fca5a5,#fde68a)',d:293.25,link:null}
+];
+/* Programme du jour : toute la bibliothèque, dans un ordre différent selon le jour. 0=dimanche … 6=samedi. */
+var PROG={
+0:[11,5,6,0,7,3,8,1,10,4,9,2],
+1:[0,7,11,4,8,1,6,5,9,3,10,2],
+2:[1,8,2,6,11,5,10,0,7,4,9,3],
+3:[3,10,1,9,4,11,7,2,8,5,6,0],
+4:[2,9,3,7,11,0,10,4,8,1,6,5],
+5:[4,6,2,9,1,7,11,3,8,0,10,5],
+6:[0,10,5,8,2,11,6,3,7,1,9,4]
+};
+var DAYS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+var FULL=[0,1,2,3,4,5,6,7,8,9,10,11];
+var A=document.getElementById('player');
+var queue=FULL.slice(),qi=-1,shuffle=false,loop=false;
+
+function fmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+function mins(s){var m=Math.round(s/60);return 'Environ '+m+' minutes';}
+function coverHTML(tr,cls){if(tr.img){return '<img src="'+tr.img+'" alt="" class="'+cls+'" style="object-fit:cover">';}return '<div class="tile '+cls+'" style="background:'+(tr.bg||'#fde68a')+'">'+(tr.tile||'🎵')+'</div>';}
+function badge(tr){return tr.k+(tr.papa?' · 🎙️ Lu par papa':'');}
+
+function renderLists(){
+  var today=new Date().getDay();
+  document.getElementById('prog-day').textContent=DAYS[today];
+  var pl=PROG[today],tot=0;pl.forEach(function(i){tot+=TRACKS[i].d;});
+  document.getElementById('prog-dur').textContent='· '+mins(tot)+' · '+pl.length+' titres';
+  var ph=document.getElementById('prog-list');ph.innerHTML='';
+  pl.forEach(function(i,pos){
+    var tr=TRACKS[i],li=document.createElement('li');
+    li.className='row flex items-center gap-3 bg-white rounded-2xl border border-amber-100 p-2 cursor-pointer';
+    li.dataset.q='prog';li.dataset.pos=pos;
+    li.innerHTML='<span class="font-bold w-5 text-center" style="color:#b45309">'+(pos+1)+'</span>'+coverHTML(tr,'w-12 h-12 rounded-xl')+'<span class="flex-1 min-w-0"><span class="block font-bold truncate">'+tr.t+'</span><span class="block text-xs font-bold" style="color:#a8a29e">'+badge(tr)+'</span></span><span class="font-bold text-sm" style="color:#78716c">'+fmt(tr.d)+'</span>';
+    li.onclick=function(){playQueue(pl,pos);};
+    ph.appendChild(li);
+  });
+  var fh=document.getElementById('full-list');fh.innerHTML='';
+  var ftot=0;FULL.forEach(function(i){ftot+=TRACKS[i].d;});
+  document.getElementById('full-count').textContent=FULL.length+' titres · '+mins(ftot);
+  FULL.forEach(function(i,pos){
+    var tr=TRACKS[i],li=document.createElement('div');
+    li.className='row flex items-center gap-3 bg-white rounded-2xl border border-amber-100 p-2 cursor-pointer';
+    li.dataset.q='full';li.dataset.pos=pos;
+    var link=tr.link?'<a href="'+tr.link+'" class="text-xs font-bold underline shrink-0" style="color:#b45309" onclick="event.stopPropagation()">Lire le livre →</a>':'';
+    li.innerHTML=coverHTML(tr,'w-14 h-14 rounded-xl')+'<span class="flex-1 min-w-0"><span class="block font-bold truncate">'+tr.t+'</span><span class="block text-xs font-bold" style="color:#a8a29e">'+badge(tr)+'</span></span>'+link+'<span class="font-bold text-sm shrink-0" style="color:#78716c">'+fmt(tr.d)+'</span>';
+    li.onclick=function(){playQueue(FULL,pos);};
+    fh.appendChild(li);
+  });
+}
+function markPlaying(){
+  document.querySelectorAll('.row').forEach(function(r){r.classList.remove('row-playing');});
+  if(qi<0)return;
+  var mode=(queue===PROG[new Date().getDay()])?'prog':'full';
+  var sel=document.querySelector('.row[data-q="'+mode+'"][data-pos="'+qi+'"]');
+  if(sel)sel.classList.add('row-playing');
+}
+function loadTrack(){
+  var tr=TRACKS[queue[qi]];
+  A.src=tr.src;
+  document.getElementById('now-title').textContent=tr.t;
+  document.getElementById('now-badge').textContent=badge(tr);
+  document.getElementById('t-tot').textContent=fmt(tr.d);
+  var c=document.getElementById('now-cover');
+  if(tr.img){c.outerHTML='<img id="now-cover" src="'+tr.img+'" alt="" class="w-24 h-24 rounded-2xl" style="object-fit:cover;flex:none">';}
+  else{c.outerHTML='<div id="now-cover" class="tile w-24 h-24" style="background:'+(tr.bg||'#fde68a')+'">'+(tr.tile||'🎵')+'</div>';}
+  markPlaying();
+}
+function playQueue(list,pos){
+  queue=list.slice();qi=pos;loadTrack();A.play();
+  document.getElementById('btn-play').textContent='⏸';
+}
+function nextTrack(){
+  if(qi<0){playQueue(queue.length?queue:FULL,0);return;}
+  if(qi<queue.length-1){qi++;loadTrack();A.play();}
+  else if(loop){qi=0;loadTrack();A.play();}
+  else{document.getElementById('btn-play').textContent='▶';}
+}
+function prevTrack(){
+  if(A.currentTime>3){A.currentTime=0;return;}
+  if(qi>0){qi--;loadTrack();A.play();}
+}
+document.getElementById('btn-play').onclick=function(){
+  if(qi<0){playQueue(FULL,0);return;}
+  if(A.paused){A.play();this.textContent='⏸';}
+  else{A.pause();this.textContent='▶';}
+};
+document.getElementById('btn-next').onclick=nextTrack;
+document.getElementById('btn-prev').onclick=prevTrack;
+document.getElementById('btn-prog').onclick=function(){playQueue(PROG[new Date().getDay()],0);};
+document.getElementById('btn-shuffle').onclick=function(){
+  shuffle=!shuffle;this.setAttribute('aria-pressed',shuffle);
+  if(shuffle&&qi>=0){var cur=queue[qi],rest=queue.filter(function(_,j){return j!==qi;});
+    for(var i=rest.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=rest[i];rest[i]=rest[j];rest[j]=t;}
+    queue=[cur].concat(rest);qi=0;}
+};
+document.getElementById('btn-loop').onclick=function(){loop=!loop;this.setAttribute('aria-pressed',loop);};
+document.getElementById('vol').oninput=function(){A.volume=parseFloat(this.value);};
+A.addEventListener('ended',nextTrack);
+A.addEventListener('timeupdate',function(){
+  if(A.duration){document.getElementById('fill').style.width=(A.currentTime/A.duration*100)+'%';}
+  document.getElementById('t-cur').textContent=fmt(A.currentTime);
+});
+document.getElementById('bar').onclick=function(e){
+  if(!A.duration)return;
+  var r=this.getBoundingClientRect();
+  A.currentTime=(e.clientX-r.left)/r.width*A.duration;
+};
+renderLists();
+</script>
+<script>
+/* Mesure du temps de visite (événements GoatCounter, sans témoins) */
+(function(){
+var S=[[30,"duree-30-secondes"],[60,"duree-1-minute"],[180,"duree-3-minutes"],[300,"duree-5-minutes"],[600,"duree-10-minutes"]],p=0,d=null,f={};
+function vis(){return document.visibilityState==="visible";}
+function tick(){var n=Date.now();if(d){p+=n-d;d=null;}var s=p/1000;for(var i=0;i<S.length;i++){if(s>=S[i][0]&&!f[S[i][1]]){f[S[i][1]]=1;try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:S[i][1],event:true});}}catch(e){}}}if(vis()){d=n;}}
+document.addEventListener("visibilitychange",tick);
+window.addEventListener("pagehide",tick);
+if(vis()){d=Date.now();}
+setInterval(tick,5000);
+})();
+</script>
+</body>
+</html>
