@@ -116,20 +116,22 @@ var TRACKS=[
 {id:'escargot',t:'Petit escargot',k:'Comptine',papa:false,src:'audio/comptines/petit-escargot.mp3',tile:'🐌',bg:'linear-gradient(135deg,#bbf7d0,#a5f3fc)',d:37.84,link:null},
 {id:'lettre',t:'La lettre d’Adam',k:'Podcast',papa:false,src:'audio/podcast/la-lettre-dadam.mp3',tile:'🎄',bg:'linear-gradient(135deg,#fca5a5,#fde68a)',d:293.25,link:null},
 {id:'lapin',t:'L’histoire du Lapin',k:'Podcast',papa:false,src:'audio/podcast/histoire-du-lapin.mp3',tile:'🥕',bg:'linear-gradient(135deg,#fdba74,#fde68a)',d:249.72,link:null},
-{id:'polenord',t:'Une journée au Pôle Nord',k:'Podcast',papa:false,src:'audio/podcast/journee-pole-nord.mp3',tile:'🎅',bg:'linear-gradient(135deg,#93c5fd,#fde68a)',d:226.16,link:null}
+{id:'polenord',t:'Une journée au Pôle Nord',k:'Podcast',papa:false,src:'audio/podcast/journee-pole-nord.mp3',tile:'🎅',bg:'linear-gradient(135deg,#93c5fd,#fde68a)',d:226.16,link:null},
+{id:'apresnoel',t:'Après Noël',k:'Podcast',papa:false,src:'audio/podcast/apres-noel.mp3',tile:'❄️',bg:'linear-gradient(135deg,#bfdbfe,#fde68a)',d:265.56,link:null},
+{id:'chanson-noel',t:'On aide le Père Noël',k:'Chanson',papa:false,src:'audio/podcast/chanson-aide-pere-noel.mp3',tile:'🎵',bg:'linear-gradient(135deg,#fda4af,#fde68a)',d:14.20,link:null}
 ];
 /* Programme du jour : toute la bibliothèque, dans un ordre différent selon le jour. 0=dimanche … 6=samedi. */
 var PROG={
-0:[11,12,13,5,6,0,7,3,8,1,10,4,9,2],
-1:[0,7,11,12,13,4,8,1,6,5,9,3,10,2],
-2:[1,8,2,6,11,12,13,5,10,0,7,4,9,3],
-3:[3,10,1,9,4,11,12,13,7,2,8,5,6,0],
-4:[2,9,3,7,11,12,13,0,10,4,8,1,6,5],
-5:[4,6,2,9,1,7,11,12,13,3,8,0,10,5],
-6:[0,10,5,8,2,11,12,13,6,3,7,1,9,4]
+0:[11,15,14,12,13,5,6,0,7,3,8,1,10,4,9,2],
+1:[0,7,11,15,14,12,13,4,8,1,6,5,9,3,10,2],
+2:[1,8,2,6,11,15,14,12,13,5,10,0,7,4,9,3],
+3:[3,10,1,9,4,11,15,14,12,13,7,2,8,5,6,0],
+4:[2,9,3,7,11,15,14,12,13,0,10,4,8,1,6,5],
+5:[4,6,2,9,1,7,11,15,14,12,13,3,8,0,10,5],
+6:[0,10,5,8,2,11,15,14,12,13,6,3,7,1,9,4]
 };
 var DAYS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
-var FULL=[0,1,2,3,4,5,6,7,8,9,10,11,12,13];
+var FULL=[0,1,2,3,4,5,6,7,8,9,10,11,15,14,12,13];
 var A=document.getElementById('player');
 var queue=FULL.slice(),qi=-1,shuffle=false,loop=false;
 
