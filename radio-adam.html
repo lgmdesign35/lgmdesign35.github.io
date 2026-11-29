@@ -140,8 +140,8 @@ function createYT(){
     },
     onStateChange:function(e){
       if(e.data===YT.PlayerState.ENDED){nextTrack();}
-      else if(e.data===YT.PlayerState.PLAYING){document.getElementById('btn-play').textContent='⏸';}
-      else if(e.data===YT.PlayerState.PAUSED){document.getElementById('btn-play').textContent='▶';}
+      else if(e.data===YT.PlayerState.PLAYING){if(isYT(curTrack())){document.getElementById('btn-play').textContent='⏸';}}
+      else if(e.data===YT.PlayerState.PAUSED){if(isYT(curTrack())){document.getElementById('btn-play').textContent='▶';}}
     }}});
 }
 function curTrack(){return qi>=0?TRACKS[queue[qi]]:null;}
@@ -216,8 +216,8 @@ function playQueue(list,pos){
 }
 function nextTrack(){
   if(qi<0){playQueue(queue.length?queue:FULL,0);return;}
-  if(qi<queue.length-1){qi++;loadTrack();var tr=curTrack();if(!isYT(tr)){A.play();}}
-  else if(loop){qi=0;loadTrack();var tr2=curTrack();if(!isYT(tr2)){A.play();}}
+  if(qi<queue.length-1){qi++;loadTrack();var tr=curTrack();if(!isYT(tr)){A.play();document.getElementById('btn-play').textContent='⏸';}}
+  else if(loop){qi=0;loadTrack();var tr2=curTrack();if(!isYT(tr2)){A.play();document.getElementById('btn-play').textContent='⏸';}}
   else{document.getElementById('btn-play').textContent='▶';}
 }
 function prevTrack(){
@@ -225,7 +225,7 @@ function prevTrack(){
   if(isYT(tr)){
     if(YTP&&YTP.getCurrentTime&&YTP.getCurrentTime()>3){YTP.seekTo(0,true);return;}
   }else if(A.currentTime>3){A.currentTime=0;return;}
-  if(qi>0){qi--;loadTrack();var tr2=curTrack();if(!isYT(tr2)){A.play();}}
+  if(qi>0){qi--;loadTrack();var tr2=curTrack();if(!isYT(tr2)){A.play();document.getElementById('btn-play').textContent='⏸';}}
 }
 document.getElementById('btn-play').onclick=function(){
   if(qi<0){playQueue(FULL,0);return;}
