@@ -19,6 +19,16 @@ function log(m) {
 }
 var params = new URLSearchParams(location.search);
 var mode = params.has('host') ? 'host' : 'guest';
+var USE_TURN = params.has('turn');
+var ICE_CONFIG = { config: { iceServers: [
+  { urls: 'stun:stun.l.google.com:19302' },
+  { urls: 'stun:stun1.l.google.com:19302' },
+  { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' },
+  { urls: 'turn:openrelay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' },
+  { urls: 'turn:openrelay.metered.ca:443', username: 'openrelayproject', credential: 'openrelayproject' },
+  { urls: 'turn:openrelay.metered.ca:443?transport=tcp', username: 'openrelayproject', credential: 'openrelayproject' }
+] } };
+log('TURN config: ' + (USE_TURN ? 'ON (extra relay servers)' : 'OFF (defaults only)'));
 var code = params.get('join') || String(Math.floor(1000 + Math.random() * 9000));
 document.getElementById('mode').textContent = mode;
 document.getElementById('code').textContent = code;
@@ -37,7 +47,7 @@ function watchIce(c, label) {
   }, 500);
 }
 if (mode === 'host') {
-  peer = new Peer(PREFIX + code);
+  peer = USE_TURN ? new Peer(PREFIX + code, ICE_CONFIG) : new Peer(PREFIX + code);
   peer.on('open', function (id) { log('HOST peer open: ' + id); });
   peer.on('connection', function (c) {
     log('HOST connection received from ' + c.peer);
@@ -51,7 +61,7 @@ if (mode === 'host') {
   peer.on('disconnected', function () { log('HOST peer disconnected'); });
   peer.on('error', function (e) { log('HOST peer error: ' + (e && e.type)); });
 } else {
-  peer = new Peer();
+  peer = USE_TURN ? new Peer(ICE_CONFIG) : new Peer();
   peer.on('open', function (id) {
     log('GUEST peer open: ' + id);
     conn = peer.connect(PREFIX + code, { reliable: true });
