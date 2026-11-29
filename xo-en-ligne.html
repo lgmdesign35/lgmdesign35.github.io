@@ -369,6 +369,17 @@
         "use strict";
 
         var PREFIX = "lgm-xo-game-";
+        // Serveurs relais (ICE) : ceux de PeerJS par défaut + des relais
+        // supplémentaires, dont un en TCP sur le port 443 — il passe même
+        // sur les réseaux qui bloquent l'UDP (Wi-Fi d'école, 4G capricieuse).
+        var ICE_CONFIG = { config: { iceServers: [
+          { urls: "stun:stun.l.google.com:19302" },
+          { urls: "stun:stun1.l.google.com:19302" },
+          { urls: ["turn:eu-0.turn.peerjs.com:3478", "turn:us-0.turn.peerjs.com:3478"], username: "peerjs", credential: "peerjsp" },
+          { urls: "turn:openrelay.metered.ca:80", username: "openrelayproject", credential: "openrelayproject" },
+          { urls: "turn:openrelay.metered.ca:443", username: "openrelayproject", credential: "openrelayproject" },
+          { urls: "turn:openrelay.metered.ca:443?transport=tcp", username: "openrelayproject", credential: "openrelayproject" }
+        ] } };
         var WIN_LINES = [
           [0, 1, 2], [3, 4, 5], [6, 7, 8],
           [0, 3, 6], [1, 4, 7], [2, 5, 8],
@@ -435,6 +446,7 @@
         var openTimer = null;
         var hostOpenTimer = null;
         var hostAttempts = 0;
+        var guestAttempts = 0;
         var connAlive = false;
 
         function checkWinner(b) {
@@ -684,13 +696,13 @@
 
         function createHostPeer() {
           roomCode = genCode();
-          peer = new Peer(PREFIX + roomCode);
+          peer = new Peer(PREFIX + roomCode, ICE_CONFIG);
           if (hostOpenTimer) { clearTimeout(hostOpenTimer); hostOpenTimer = null; }
           hostOpenTimer = setTimeout(function () {
             showError($("home-error"), "La connexion se prépare ou Internet est coupé — réessaie dans quelques secondes.");
             cleanupPeer();
             mode = "home";
-          }, 10000);
+          }, 15000);
           peer.on("open", function () {
             if (hostOpenTimer) { clearTimeout(hostOpenTimer); hostOpenTimer = null; }
             $("room-code").textContent = roomCode;
@@ -731,26 +743,28 @@
           var btn = $("btn-join");
           btn.disabled = true;
           btn.textContent = "Connexion en cours…";
-          peer = new Peer();
+          peer = new Peer(ICE_CONFIG);
           if (openTimer) { clearTimeout(openTimer); openTimer = null; }
           openTimer = setTimeout(function () {
-            showError($("home-error"), "La connexion n'a pas abouti — vérifie ta connexion Internet et réessaie.");
+            if (guestAttempts < 1) { guestAttempts++; startGuest(code); return; }
+            showError($("home-error"), "La connexion n'a pas abouti — réessaie dans quelques secondes, ou essaie en Wi-Fi.");
             resetJoinBtn();
             cleanupPeer();
             mode = "home";
-          }, 10000);
+          }, 15000);
           peer.on("open", function () {
             if (openTimer) { clearTimeout(openTimer); openTimer = null; }
             conn = peer.connect(PREFIX + code, { reliable: true });
             wireConnection(conn, false);
             joinTimer = setTimeout(function () {
               if (!connAlive) {
-                showError($("home-error"), "La connexion n'a pas abouti — vérifie ta connexion Internet et réessaie.");
+                if (guestAttempts < 1) { guestAttempts++; startGuest(code); return; }
+                showError($("home-error"), "La connexion n'a pas abouti — réessaie dans quelques secondes, ou essaie en Wi-Fi.");
                 resetJoinBtn();
                 cleanupPeer();
                 mode = "home";
               }
-            }, 12000);
+            }, 20000);
           });
           peer.on("error", function (err) {
             if (err.type === "peer-unavailable") {
@@ -838,6 +852,7 @@
             showError($("home-error"), "La connexion se prépare ou Internet est coupé — réessaie dans quelques secondes.");
             return;
           }
+          guestAttempts = 0;
           startGuest(code);
         });
 
