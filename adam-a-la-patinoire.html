@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GN5N4XJKB1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GN5N4XJKB1');
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adam à la patinoire — Livre gratuit avec lecture audio interactive | LGMDesign35</title>
+<meta name="description" content="Adam à la patinoire : une histoire gratuite pour les 4 à 6 ans, avec lecture audio interactive en français québécois. Adam tombe, se relève, aide Lapin et patine tout seul sur la patinoire du quartier. Lisez, écoutez et jouez ensemble sur lgmdesign35.com.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  body { font-family: 'Segoe UI', system-ui, sans-serif; }
+  .brand-font { font-family: 'Baloo 2', 'Segoe UI', cursive, sans-serif; }
+  .page-card { scroll-margin-top: 90px; }
+  .listen-btn.playing { background: #059669 !important; }
+  .page-card.reading { outline: 4px solid #10b981; outline-offset: 2px; }
+  .prompt-box { background: #e0f2fe; border: 2px dashed #0284c7; }
+</style>
+</head>
+<body class="bg-sky-50 text-slate-800">
+
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur shadow-sm">
+  <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+    <a href="index.html" class="brand-font font-black text-xl sm:text-2xl text-slate-800">⛸️ LGMDesign35</a>
+    <nav class="flex gap-2 text-sm">
+      <a href="histoires-gratuites.html" class="px-3 py-2 rounded-full bg-slate-100 hover:bg-slate-200 font-bold">← Histoires gratuites</a>
+      <a href="pdf/adam-a-la-patinoire.pdf" class="px-3 py-2 rounded-full bg-sky-600 text-white hover:bg-sky-700 font-bold" download>📄 PDF</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-4 pb-16">
+
+  <!-- Cover / intro -->
+  <section class="text-center pt-8">
+    <span class="inline-block bg-sky-100 text-sky-700 font-bold text-sm px-4 py-1 rounded-full">⛸️ Hiver • 4 à 6 ans • Gratuit</span>
+    <h1 class="brand-font font-black text-4xl sm:text-5xl mt-4 leading-tight">Adam à la patinoire</h1>
+    <p class="text-lg text-slate-600 mt-2">Une histoire d'Adam et ses amis, à lire, à écouter et à jouer ensemble.</p>
+    <img src="images/patinoire/cover.jpg" alt="Adam à la patinoire — couverture" class="w-full rounded-3xl mt-6 shadow-lg border border-sky-200">
+
+    <!-- Voice + interactive controls -->
+    <div class="bg-white rounded-3xl shadow border border-sky-200 p-5 mt-6 text-left">
+      <h2 class="brand-font font-black text-xl">🎧 Lecture audio interactive — français québécois</h2>
+      <p class="text-sm text-slate-600 mt-1">La lecture est racontée comme une vraie histoire : la voix change avec l'émotion — excitée quand Adam glisse tout seul, douce quand le soleil se couche sur la patinoire, et joyeuse quand on se relève ensemble ! À chaque page, une petite question invite votre enfant à répondre, à montrer et à répéter — on continue ensemble !</p>
+      <div class="flex flex-wrap justify-center gap-3 mt-5">
+        <button onclick="speakAll(this)" class="listen-btn px-6 py-3 rounded-full bg-emerald-600 text-white font-black text-lg shadow hover:bg-emerald-700">🔊 Tout écouter</button>
+        <button onclick="stopSpeaking()" class="px-6 py-3 rounded-full bg-slate-200 font-black text-lg hover:bg-slate-300">⏹ Arrêter</button>
+        <a href="pdf/adam-a-la-patinoire.pdf" class="px-6 py-3 rounded-full bg-sky-600 text-white font-black text-lg shadow hover:bg-sky-700" download>📄 Télécharger le PDF</a>
+      </div>
+      <label class="flex items-center justify-center gap-2 mt-4 font-bold text-sm cursor-pointer">
+        <input type="checkbox" id="interactive-toggle" checked class="w-5 h-5 accent-emerald-600">
+        Mode interactif : poser une question à l'enfant après chaque page
+      </label>
+    </div>
+  </section>
+
+  <!-- Story pages -->
+  <section id="pages" class="mt-10 space-y-8"></section>
+
+  <!-- Closing -->
+  <section class="text-center mt-12 bg-white rounded-3xl shadow p-8 border border-sky-200">
+    <h2 class="brand-font font-black text-3xl">À demain, patinoire ! ⛸️</h2>
+    <p class="text-lg text-slate-600 mt-2">Merci d'avoir lu cette histoire avec Adam et ses amis.</p>
+    <p class="mt-4 font-bold">Découvrez aussi nos autres livres gratuits :</p>
+    <div class="flex flex-wrap justify-center gap-2 mt-3">
+      <a href="adam-prepare-noel.html" class="px-4 py-2 rounded-full bg-sky-100 font-bold">Adam prépare Noël</a>
+      <a href="bebe-adam-couleurs.html" class="px-4 py-2 rounded-full bg-sky-100 font-bold">Bébé Adam : les couleurs</a>
+      <a href="bebe-adam-animaux.html" class="px-4 py-2 rounded-full bg-sky-100 font-bold">Bébé Adam : les animaux</a>
+      <a href="bebe-adam-bonne-nuit.html" class="px-4 py-2 rounded-full bg-sky-100 font-bold">Bébé Adam : bonne nuit</a>
+      <a href="bebe-adam-noel.html" class="px-4 py-2 rounded-full bg-sky-100 font-bold">Bébé Adam : Noël</a>
+      <a href="histoires-gratuites.html" class="px-4 py-2 rounded-full bg-sky-600 text-white font-bold">Toutes les histoires gratuites →</a>
+    </div>
+    <p class="text-sm text-slate-500 mt-6">PDF sur Etsy • Livre broché sur Amazon.ca • lgmdesign35.com</p>
+  </section>
+</main>
+
+<script>
+const PAGES = [
+  { img: "images/patinoire/p01.jpg", text: "C'est le premier samedi de décembre. La neige tombe sur le parc. « Aujourd'hui, la patinoire ouvre ! » dit Papa en souriant.", prompt: "C'est quel jour aujourd'hui ? La neige tombe vite ou doucement ?", rate: 0.9, pitch: 1.0 },
+  { img: "images/patinoire/p02.jpg", text: "Adam lace ses patins. Ils sont un peu grands, et un peu glissants ! Maman l'aide à bien serrer les lacets. « Prêt ? »", prompt: "Montre-moi comment on lace ses souliers. Tu sais le faire tout seul ?", rate: 0.95, pitch: 1.05 },
+  { img: "images/patinoire/p03.jpg", text: "Toc, toc ! Lapin, Canard et Renard arrivent avec leurs patins. « On patine ensemble ? » crient-ils tous ensemble.", prompt: "Qui arrive avec des patins ? Fais « toc, toc » avec moi !", rate: 1.0, pitch: 1.1 },
+  { img: "images/patinoire/p04.jpg", text: "Premiers pas sur la glace ! Adam tient la main de Papa. « Glisse, glisse… doucement, doucement ! »", prompt: "Fais comme Adam : glisse doucement, un pied, puis l'autre !", rate: 0.9, pitch: 1.0 },
+  { img: "images/patinoire/p05.jpg", text: "Boum ! Adam tombe sur les fesses. Il rit très fort. « Ce n'est pas grave ! On se relève ! » dit Papa.", prompt: "Est-ce qu'Adam pleure ? Non, il rit ! Et toi, tu te relèves quand tu tombes ?", rate: 0.95, pitch: 1.08 },
+  { img: "images/patinoire/p06.jpg", text: "C'est Lapin qui tombe, cette fois ! Adam lui tend la main. « Prends ma main, on se relève ensemble ! »", prompt: "Qui aide Lapin à se relever ? Tu aides tes amis, toi aussi ?", rate: 0.95, pitch: 1.08 },
+  { img: "images/patinoire/p07.jpg", text: "Tout le monde se tient par la main, en file. Ils glissent ensemble, doucement… « On est une grande chenille ! »", prompt: "Fais une file avec moi : on glisse ensemble, doucement !", rate: 0.9, pitch: 1.05 },
+  { img: "images/patinoire/p08.jpg", text: "Canard tourne, tourne, tourne ! Renard va très vite ! « Attention, doucement ! » dit Maman en riant.", prompt: "Qui tourne ? Qui va très vite ? Et toi, tu vas vite ou doucement ?", rate: 1.0, pitch: 1.12 },
+  { img: "images/patinoire/p09.jpg", text: "La neige recommence à tomber. Un flocon se pose sur le nez d'Adam. « Atchoum ! Il est froid, le flocon ! »", prompt: "Un flocon sur ton nez, ça chatouille ou ça fait froid ?", rate: 0.95, pitch: 1.1 },
+  { img: "images/patinoire/p10.jpg", text: "On s'assoit sur le banc pour une pause. Mamie arrive avec une soupe chaude aux légumes. « Miam ! Ça réchauffe ! »", prompt: "Qu'est-ce qu'on mange pour se réchauffer ? C'est chaud ou froid ?", rate: 0.9, pitch: 1.0 },
+  { img: "images/patinoire/p11.jpg", text: "Adam repart tout seul sur la glace, les bras ouverts comme un oiseau. « Regardez ! Je patine tout seul ! »", prompt: "Ouvre tes bras comme un oiseau, et glisse avec Adam !", rate: 1.0, pitch: 1.15 },
+  { img: "images/patinoire/p12.jpg", text: "Le soleil se couche. Les lumières de la patinoire s'allument. « C'est magique ! » murmure Adam.", prompt: "De quelle couleur sont les lumières ? Tu aimes la patinoire le soir ?", rate: 0.85, pitch: 0.9 },
+  { img: "images/patinoire/p13.jpg", text: "On rentre à la maison. « Demain, on revient ? » demande Adam. « Oui, demain, on revient ! » disent tous ses amis.", prompt: "Tu veux revenir à la patinoire demain, toi aussi ?", rate: 0.9, pitch: 1.03 },
+  { img: "images/patinoire/p14.jpg", text: "À la maison, Adam dessine la patinoire dans son journal. Ses patins sont près de la porte. « À demain, patinoire ! »", prompt: "Dessine ta patinoire ! Qu'est-ce que tu mets dedans ?", rate: 0.9, pitch: 1.0 }
+];
+
+const container = document.getElementById('pages');
+PAGES.forEach((p, i) => {
+  const card = document.createElement('article');
+  card.className = 'page-card bg-white rounded-3xl shadow border border-sky-200 overflow-hidden';
+  card.id = 'page-' + i;
+  card.innerHTML =
+    '<img src="' + p.img + '" alt="Page ' + (i + 1) + ' — Adam à la patinoire" class="w-full" loading="lazy">' +
+    '<div class="p-5 sm:p-6">' +
+      '<p class="text-lg leading-relaxed">' + p.text + '</p>' +
+      '<div class="prompt-box rounded-2xl p-4 mt-4">' +
+        '<p class="font-bold text-sky-800">💬 À toi de jouer !</p>' +
+        '<p class="text-slate-700 mt-1">' + p.prompt + '</p>' +
+        '<button onclick="speakPrompt(' + i + ', this)" class="mt-3 px-4 py-2 rounded-full bg-sky-500 text-white font-black text-sm shadow hover:bg-sky-600">🔊 Écouter la question</button>' +
+      '</div>' +
+      '<div class="flex items-center justify-between mt-4">' +
+        '<button onclick="speakPage(' + i + ', this)" class="listen-btn px-5 py-2.5 rounded-full bg-emerald-600 text-white font-black shadow hover:bg-emerald-700">🔊 Écouter la page</button>' +
+        '<span class="text-sm font-bold text-slate-400">Page ' + (i + 1) + ' / 14</span>' +
+      '</div>' +
+    '</div>';
+  container.appendChild(card);
+});
+
+/* ---- Québec French voice selection (silent — best voice picked automatically) ---- */
+let chosenVoice = null;
+function scoreVoice(v) {
+  const lang = (v.lang || '').toLowerCase();
+  const name = (v.name || '').toLowerCase();
+  let s = 0;
+  if (lang === 'fr-ca' || lang === 'fr_ca') s += 100;
+  else if (lang.startsWith('fr-ca')) s += 90;
+  else if (lang === 'fr-fr' || lang === 'fr_fr') s += 40;
+  else if (lang.startsWith('fr')) s += 20;
+  if (name.includes('canada') || name.includes('québec') || name.includes('quebec')) s += 50;
+  if (name.includes('google français (canada)') || name.includes('french (canada)')) s += 40;
+  if (name.includes('amelie') || name.includes('chloe') || name.includes('marie')) s += 5;
+  if (v.default) s += 2;
+  return s;
+}
+function refreshVoices() {
+  if (!('speechSynthesis' in window)) return;
+  const voices = speechSynthesis.getVoices().filter(v => (v.lang || '').toLowerCase().startsWith('fr'));
+  if (!voices.length) { chosenVoice = null; return; }
+  voices.sort((a, b) => scoreVoice(b) - scoreVoice(a));
+  chosenVoice = voices[0];
+}
+if ('speechSynthesis' in window) {
+  refreshVoices();
+  speechSynthesis.onvoiceschanged = refreshVoices;
+}
+
+/* ---- Expressive storytelling (a storyteller, not a robot) ---- */
+/* The voice changes with the emotion: exclamations lift it, questions lift
+   it a little, quiet words lower it, and dialogue sounds like a child.
+   Sentences are spoken one by one with a small dramatic pause between them. */
+let stopAll = false;
+let speakSeq = 0;
+function beginSpeech() {
+  speakSeq++;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  return speakSeq;
+}
+function setPlaying(btn) {
+  document.querySelectorAll('.listen-btn.playing').forEach(b => b.classList.remove('playing'));
+  if (btn) { btn.classList.add('playing'); }
+}
+function clearReading() {
+  document.querySelectorAll('.page-card.reading').forEach(c => c.classList.remove('reading'));
+}
+function sentenceMood(s) {
+  const t = s.toLowerCase();
+  if (/chut|dors bien|bonne nuit|doucement|magique|murmure/.test(t)) return { pitch: -0.1, rate: -0.08 };
+  if (s.trim().endsWith('!')) return { pitch: 0.12, rate: 0.03 };
+  if (s.trim().endsWith('?')) return { pitch: 0.08, rate: 0 };
+  if (s.indexOf('«') >= 0) return { pitch: 0.06, rate: 0.02 };
+  return { pitch: 0, rate: 0 };
+}
+function splitSentences(text) {
+  const parts = text.match(/[^.!?]+[.!?]+["»\s]*/g);
+  return parts ? parts.map(function(s){ return s.trim(); }).filter(Boolean) : [text];
+}
+function speakOne(text, rate, pitch) {
+  return new Promise(function(resolve) {
+    if (!('speechSynthesis' in window)) { resolve(); return; }
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'fr-CA';
+    if (chosenVoice) u.voice = chosenVoice;
+    u.rate = Math.min(1.4, Math.max(0.5, rate || 0.9));
+    u.pitch = Math.min(1.25, Math.max(0.85, pitch || 1));
+    u.onend = function() { resolve(); };
+    u.onerror = function() { resolve(); };
+    speechSynthesis.speak(u);
+  });
+}
+async function speakExpressive(text, baseRate, basePitch, seq) {
+  const sentences = splitSentences(text);
+  for (let i = 0; i < sentences.length; i++) {
+    if (seq !== speakSeq) return;
+    const mood = sentenceMood(sentences[i]);
+    await speakOne(sentences[i], (baseRate || 0.9) + mood.rate, (basePitch || 1) + mood.pitch);
+    if (seq !== speakSeq) return;
+    const pause = sentences[i].trim().endsWith('!') ? 350 : 200;
+    await new Promise(function(r){ setTimeout(r, pause); });
+  }
+}
+function speakPage(i, btn) {
+  if (!('speechSynthesis' in window)) { alert("La lecture audio n'est pas disponible sur cet appareil."); return; }
+  stopAll = true;
+  const seq = beginSpeech();
+  clearReading();
+  setPlaying(btn);
+  const card = document.getElementById('page-' + i);
+  if (card) card.classList.add('reading');
+  speakExpressive(PAGES[i].text, PAGES[i].rate, PAGES[i].pitch, seq).then(function() {
+    setPlaying(null);
+    if (card) card.classList.remove('reading');
+  });
+}
+function speakPrompt(i, btn) {
+  if (!('speechSynthesis' in window)) { alert("La lecture audio n'est pas disponible sur cet appareil."); return; }
+  const seq = beginSpeech();
+  speakExpressive(PAGES[i].prompt, 0.95, 1.15, seq);
+}
+async function speakAll(btn) {
+  if (!('speechSynthesis' in window)) { alert("La lecture audio n'est pas disponible sur cet appareil."); return; }
+  stopAll = false;
+  const seq = beginSpeech();
+  clearReading();
+  setPlaying(btn);
+  const interactive = document.getElementById('interactive-toggle').checked;
+  for (let i = 0; i < PAGES.length; i++) {
+    if (stopAll || seq !== speakSeq) break;
+    const card = document.getElementById('page-' + i);
+    if (card) {
+      clearReading();
+      card.classList.add('reading');
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    await speakExpressive(PAGES[i].text, PAGES[i].rate, PAGES[i].pitch, seq);
+    if (stopAll || seq !== speakSeq) break;
+    if (interactive) {
+      await new Promise(function(r){ setTimeout(r, 400); });
+      await speakExpressive(PAGES[i].prompt, 0.95, 1.15, seq);
+      await new Promise(function(r){ setTimeout(r, 1200); });
+    }
+    if (stopAll || seq !== speakSeq) break;
+  }
+  clearReading();
+  setPlaying(null);
+}
+function stopSpeaking() {
+  stopAll = true;
+  speakSeq++;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  setPlaying(null);
+  clearReading();
+}
+</script>
+</body>
+</html>
