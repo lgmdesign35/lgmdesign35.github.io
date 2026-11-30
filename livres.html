@@ -435,7 +435,35 @@ apBuild();
     <h2 class="brand-font text-2xl font-bold text-amber-800">💛 Nouveau au Québec — à découvrir en famille</h2>
     <p class="text-sm text-slate-600">Nos livres viennent de paraître. Plutôt que de vous promettre, on vous laisse juger : lisez une histoire complète gratuitement, essayez les jeux avec votre enfant, puis décidez.</p>
     <p class="text-sm text-slate-700"><strong>Vous avez lu nos livres ? Écrivez-nous votre avis !</strong> Dites-nous quel livre votre enfant a aimé, son âge, et ce que vous en avez pensé. Avec votre permission, nous publierons votre avis ici.</p>
-    <a href="contact.html" class="inline-block px-5 py-2.5 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold text-sm rounded-xl shadow">✉️ Envoyer mon avis</a>
+    <form action="https://formspree.io/f/xeagalwv" method="POST" onsubmit="handleAvisSubmit(event)" class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3 text-left">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div><label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2" for="avis-prenom">Prénom *</label><input id="avis-prenom" name="prenom" type="text" required placeholder="Ex. Marie" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm"></div>
+        <div><label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2" for="avis-age">Âge de votre enfant</label><input id="avis-age" name="age_enfant" type="text" placeholder="Ex. 4 ans" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm"></div>
+      </div>
+      <div><label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2" for="avis-livre">Livre lu *</label><select id="avis-livre" name="livre" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm"><option value="">Choisissez un livre…</option><option>L’étoile de Noël</option><option>Adam prépare Noël</option><option>La citrouille courageuse</option><option>Les couleurs de Bébé Adam</option><option>Bonne nuit, Bébé Adam</option><option>Les animaux et leurs sons</option><option>Mes premiers mots</option><option>Mon corps</option><option>Les aventures d’Adam et ses amis</option><option>Adam et ses amis : Halloween</option><option>Le jardin de la coopération</option><option>Adam apprend à écouter</option><option>Autre livre</option></select></div>
+      <div><label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2" for="avis-texte">Votre avis *</label><textarea id="avis-texte" name="avis" required rows="3" placeholder="Qu’est-ce que votre enfant a aimé ?" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm resize-none"></textarea></div>
+      <label class="flex items-start gap-2 text-xs text-slate-600"><input type="checkbox" name="permission_publication" required class="mt-0.5"> J’accepte que mon avis soit publié sur le site (prénom seulement, sans nom de famille).</label>
+      <button type="submit" class="inline-block px-5 py-2.5 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold text-sm rounded-xl shadow">✉️ Envoyer mon avis</button>
+      <div id="avis-success" class="hidden mt-3 p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-sm font-semibold text-center">Merci ! 💛 Votre avis a bien été envoyé. Après une petite vérification, nous le publierons ici avec votre prénom. Merci beaucoup !</div>
+      <div id="avis-error" class="hidden mt-3 p-4 bg-red-50 border border-red-200 rounded-xl text-red-800 text-sm font-semibold text-center">Oups, l’envoi n’a pas fonctionné. Réessayez dans un moment, ou écrivez-nous via la page Contact.</div>
+    </form>
+    <p class="text-xs text-slate-500">Vous préférez nous écrire un message ? <a href="contact.html" class="underline font-bold">Page Contact</a></p>
+    <script>
+    function handleAvisSubmit(e){e.preventDefault();
+      var form=e.target;
+      var ok=document.getElementById('avis-success');
+      var err=document.getElementById('avis-error');
+      var btn=form.querySelector('button[type="submit"]');
+      if(ok)ok.classList.add('hidden'); if(err)err.classList.add('hidden');
+      var fd=new FormData(form);
+      fd.append('_subject','Avis parent — LGMDesign35');
+      if(btn){btn.disabled=true;btn.textContent='Envoi en cours…';}
+      fetch('https://formspree.io/f/xeagalwv',{method:'POST',body:fd,headers:{'Accept':'application/json'}})
+      .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status); if(ok)ok.classList.remove('hidden'); form.reset();})
+      .catch(function(){if(err)err.classList.remove('hidden');})
+      .finally(function(){if(btn){btn.disabled=false;btn.textContent='✉️ Envoyer mon avis';}});
+    }
+    </script>
     <!-- PLACEHOLDER — structure prête pour les VRAIS avis (ne jamais publier de faux témoignage) :
     <div class="bg-white border border-slate-200 rounded-2xl p-4">
       <p class="text-amber-500 font-bold">★★★★★</p>
