@@ -61,6 +61,53 @@ h1,h2,h3,.brand-font{font-family:'Fredoka',sans-serif}
   <img src="images/journal/couverture-no3.jpg" alt="Adam et ses amis au pied du grand sapin, sous la Lune" class="rounded-2xl shadow mx-auto w-full max-w-md">
   <p class="brand-font font-bold text-pink-500">📅 À lire en ligne ou à imprimer</p>
 </section>
+<!-- ===== Lecteur audio enregistré (voix Aria) ===== -->
+<style>
+#ap-card{scroll-margin-top:90px}
+.ap-chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid #dbeafe;color:#1e3a5f;font-weight:800;font-size:12.5px;border-radius:9999px;padding:6px 11px;cursor:pointer;font-family:inherit}
+.ap-chip.on{background:#0055a5;border-color:#0055a5;color:#fff}
+.ap-h2-btn{margin-left:8px;background:#e0f2fe;border:none;border-radius:9999px;padding:3px 10px;font-size:13px;cursor:pointer;vertical-align:middle;font-family:inherit}
+h2.ap-on{background:#eef6ff;border-radius:10px;box-shadow:0 0 0 6px #eef6ff}
+</style>
+<div id="ap-card" style="background:linear-gradient(135deg,#eef6ff,#f0fdfa);border:2px solid #bfdbfe;border-radius:18px;padding:16px;margin:20px 0;">
+  <p style="font-weight:900;color:#1e3a5f;margin:0 0 2px;font-size:17px;">🎧 Écouter la page</p>
+  <p style="color:#64748b;font-weight:700;font-size:13px;margin:0 0 12px;">Touchez un chapitre pour commencer exactement là. Durée totale : 58 s</p>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <button onclick="apPrev()" aria-label="Chapitre précédent" style="background:#fff;border:2px solid #bfdbfe;border-radius:9999px;width:42px;height:42px;font-size:16px;cursor:pointer;">⏮</button>
+    <button id="ap-main" onclick="apToggle()" aria-label="Lecture ou pause" style="background:#0055a5;color:#fff;border:none;border-radius:9999px;width:56px;height:56px;font-size:24px;cursor:pointer;box-shadow:0 6px 16px rgba(0,85,165,.35);">▶</button>
+    <button onclick="apNext()" aria-label="Chapitre suivant" style="background:#fff;border:2px solid #bfdbfe;border-radius:9999px;width:42px;height:42px;font-size:16px;cursor:pointer;">⏭</button>
+    <span id="ap-time" style="font-weight:800;color:#1e3a5f;font-size:13.5px;">0:00 / 0:00</span>
+    <button id="ap-speed" onclick="apSpeed()" aria-label="Vitesse de lecture" style="background:#fff;border:2px solid #bfdbfe;color:#1e3a5f;font-weight:900;border-radius:9999px;padding:8px 12px;font-size:13px;cursor:pointer;font-family:inherit;">Vitesse 1×</button>
+  </div>
+  <div id="ap-track" onclick="apSeek(event)" style="background:#dbeafe;height:10px;border-radius:9999px;margin:12px 0 8px;cursor:pointer;"><div id="ap-fill" style="background:#0055a5;height:10px;border-radius:9999px;width:0%;"></div></div>
+  <p id="ap-now" style="font-weight:800;color:#1e3a5f;font-size:13.5px;margin:0 0 10px;">Prêt à écouter</p>
+  <div id="ap-chips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+  <audio id="ap-audio" preload="none"></audio>
+</div>
+<script>
+var ap_SECTIONS=[{"t": "Introduction", "src": "audio/blog/journal/01.mp3", "d": 13.7}, {"t": "Le dernier numéro", "src": "audio/blog/journal/02.mp3", "d": 12.5}, {"t": "Crée ton étoile", "src": "audio/blog/journal/03.mp3", "d": 10.8}, {"t": "Comment ça marche ?", "src": "audio/blog/journal/04.mp3", "d": 10.9}, {"t": "À toi d'écrire !", "src": "audio/blog/journal/05.mp3", "d": 9.9}];
+var ap_H2MODE=true,ap_OFFSET=1,ap_ROOT='';
+var apIdx=-1,apSpeeds=[0.75,1,1.25],apSpd=1;
+var apA=document.getElementById('ap-audio');
+function apFmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+function apH2s(){var r=ap_ROOT?document.querySelector(ap_ROOT):document;return r?r.querySelectorAll('h2'):[];}
+function apBuild(){var c=document.getElementById('ap-chips');ap_SECTIONS.forEach(function(sec,i){var b=document.createElement('button');b.className='ap-chip';b.id='ap-chip-'+i;b.textContent=(i===0?'🎧 ':'🔊 ')+sec.t+' · '+apFmt(sec.d);b.onclick=function(){apPlay(i);};c.appendChild(b);});
+ if(ap_H2MODE){apH2s().forEach(function(h,i){var ci=i+ap_OFFSET;if(ci>=ap_SECTIONS.length)return;var b=document.createElement('button');b.className='ap-h2-btn';b.textContent='🔊 Écouter';b.setAttribute('aria-label','Écouter à partir de cette section');b.onclick=function(){apPlay(ci);document.getElementById('ap-card').scrollIntoView({behavior:'smooth',block:'center'});};h.appendChild(b);});}}
+function apMark(){ap_SECTIONS.forEach(function(sec,i){var ch=document.getElementById('ap-chip-'+i);if(ch)ch.className='ap-chip'+(i===apIdx?' on':'');});
+ if(ap_H2MODE){apH2s().forEach(function(h,i){h.classList.toggle('ap-on',i===apIdx-ap_OFFSET);});}
+ var now=document.getElementById('ap-now');if(apIdx>=0)now.textContent='Chapitre '+(apIdx+1)+' / '+ap_SECTIONS.length+' — '+ap_SECTIONS[apIdx].t;}
+function apPlay(i){apIdx=i;apA.src=ap_SECTIONS[i].src;apA.playbackRate=apSpd;apA.play();document.getElementById('ap-main').textContent='⏸';apMark();}
+function apToggle(){if(apIdx<0){apPlay(0);return;}if(apA.paused){apA.play();document.getElementById('ap-main').textContent='⏸';}else{apA.pause();document.getElementById('ap-main').textContent='▶';}}
+function apNext(){if(apIdx<ap_SECTIONS.length-1)apPlay(apIdx+1);}
+function apPrev(){if(apIdx>0)apPlay(apIdx-1);else if(apIdx===0){apA.currentTime=0;}}
+function apSpeed(){var i=apSpeeds.indexOf(apSpd);apSpd=apSpeeds[(i+1)%apSpeeds.length];apA.playbackRate=apSpd;document.getElementById('ap-speed').textContent='Vitesse '+String(apSpd).replace('.',',')+'×';}
+function apSeek(e){if(apIdx<0||!apA.duration)return;var r=document.getElementById('ap-track').getBoundingClientRect();var p=(e.clientX-r.left)/r.width;apA.currentTime=p*apA.duration;}
+window.apStop=function(){try{apA.pause();}catch(e){}var m=document.getElementById('ap-main');if(m)m.textContent='▶';};
+apA.addEventListener('timeupdate',function(){if(apA.duration){document.getElementById('ap-fill').style.width=(apA.currentTime/apA.duration*100)+'%';document.getElementById('ap-time').textContent=apFmt(apA.currentTime)+' / '+apFmt(apA.duration);}});
+apA.addEventListener('ended',function(){if(apIdx<ap_SECTIONS.length-1){apPlay(apIdx+1);}else{document.getElementById('ap-main').textContent='▶';document.getElementById('ap-now').textContent='Lecture terminée — touchez un chapitre pour réécouter';}});
+apA.addEventListener('pause',function(){if(!apA.ended)document.getElementById('ap-main').textContent='▶';});
+apBuild();
+</script>
 
 <section class="bg-white rounded-3xl shadow-lg border-2 border-sky-100 p-5 sm:p-8 space-y-4">
   <h2 class="text-3xl font-bold text-qcblue-700">📖 Le dernier numéro</h2>
