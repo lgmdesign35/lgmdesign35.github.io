@@ -124,7 +124,7 @@ h2.ap-on{background:#eef6ff;border-radius:10px;box-shadow:0 0 0 6px #eef6ff}
 </style>
 <div id="ap-card" style="background:linear-gradient(135deg,#eef6ff,#f0fdfa);border:2px solid #bfdbfe;border-radius:18px;padding:16px;margin:20px 0;">
   <p style="font-weight:900;color:#1e3a5f;margin:0 0 2px;font-size:17px;">🎧 Écouter la page</p>
-  <p style="color:#64748b;font-weight:700;font-size:13px;margin:0 0 12px;">Touchez un chapitre pour commencer exactement là. Durée totale : 1 min 18 s</p>
+  <p style="color:#64748b;font-weight:700;font-size:13px;margin:0 0 12px;">Touchez un chapitre pour commencer exactement là. Durée totale : 1 min 17 s</p>
   <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
     <button onclick="apPrev()" aria-label="Chapitre précédent" style="background:#fff;border:2px solid #bfdbfe;border-radius:9999px;width:42px;height:42px;font-size:16px;cursor:pointer;">⏮</button>
     <button id="ap-main" onclick="apToggle()" aria-label="Lecture ou pause" style="background:#0055a5;color:#fff;border:none;border-radius:9999px;width:56px;height:56px;font-size:24px;cursor:pointer;box-shadow:0 6px 16px rgba(0,85,165,.35);">▶</button>
@@ -138,7 +138,7 @@ h2.ap-on{background:#eef6ff;border-radius:10px;box-shadow:0 0 0 6px #eef6ff}
   <audio id="ap-audio" preload="none"></audio>
 </div>
 <script>
-var ap_SECTIONS=[{"t": "Introduction", "src": "audio/blog/parents/01.mp3", "d": 16.9}, {"t": "La capsule du moment", "src": "audio/blog/parents/02.mp3", "d": 18.4}, {"t": "Ressources pour votre famille", "src": "audio/blog/parents/03.mp3", "d": 13.9}, {"t": "Par âge", "src": "audio/blog/parents/04.mp3", "d": 17.7}, {"t": "En famille", "src": "audio/blog/parents/05.mp3", "d": 10.8}];
+var ap_SECTIONS=[{"t": "Introduction", "src": "audio/blog/parents/01.mp3", "d": 16.9}, {"t": "La capsule du moment", "src": "audio/blog/parents/02.mp3", "d": 18.4}, {"t": "Ressources pour votre famille", "src": "audio/blog/parents/03.mp3", "d": 13.9}, {"t": "Par âge", "src": "audio/blog/parents/04.mp3", "d": 16.9}, {"t": "En famille", "src": "audio/blog/parents/05.mp3", "d": 10.8}];
 var ap_H2MODE=true,ap_OFFSET=1,ap_ROOT='';
 var apIdx=-1,apSpeeds=[0.75,1,1.25],apSpd=1;
 var apA=document.getElementById('ap-audio');
@@ -185,12 +185,6 @@ apBuild();
   <div class="space-y-4">
     <h2 class="brand-font text-2xl font-black text-slate-800">🧰 Ressources pour votre famille</h2>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"><div class="bg-white rounded-3xl border border-sky-100 shadow-sm p-5 space-y-3 book-card">
-      <div class="text-4xl">📚</div>
-      <h3 class="brand-font text-lg font-black text-slate-800">Livres gratuits Bébé Adam</h3>
-      <p class="text-sm font-semibold text-slate-500 leading-relaxed">Les couleurs, Bonne nuit, les animaux et leurs sons, Mes premiers mots et Mon corps — à lire et à écouter, dès la naissance.</p>
-      <div class="flex flex-wrap gap-1.5"><span class="inline-block bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-black px-2.5 py-1 rounded-full">0 à 3 ans</span> <span class="inline-block bg-sky-100 text-sky-800 border border-sky-200 text-[11px] font-black px-2.5 py-1 rounded-full">Langagier</span></div>
-      <a href="histoires-gratuites.html" class="inline-block px-4 py-2 bg-qcblue-600 text-white text-sm font-extrabold rounded-xl shadow pop-btn">Lire les livres gratuits</a>
-    </div><div class="bg-white rounded-3xl border border-sky-100 shadow-sm p-5 space-y-3 book-card">
       <div class="text-4xl">🗞️</div>
       <h3 class="brand-font text-lg font-black text-slate-800">Le Petit Journal d'Adam</h3>
       <p class="text-sm font-semibold text-slate-500 leading-relaxed">Une histoire à suivre, des jeux, un coloriage à imprimer et un concours de dessin. Parfait pour un rituel en famille.</p>
@@ -227,12 +221,6 @@ apBuild();
       <div class="flex flex-wrap gap-1.5"><span class="inline-block bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-black px-2.5 py-1 rounded-full">0 à 6 ans</span> <span class="inline-block bg-sky-100 text-sky-800 border border-sky-200 text-[11px] font-black px-2.5 py-1 rounded-full">Créativité</span></div>
       <a href="etoile-a-offrir.html" class="inline-block px-4 py-2 bg-qcblue-600 text-white text-sm font-extrabold rounded-xl shadow pop-btn">Créer une étoile</a>
     </div><div class="bg-white rounded-3xl border border-sky-100 shadow-sm p-5 space-y-3 book-card">
-      <div class="text-4xl">🎨</div>
-      <h3 class="brand-font text-lg font-black text-slate-800">Coloriages</h3>
-      <p class="text-sm font-semibold text-slate-500 leading-relaxed">Coloriages de Noël et des animaux à imprimer, pour occuper les petites mains.</p>
-      <div class="flex flex-wrap gap-1.5"><span class="inline-block bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-black px-2.5 py-1 rounded-full">2 à 6 ans</span> <span class="inline-block bg-sky-100 text-sky-800 border border-sky-200 text-[11px] font-black px-2.5 py-1 rounded-full">Physique et moteur · Créativité</span></div>
-      <a href="livres.html" class="inline-block px-4 py-2 bg-qcblue-600 text-white text-sm font-extrabold rounded-xl shadow pop-btn">Voir les coloriages</a>
-    </div><div class="bg-white rounded-3xl border border-sky-100 shadow-sm p-5 space-y-3 book-card">
       <div class="text-4xl">📻</div>
       <h3 class="brand-font text-lg font-black text-slate-800">Radio Adam</h3>
       <p class="text-sm font-semibold text-slate-500 leading-relaxed">Un seul programme à écouter en continu : les podcasts d’Adam et du Père Noël. Un grand bouton, et ça joue tout seul.</p>
@@ -250,20 +238,14 @@ apBuild();
       <p class="text-sm font-semibold text-slate-500 leading-relaxed">Publiez le dessin de votre enfant dans notre galerie (après approbation) : fierté garantie au retour à la maison !</p>
       <div class="flex flex-wrap gap-1.5"><span class="inline-block bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-black px-2.5 py-1 rounded-full">0 à 6 ans</span> <span class="inline-block bg-sky-100 text-sky-800 border border-sky-200 text-[11px] font-black px-2.5 py-1 rounded-full">Physique et moteur · Créativité</span></div>
       <a href="coin-des-artistes.html" class="inline-block px-4 py-2 bg-qcblue-600 text-white text-sm font-extrabold rounded-xl shadow pop-btn">Voir la galerie</a>
-    </div><div class="bg-white rounded-3xl border border-sky-100 shadow-sm p-5 space-y-3 book-card">
-      <div class="text-4xl">🛒</div>
-      <h3 class="brand-font text-lg font-black text-slate-800">Livres à offrir</h3>
-      <p class="text-sm font-semibold text-slate-500 leading-relaxed">Nos livres papier et PDF : les aventures d’Adam et ses amis, sur Etsy et Amazon.</p>
-      <div class="flex flex-wrap gap-1.5"><span class="inline-block bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-black px-2.5 py-1 rounded-full">4 à 6 ans</span></div>
-      <a href="livres.html" class="inline-block px-4 py-2 bg-qcblue-600 text-white text-sm font-extrabold rounded-xl shadow pop-btn">Voir tous les livres</a>
     </div></div>
   </div>
 
   <div class="space-y-4">
     <h2 class="brand-font text-2xl font-black text-slate-800">👶 Par âge</h2>
     <div class="grid sm:grid-cols-2 gap-4">
-      <div class="bg-amber-50 rounded-3xl border border-amber-100 p-5 space-y-2"><h3 class="font-black text-amber-800">👶 0 à 3 ans — les tout-petits</h3><ul class="text-sm font-semibold text-slate-600 space-y-1"><li>• La collection Bébé Adam : les couleurs, les animaux et leurs sons, les premiers mots et le corps</li><li>• Une phrase par page, une voix douce, des vrais sons d’animaux</li><li>• Les scènes « Touche et écoute » et les berceuses de Bonne nuit</li></ul></div>
-      <div class="bg-sky-50 rounded-3xl border border-sky-100 p-5 space-y-2"><h3 class="font-black text-sky-800">🧒 4 à 6 ans — les grands explorateurs</h3><ul class="text-sm font-semibold text-slate-600 space-y-1"><li>• Les aventures d’Adam et ses amis et le journal à suivre</li><li>• Les jeux en ligne : Cherche Adam, Bataille navale, Adam-Man et X O</li><li>• Le dictionnaire québécois et les coloriages à imprimer</li></ul></div>
+      <div class="bg-amber-50 rounded-3xl border border-amber-100 p-5 space-y-2"><h3 class="font-black text-amber-800">👶 0 à 3 ans — les tout-petits</h3><ul class="text-sm font-semibold text-slate-600 space-y-1"><li>• Des livres doux à écouter avant le dodo, une phrase par page, une voix douce</li><li>• Les scènes « Touche et écoute » et les berceuses</li><li>• <a href="histoires-gratuites.html" class="text-qcblue-600 font-black">Voir les livres gratuits →</a></li></ul></div>
+      <div class="bg-sky-50 rounded-3xl border border-sky-100 p-5 space-y-2"><h3 class="font-black text-sky-800">🧒 4 à 6 ans — les grands explorateurs</h3><ul class="text-sm font-semibold text-slate-600 space-y-1"><li>• Des histoires d’aventure, le journal à suivre et les jeux en ligne</li><li>• Le dictionnaire québécois pour grandir en français</li><li>• <a href="livres.html" class="text-qcblue-600 font-black">Voir tous les livres →</a></li></ul></div>
     </div>
   </div>
 
