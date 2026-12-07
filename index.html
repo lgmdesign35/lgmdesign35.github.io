@@ -120,7 +120,7 @@ h1,h2,h3,h4,.brand-font{font-family:'Fredoka',sans-serif}
 </head>
 <body class="text-slate-800 flex flex-col min-h-screen overflow-x-hidden">
 
-<!-- PROMO-BAR:BEGIN — الشريط الإعلاني الموسمي، يتحدث كل موسم -->
+<!-- PROMO-BAR:BEGIN — Bandeau saisonnier, mis à jour chaque saison -->
 <div id="promo-bar" class="bg-gradient-to-r from-red-700 via-red-600 to-green-700 text-white">
   <div class="max-w-6xl mx-auto px-3 py-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center">
     <span id="promo-text" class="text-xs sm:text-sm font-bold">🎄 Noël approche ! Nos deux livres de Noël sont <span class="text-amber-300 font-black">GRATUITS</span> à lire et à écouter 🎁</span>
@@ -312,25 +312,25 @@ aBuild();
         <h2 class="brand-font text-2xl font-bold text-slate-800">NOS COUPS DE CŒUR AU QUÉBEC</h2>
         <p class="text-sm text-slate-500">Les vedettes de la collection <strong>Adam et ses amis</strong></p>
       </div>
-      <button onclick="switchSiteTab('livres')" class="text-sky-600 hover:text-sky-800 text-sm font-bold">Voir tout le catalogue ➔</button>
+      <button onclick="switchSiteTab('livres')" class="text-sky-600 hover:text-sky-800 text-sm font-bold">Voir toute la bibliothèque ➔</button>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="border border-slate-100 rounded-2xl p-4 bg-slate-50 flex gap-4 items-center">
-        <div class="w-20 h-28 bg-sky-200 rounded-xl flex-shrink-0 flex items-center justify-center font-bold text-sky-700 text-xs text-center p-2 border border-sky-300">Les aventures d'Adam et ses amis</div>
+            <div class="border border-slate-100 rounded-2xl p-4 bg-slate-50 flex gap-4 items-center">
+        <img src="images/patinoire/cover.jpg" alt="Couverture — Adam à la patinoire" class="w-20 h-28 object-cover rounded-xl flex-shrink-0 border-2 border-sky-300 shadow">
         <div>
           <span class="text-xs font-bold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-full">4 à 6 ans</span>
-          <h4 class="brand-font font-bold text-slate-800 text-base mt-1">Les aventures d'Adam et ses amis</h4>
-          <p class="text-xs text-slate-500 mt-1">6 histoires, 71 pages — 3,00 $ CA sur Etsy.</p>
-          <button onclick="openBookModal('aventures')" class="mt-3 text-xs font-bold text-sky-600 hover:underline">Consulter la fiche</button>
+          <h4 class="brand-font font-bold text-slate-800 text-base mt-1">Adam à la patinoire</h4>
+          <p class="text-xs text-slate-500 mt-1">18 pages — livre complet gratuit, avec audio.</p>
+          <button onclick="openBookModal('patinoire')" class="mt-3 text-xs font-bold text-sky-600 hover:underline">Consulter la fiche</button>
         </div>
       </div>
-      <div class="border border-slate-100 rounded-2xl p-4 bg-slate-50 flex gap-4 items-center">
-        <div class="w-20 h-28 bg-emerald-200 rounded-xl flex-shrink-0 flex items-center justify-center font-bold text-emerald-700 text-xs text-center p-2 border border-emerald-300">Adam et ses amis : Le jardin de la coopération</div>
+            <div class="border border-slate-100 rounded-2xl p-4 bg-slate-50 flex gap-4 items-center">
+        <img src="images/couverture-bebe-adam.webp" alt="Couverture — Les couleurs de Bébé Adam" class="w-20 h-28 object-cover rounded-xl flex-shrink-0 border-2 border-sky-300 shadow">
         <div>
-          <span class="text-xs font-bold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-full">4 à 6 ans</span>
-          <h4 class="brand-font font-bold text-slate-800 text-base mt-1">Adam et ses amis : Le jardin de la coopération</h4>
-          <p class="text-xs text-slate-500 mt-1">13 pages — 1,12 $ CA sur Etsy, aussi en livre broché.</p>
-          <button onclick="openBookModal('jardin')" class="mt-3 text-xs font-bold text-sky-600 hover:underline">Consulter la fiche</button>
+          <span class="text-xs font-bold text-sky-600 bg-sky-100 px-2 py-0.5 rounded-full">0 à 3 ans</span>
+          <h4 class="brand-font font-bold text-slate-800 text-base mt-1">Les couleurs de Bébé Adam</h4>
+          <p class="text-xs text-slate-500 mt-1">14 pages — livre complet gratuit, avec audio.</p>
+          <button onclick="openBookModal('bebe')" class="mt-3 text-xs font-bold text-sky-600 hover:underline">Consulter la fiche</button>
         </div>
       </div>
       <div class="border border-red-200 rounded-2xl p-4 bg-red-50 flex gap-4 items-center xmas-feature">
@@ -342,17 +342,6 @@ aBuild();
           <button onclick="openBookModal('noel')" class="mt-3 text-xs font-bold text-red-700 hover:underline">Consulter la fiche</button>
         </div>
       </div>
-      <!-- CHRISTMAS: carte Halloween d'origine (remise en place après les Fêtes) :
-      <div class="border border-slate-100 rounded-2xl p-4 bg-slate-50 flex gap-4 items-center">
-        <div class="w-20 h-28 bg-indigo-200 rounded-xl flex-shrink-0 flex items-center justify-center font-bold text-indigo-700 text-xs text-center p-2 border border-indigo-300">Adam et ses amis : Halloween</div>
-        <div>
-          <span class="text-xs font-bold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-full">4 à 6 ans</span>
-          <h4 class="brand-font font-bold text-slate-800 text-base mt-1">Adam et ses amis : Halloween — 6 histoires</h4>
-          <p class="text-xs text-slate-500 mt-1">71 pages — 3,00 $ CA sur Etsy.</p>
-          <button onclick="openBookModal('halloween')" class="mt-3 text-xs font-bold text-sky-600 hover:underline">Consulter la fiche</button>
-        </div>
-      </div>
-      -->
     </div>
   </div>
     <a href="journal.html" class="block bg-gradient-to-r from-amber-50 to-yellow-50 border-2 border-amber-200 hover:border-amber-300 rounded-3xl p-4 sm:p-5 shadow-sm pop-btn">
@@ -1124,14 +1113,15 @@ aBuild();
 <!-- ================= PAGE : NOS LIVRES ================= -->
 <section id="page-livres" class="site-page hidden space-y-8">
   <div class="text-center max-w-2xl mx-auto space-y-2">
-    <h2 class="brand-font text-3xl font-black text-qcblue-700">ÉDITIONS LGMDESIGN35 - CATALOGUE DE LIVRES</h2>
-    <p class="text-slate-600 text-sm">Par <strong>LGMDesign35</strong> — les livres d'<strong>Adam et ses amis</strong> que les familles du Québec s'arrachent. Choisissez le format qui convient à votre famille : le <strong>PDF à imprimer à la maison</strong> (Etsy) ou le <strong>livre broché à offrir et à garder</strong> (Amazon) — et même des <strong>livres complets gratuits</strong> à lire et à écouter directement sur le site.</p>
+    <h2 class="brand-font text-3xl font-black text-qcblue-700">NOTRE BIBLIOTHÈQUE GRATUITE — 11 LIVRES</h2>
+    <p class="text-slate-600 text-sm">Par <strong>LGMDesign35</strong> — les livres d'<strong>Adam et ses amis</strong> que les familles du Québec s'arrachent. Tous nos livres sont <strong>100 % gratuits</strong> : à lire et à écouter en ligne, ou à télécharger en PDF pour les lire à la maison — pour les 0 à 3 ans comme pour les 4 à 6 ans.</p>
   </div>
   <div class="flex flex-wrap justify-center gap-2 sm:gap-4" id="books-filters" style="scroll-margin-top:84px">
     <button onclick="filterBooks('all')" id="filter-all" class="filter-btn px-4 py-2 rounded-xl font-bold text-xs bg-qcblue-600 text-white shadow">Tous les titres</button>
     <button onclick="filterBooks('2-3')" id="filter-2-3" class="filter-btn px-4 py-2 rounded-xl font-bold text-xs bg-white text-slate-600 border">0-3 ans (Pouponnière/CPE)</button>
     <button onclick="filterBooks('4-6')" id="filter-4-6" class="filter-btn px-4 py-2 rounded-xl font-bold text-xs bg-white text-slate-600 border">4-6 ans (Préscolaire)</button>
   </div>
+    <h3 id="books-group-0-3" class="brand-font text-2xl font-bold text-qcblue-700 mt-6 mb-4">👶 0 à 3 ans <span class="text-base font-bold text-slate-500">— Tout-petits • 7 livres gratuits</span></h3>
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="books-grid" style="scroll-margin-top:84px">
         <div class="book-card bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between" data-age="2-3">
       <div>
@@ -1224,6 +1214,9 @@ aBuild();
       </div>
       <button onclick="openBookModal('bebelesformes')" class="mt-4 w-full py-2.5 bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs rounded-xl transition-all border border-sky-200">CONSULTER LA FICHE</button>
     </div>
+</div>
+<h3 id="books-group-4-6" class="brand-font text-2xl font-bold text-qcblue-700 mt-10 mb-4">🧒 4 à 6 ans <span class="text-base font-bold text-slate-500">— Préscolaire • 4 livres gratuits</span></h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="books-grid-4-6">
     <div class="book-card bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between" data-age="2-3 4-6">
       <div>
         <img loading="lazy" src="images/prepare-noel/cover.jpg" alt="Couverture — Adam prépare Noël" class="w-full h-48 object-cover rounded-2xl mb-4 border border-slate-200">
@@ -1238,102 +1231,6 @@ aBuild();
       </div>
       <button onclick="openBookModal('preparenoel')" class="mt-4 w-full py-2.5 bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs rounded-xl transition-all border border-sky-200">CONSULTER LA FICHE</button>
     </div>
-<div class="book-card bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between" data-age="4-6">
-      <div>
-        <img loading="lazy" src="images/couverture-aventures.jpg" alt="Couverture — Les aventures d'Adam et ses amis" class="w-full h-48 object-cover rounded-2xl mb-4 border border-slate-200">
-        <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full mb-2">Préscolaire (4-6 ans)</span>
-        <h3 class="brand-font text-lg font-bold text-slate-800">Les aventures d'Adam et ses amis</h3>
-        <p class="text-xs text-slate-500 mt-1">6 histoires : le ballon volant, la grande pluie, le voyage en bateau, la nuit des étoiles, le secret de la ruche et la première neige. 71 pages.</p>
-        <p class="text-xs text-emerald-700 font-semibold mt-2">💛 Six histoires pour nourrir l'imagination, enrichir le vocabulaire et créer un rituel de lecture que votre enfant réclamera chaque soir.</p>
-        <div class="mt-3 space-y-2">
-          <a href="https://www.etsy.com/listing/4601808390" target="_blank" rel="noopener" class="block w-full text-center py-2.5 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs rounded-xl shadow transition-all">📥 Version PDF — Etsy (3,00 $ CA) ↗</a>
-          <a href="https://www.etsy.com/listing/4601808390" target="_blank" rel="noopener" class="block w-full text-center py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs rounded-xl shadow transition-all">📥 Acheter sur Etsy — 3,00 $ CA (PDF)</a>
-        </div>
-      </div>
-      <button onclick="openBookModal('aventures')" class="mt-4 w-full py-2.5 bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs rounded-xl transition-all border border-sky-200">CONSULTER LA FICHE</button>
-    </div>
-    <div class="book-card bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between" data-age="4-6">
-      <div>
-        <img loading="lazy" src="images/couverture-halloween.jpg" alt="Couverture — Adam et ses amis : Halloween — 6 histoires" class="w-full h-48 object-cover rounded-2xl mb-4 border border-slate-200">
-        <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full mb-2">Préscolaire (4-6 ans)</span>
-        <h3 class="brand-font text-lg font-bold text-slate-800">Adam et ses amis : Halloween — 6 histoires</h3>
-        <p class="text-xs text-slate-500 mt-1">Un volume de 6 histoires sur le thème d'Halloween, avec Adam et ses amis. 71 pages.</p>
-        <p class="text-xs text-emerald-700 font-semibold mt-2">💛 Des frissons tout doux pour apprivoiser la peur, rire en famille et vivre la magie d'Halloween en français.</p>
-        <div class="mt-3 space-y-2">
-          <a href="https://www.etsy.com/listing/4603634496" target="_blank" rel="noopener" class="block w-full text-center py-2.5 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs rounded-xl shadow transition-all">📥 Version PDF — Etsy (3,00 $ CA) ↗</a>
-          <a href="https://www.etsy.com/listing/4603634496" target="_blank" rel="noopener" class="block w-full text-center py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs rounded-xl shadow transition-all">📥 Acheter sur Etsy — 3,00 $ CA (PDF)</a>
-        </div>
-      </div>
-      <button onclick="openBookModal('halloween')" class="mt-4 w-full py-2.5 bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs rounded-xl transition-all border border-sky-200">CONSULTER LA FICHE</button>
-    </div>
-    <div class="book-card bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between" data-age="4-6">
-      <div>
-        <img loading="lazy" src="images/couverture-jardin.jpg" alt="Couverture — Adam et ses amis : Le jardin de la coopération" class="w-full h-48 object-cover rounded-2xl mb-4 border border-slate-200">
-        <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full mb-2">Préscolaire (4-6 ans)</span>
-        <h3 class="brand-font text-lg font-bold text-slate-800">Adam et ses amis : Le jardin de la coopération</h3>    <p class="text-xs text-slate-500 mt-1">Une histoire de coopération et d'entraide dans le jardin, avec Adam et ses amis. 13 pages.</p>
-        <p class="text-xs text-emerald-700 font-semibold mt-2">💛 Une belle leçon de coopération et d'entraide, à hauteur de jardin — le premier livre que beaucoup de familles québécoises offrent.</p>
-        <div class="mt-3 space-y-2">
-          <a href="https://www.etsy.com/listing/4601160031" target="_blank" rel="noopener" class="block w-full text-center py-2.5 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs rounded-xl shadow transition-all">📥 Version PDF — Etsy (1,12 $ CA) ↗</a>
-          <a href="https://www.etsy.com/listing/4601160031" target="_blank" rel="noopener" class="block w-full text-center py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs rounded-xl shadow transition-all">📥 Acheter sur Etsy — 1,12 $ CA (PDF)</a>
-          
-        </div>
-      </div>
-      <button onclick="openBookModal('jardin')" class="mt-4 w-full py-2.5 bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs rounded-xl transition-all border border-sky-200">CONSULTER LA FICHE</button>
-    </div>
-    <div class="book-card bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between" data-age="4-6">
-      <div>
-        <img loading="lazy" src="images/couverture-ecoute.jpg" alt="Couverture — Adam apprend à écouter" class="w-full h-48 object-cover rounded-2xl mb-4 border border-slate-200">
-        <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full mb-2">Préscolaire (4-6 ans)</span>
-        <h3 class="brand-font text-lg font-bold text-slate-800">Adam apprend à écouter</h3>
-        <p class="text-xs text-slate-500 mt-1">Avec son lapin, son canard, son renard et sa mamie, Adam découvre que écouter, c'est aimer. 30 pages.</p>
-        <p class="text-xs text-emerald-700 font-semibold mt-2">💛 Écouter les autres — et les plus grands — avec le cœur : une valeur qui se transmet une histoire à la fois.</p>
-        <div class="mt-3 space-y-2">
-          <a href="pdfs/adam-ecoute-apercu-5-pages.pdf" target="_blank" rel="noopener" class="block w-full text-center py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl shadow transition-all">📖 Lire l'aperçu gratuit (5 pages) ↗</a>
-          <a href="https://www.amazon.ca/dp/B0HR65YF6S" target="_blank" rel="noopener" class="block w-full text-center py-2.5 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold text-xs rounded-xl shadow transition-all">📚 Livre broché — Amazon ↗</a>
-          <a href="https://www.etsy.com/listing/4623670811" target="_blank" rel="noopener" class="block w-full text-center py-2.5 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs rounded-xl shadow transition-all">📥 Version PDF — Etsy (3,00 $ CA) ↗</a>
-        </div>
-      </div>
-      <button onclick="openBookModal('ecoute')" class="mt-4 w-full py-2.5 bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs rounded-xl transition-all border border-sky-200">CONSULTER LA FICHE</button>
-    </div>
-    <div class="book-card bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between" data-age="2-3">
-      <div>
-            <img loading="lazy" src="images/couverture-bonne-nuit.jpg" alt="Couverture — Bonne nuit, Adam !" class="w-full h-48 object-cover rounded-2xl mb-4 border border-slate-200">
-        <span class="inline-block px-3 py-1 bg-sky-100 text-sky-700 text-xs font-bold rounded-full mb-2">Tout-petits (1-2 ans)</span>
-        <h3 class="brand-font text-lg font-bold text-slate-800">Bonne nuit, Adam !</h3>
-        <p class="text-xs text-slate-500 mt-1">Une histoire toute douce pour le coucher, avec Adam. 24 pages.</p>
-        <p class="text-xs text-emerald-700 font-semibold mt-2">💛 Une histoire toute douce pour apprivoiser le coucher, en français.</p>
-        <div class="mt-3 space-y-2">
-          <a href="https://www.etsy.com/listing/4623667943" target="_blank" rel="noopener" class="block w-full text-center py-2.5 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs rounded-xl shadow transition-all">📥 Version PDF — Etsy (3,00 $ CA) ↗</a>
-        </div>
-      </div>
-      <button onclick="openBookModal('bonnenuit')" class="mt-4 w-full py-2.5 bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs rounded-xl transition-all border border-sky-200">CONSULTER LA FICHE</button>
-    </div>
-    <div class="book-card bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between" data-age="2-3 4-6">
-      <div>
-        <img loading="lazy" src="images/couverture-lettres.jpg" alt="Couverture — Adam et ses amis : Les lettres" class="w-full h-48 object-cover rounded-2xl mb-4 border border-slate-200">
-        <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full mb-2">Préscolaire (2-6 ans)</span>
-        <h3 class="brand-font text-lg font-bold text-slate-800">Adam et ses amis : Les lettres</h3>
-        <p class="text-xs text-slate-500 mt-1">Adam et ses amis découvrent les lettres de l'alphabet. 33 pages.</p>
-        <p class="text-xs text-emerald-700 font-semibold mt-2">💛 Apprendre les lettres en s'amusant, avec Adam et ses amis.</p>
-        <div class="mt-3 space-y-2">
-          <a href="https://www.etsy.com/listing/4623669355" target="_blank" rel="noopener" class="block w-full text-center py-2.5 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs rounded-xl shadow transition-all">📥 Version PDF — Etsy (3,00 $ CA) ↗</a>
-        </div>
-      </div>
-      <button onclick="openBookModal('lettres')" class="mt-4 w-full py-2.5 bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs rounded-xl transition-all border border-sky-200">CONSULTER LA FICHE</button>
-    </div>
-    <div class="book-card bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between" data-age="2-3 4-6">
-      <div>
-        <img loading="lazy" src="images/couverture-2histoires.jpg" alt="Couverture — Adam et ses amis : 2 histoires" class="w-full h-48 object-cover rounded-2xl mb-4 border border-slate-200">
-        <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full mb-2">Préscolaire (3-6 ans)</span>
-        <h3 class="brand-font text-lg font-bold text-slate-800">Adam et ses amis : 2 histoires</h3>
-        <p class="text-xs text-slate-500 mt-1">Deux histoires avec Adam et ses amis, à lire en famille. 25 pages.</p>
-        <p class="text-xs text-emerald-700 font-semibold mt-2">💛 Deux histoires pour rire, rêver et bien grandir, en français.</p>
-        <div class="mt-3 space-y-2">
-          <a href="https://www.etsy.com/listing/4623677646" target="_blank" rel="noopener" class="block w-full text-center py-2.5 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs rounded-xl shadow transition-all">📥 Version PDF — Etsy (3,00 $ CA) ↗</a>
-        </div>
-      </div>
-      <button onclick="openBookModal('histoires2')" class="mt-4 w-full py-2.5 bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs rounded-xl transition-all border border-sky-200">CONSULTER LA FICHE</button>
-    </div>
     <div class="book-card bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between" data-age="4-6">
       <div>
         <img loading="lazy" src="images/couverture-noel.jpg" alt="Couverture — Adam et ses amis : L'étoile de Noël" class="w-full h-48 object-cover rounded-2xl mb-4 border border-slate-200">
@@ -1347,31 +1244,33 @@ aBuild();
       </div>
       <button onclick="openBookModal('noel')" class="mt-4 w-full py-2.5 bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs rounded-xl transition-all border border-sky-200">CONSULTER LA FICHE</button>
     </div>
-          <div class="book-card bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between" data-age="2-3 4-6">
+    <div class="book-card bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between" data-age="4-6">
       <div>
-        <img loading="lazy" src="images/coloriage-noel-01.png" alt="Couverture — Coloriage de Noël" class="w-full h-48 object-cover rounded-2xl mb-4 border border-slate-200">
-        <span class="inline-block px-3 py-1 bg-red-100 text-red-700 text-xs font-bold rounded-full mb-2">Coloriage (2-6 ans)</span>
-        <h3 class="brand-font text-lg font-bold text-slate-800">Coloriage de Noël — Adam et ses amis</h3>
-        <p class="text-xs text-slate-500 mt-1">22 pages à colorier : le père Noël, son traîneau, le sapin, le bonhomme de neige et les cadeaux… avec Adam, Lapin, Canard et Renard. PDF à imprimer à la maison.</p>
-        <p class="text-xs text-emerald-700 font-semibold mt-2">💛 À imprimer à la maison, pour colorier en attendant Noël.</p>
+        <img loading="lazy" src="images/patinoire/cover.jpg" alt="Couverture — Adam à la patinoire" class="w-full h-48 object-cover rounded-2xl mb-4 border border-slate-200">
+        <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full mb-2">Préscolaire (4-6 ans)</span> <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full mb-2">Gratuit — avec audio</span> <span class="inline-block px-3 py-1 bg-sky-100 text-sky-700 text-xs font-bold rounded-full mb-2">⛸️ Nouveau — Hiver 2026</span>
+        <h3 class="brand-font text-lg font-bold text-slate-800">Adam à la patinoire</h3>
+        <p class="text-xs text-slate-500 mt-1">Le livre complet, offert gratuitement : la patinoire du quartier ouvre, Adam tombe, se relève, aide Lapin et patine tout seul comme un oiseau. Une histoire d'hiver pour les 4 à 6 ans, avec lecture audio page par page et une question à chaque page. Livre complet, 100 % gratuit.</p>
+        <p class="text-xs text-emerald-700 font-semibold mt-2">💛 La nouvelle histoire d'hiver, à lire, à écouter et à jouer ensemble.</p>
         <div class="mt-3 space-y-2">
-          <a href="https://www.etsy.com/listing/4618334849" target="_blank" rel="noopener" class="block w-full text-center py-2.5 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs rounded-xl shadow transition-all">📥 Version PDF — Etsy (3,00 $ CA) ↗</a>
+          <a href="adam-a-la-patinoire.html" class="block w-full text-center py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl shadow transition-all">📖 Lire et écouter le livre gratuit ↗</a>
+          <a href="pdf/adam-a-la-patinoire.pdf" target="_blank" rel="noopener" class="block w-full text-center py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow transition-all">📄 Le PDF complet (18 pages) ↗</a>
         </div>
       </div>
-      <button onclick="openBookModal('colonoel')" class="mt-4 w-full py-2.5 bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs rounded-xl transition-all border border-sky-200">CONSULTER LA FICHE</button>
+      <button onclick="openBookModal('patinoire')" class="mt-4 w-full py-2.5 bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs rounded-xl transition-all border border-sky-200">CONSULTER LA FICHE</button>
     </div>
     <div class="book-card bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between" data-age="4-6">
       <div>
-        <img loading="lazy" src="images/couverture-coloriage-animaux.jpg" alt="Couverture — Coloriage des animaux" class="w-full h-48 object-cover rounded-2xl mb-4 border border-slate-200">
-        <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full mb-2">Coloriage (4-6 ans)</span>
-        <h3 class="brand-font text-lg font-bold text-slate-800">Coloriage des animaux — Adam et ses amis</h3>
-        <p class="text-xs text-slate-500 mt-1">45 animaux à colorier : lion, girafe, éléphant, dauphin, pingouin, renard… Des lignes épaisses et claires, parfaites pour les petites mains. PDF à imprimer à la maison.</p>
-        <p class="text-xs text-emerald-700 font-semibold mt-2">💛 Les animaux préférés des enfants, à colorier encore et encore.</p>
+        <img loading="lazy" src="images/couverture-citrouille.jpg" alt="Couverture — La citrouille courageuse" class="w-full h-48 object-cover rounded-2xl mb-4 border border-slate-200">
+        <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full mb-2">Préscolaire (4-6 ans)</span> <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full mb-2">Gratuit</span>
+        <h3 class="brand-font text-lg font-bold text-slate-800">La citrouille courageuse</h3>
+        <p class="text-xs text-slate-500 mt-1">La première histoire gratuite d'Adam et ses amis : une histoire d'Halloween sur la bravoure et le partage des bonbons. 14 pages, pour les 4 à 6 ans — offerte en entier, avec son film animé. Livre complet, 100 % gratuit.</p>
+        <p class="text-xs text-emerald-700 font-semibold mt-2">💛 Une histoire de bravoure, à lire en famille avant Halloween.</p>
         <div class="mt-3 space-y-2">
-          <a href="https://www.etsy.com/listing/4601723506" target="_blank" rel="noopener" class="block w-full text-center py-2.5 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs rounded-xl shadow transition-all">📥 Version PDF — Etsy (2,25 $ CA) ↗</a>
+          <a href="pdfs/adam-citrouille.pdf" target="_blank" rel="noopener" class="block w-full text-center py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl shadow transition-all">📖 Lire l'histoire (PDF) ↗</a>
+          <a href="https://www.youtube.com/shorts/VMq2Qhd-uTU" target="_blank" rel="noopener" class="block w-full text-center py-2.5 bg-red-500 hover:bg-red-600 text-white font-bold text-xs rounded-xl shadow transition-all">🎬 Voir le film animé ↗</a>
         </div>
       </div>
-      <button onclick="openBookModal('coloanimaux')" class="mt-4 w-full py-2.5 bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs rounded-xl transition-all border border-sky-200">CONSULTER LA FICHE</button>
+      <button onclick="openBookModal('citrouille')" class="mt-4 w-full py-2.5 bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-xs rounded-xl transition-all border border-sky-200">CONSULTER LA FICHE</button>
     </div>
 </div>
   <p id="books-empty-msg" class="hidden text-center text-sm font-bold text-slate-500 bg-white border border-slate-200 rounded-2xl p-6">Découvre nos histoires gratuites à lire et écouter, et nos jeux d'éveil.</p>
@@ -1624,10 +1523,15 @@ function filterBooks(age){
   var activeBtn=document.getElementById('filter-'+age);
   if(activeBtn){activeBtn.classList.remove('bg-white','text-slate-600');activeBtn.classList.add('bg-qcblue-600','text-white');}
   var visible=0;
-  document.querySelectorAll('#books-grid .book-card').forEach(function(card){
+  document.querySelectorAll('#books-grid .book-card, #books-grid-4-6 .book-card').forEach(function(card){
     var ages=(card.getAttribute('data-age')||'').split(' ');
     if(age==='all'||ages.indexOf(age)!==-1){card.classList.remove('hidden');visible++;}else card.classList.add('hidden');
   });
+  var v03=false,v46=false;
+  document.querySelectorAll('#books-grid .book-card').forEach(function(c){if(!c.classList.contains('hidden'))v03=true;});
+  document.querySelectorAll('#books-grid-4-6 .book-card').forEach(function(c){if(!c.classList.contains('hidden'))v46=true;});
+  var g03=document.getElementById('books-group-0-3');if(g03)g03.classList.toggle('hidden',!v03);
+  var g46=document.getElementById('books-group-4-6');if(g46)g46.classList.toggle('hidden',!v46);
   var emptyMsg=document.getElementById('books-empty-msg');
   if(emptyMsg)emptyMsg.classList.toggle('hidden',visible>0);
   var target=document.getElementById('books-filters')||document.getElementById('books-grid');
