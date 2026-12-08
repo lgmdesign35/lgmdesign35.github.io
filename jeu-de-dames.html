@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="fr-CA">
+  <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GN5N4XJKB1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GN5N4XJKB1');
+</script>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Jeu de dames — saute par-dessus les pions de ton ami pour gagner ! Joue seul contre l'ordinateur, à deux sur le même écran ou en ligne avec un ami. Un jeu d'Adam et ses amis, pour les 5 à 6 ans." />
+    <link rel="icon" href="data:," />
+    <title>Jeu de dames — saute et gagne ! | Adam et ses amis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+    <style>
+      :root{
+        --bg:#8fd3ee;
+        --bg-deep:#3d9bc4;
+        --card:#ffffff;
+        --card-soft:#eaf7fd;
+        --ink:#0b3552;
+        --ink-soft:#3d6480;
+        --sea:#2e9fd8;
+        --sea-dark:#1b7fb8;
+        --board:#1668a0;
+        --yellow:#ffc93c;
+        --yellow-dark:#d99e06;
+        --red:#ff6b5e;
+        --red-dark:#c94a3e;
+        --green:#25b06a;
+        --green-dark:#1c9457;
+        --line:#bfe6f5;
+        --shadow:0 6px 0 rgba(11,53,82,.18);
+        --radius:18px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#062741;
+          --bg-deep:#041a2e;
+          --card:#0d3a5c;
+          --card-soft:#0a304e;
+          --ink:#eaf7ff;
+          --ink-soft:#a9cde4;
+          --sea:#1668a0;
+          --sea-dark:#0f5485;
+          --board:#0f5485;
+          --line:#17557f;
+          --shadow:0 6px 0 rgba(0,0,0,.35);
+        }
+      }
+      *{ box-sizing:border-box; }
+      html,body{ margin:0; padding:0; }
+      body{
+        font-family:"Baloo 2","Comic Sans MS",system-ui,-apple-system,"Segoe UI",sans-serif;
+        background:linear-gradient(180deg,var(--bg) 0%,var(--bg-deep) 100%);
+        background-attachment:fixed;
+        color:var(--ink);
+        min-height:100vh;
+        -webkit-tap-highlight-color:transparent;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]){ min-height:2.25rem; }
+      button{ font-family:inherit; cursor:pointer; }
+      .wrap{ max-width:680px; margin:0 auto; padding:14px 14px 30px; }
+      .topbar{ display:flex; justify-content:flex-end; gap:8px; }
+      .icon-btn{
+        border:none; background:var(--card); color:var(--ink);
+        width:46px; height:46px; border-radius:50%;
+        font-size:1.3rem; box-shadow:var(--shadow);
+        display:inline-flex; align-items:center; justify-content:center;
+      }
+      .icon-btn:active{ transform:translateY(2px); box-shadow:none; }
+      h1.title{
+        text-align:center; font-size:clamp(2rem,8vw,3rem); font-weight:800;
+        margin:6px 0 2px; color:var(--ink); letter-spacing:.5px;
+      }
+      .subtitle{ text-align:center; font-size:clamp(1rem,4vw,1.2rem); color:var(--ink-soft); font-weight:600; margin:0 0 18px; }
+      .card{
+        background:var(--card); border-radius:var(--radius);
+        box-shadow:var(--shadow); padding:16px; margin-bottom:16px;
+      }
+      .card h2{ margin:0 0 10px; font-size:1.25rem; font-weight:800; }
+      .card p{ margin:8px 0; font-weight:600; line-height:1.5; }
+      .btn{
+        display:block; width:100%; border:none; border-radius:14px;
+        padding:14px 16px; font-size:1.15rem; font-weight:800; color:#fff;
+        background:var(--sea-dark); box-shadow:0 5px 0 rgba(11,53,82,.35);
+        margin-bottom:10px; text-align:center;
+      }
+      .btn:active{ transform:translateY(3px); box-shadow:0 2px 0 rgba(11,53,82,.35); }
+      .btn.yellow{ background:#f5b301; color:#0b3552; box-shadow:0 5px 0 var(--yellow-dark); }
+      .btn.yellow:active{ box-shadow:0 2px 0 var(--yellow-dark); }
+      .btn.red{ background:var(--red); box-shadow:0 5px 0 var(--red-dark); }
+      .btn.red:active{ box-shadow:0 2px 0 var(--red-dark); }
+      .btn.green{ background:var(--green); box-shadow:0 5px 0 var(--green-dark); }
+      .btn.green:active{ box-shadow:0 2px 0 var(--green-dark); }
+      .btn.ghost{ background:var(--card-soft); color:var(--ink); box-shadow:0 5px 0 var(--line); }
+      .btn:disabled{ opacity:.45; cursor:not-allowed; transform:none; }
+      .btn-row{ display:flex; gap:10px; }
+      .btn-row .btn{ flex:1; }
+      .hidden{ display:none !important; }
+      .banner{
+        text-align:center; font-size:clamp(1.15rem,5vw,1.45rem); font-weight:800;
+        border-radius:14px; padding:12px; margin-bottom:14px; color:#fff;
+        background:var(--sea-dark); box-shadow:var(--shadow);
+      }
+      .banner.myturn{ background:var(--green); }
+      .banner.wait{ background:var(--sea-dark); }
+      .score{
+        text-align:center; font-weight:800; font-size:1.05rem; margin-bottom:12px;
+        background:var(--card-soft); border-radius:999px; padding:7px 10px;
+      }
+      .status{ text-align:center; font-weight:700; font-size:1.05rem; min-height:1.5em; margin:6px 0; }
+      .status.err{ color:#c94a3e; }
+      .status.ok{ color:#1c9457; }
+      .code-input{
+        display:block; width:190px; margin:0 auto; text-align:center;
+        font-family:inherit; font-size:1.8rem; font-weight:800; letter-spacing:.4em;
+        padding:10px 8px; border-radius:14px; border:3px solid var(--line);
+        background:var(--card-soft); color:var(--ink);
+      }
+      .big-code{
+        text-align:center; font-size:3rem; font-weight:800; letter-spacing:.35em;
+        background:var(--card-soft); border-radius:14px; padding:10px; margin:10px 0;
+      }
+      /* Damier */
+      .board{
+        display:grid; grid-template-columns:repeat(8, 1fr); gap:0;
+        width:100%; max-width:460px; margin:0 auto;
+        background:#b58863; padding:8px; border-radius:16px;
+        box-shadow:var(--shadow);
+      }
+      .sq{
+        aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;
+        position:relative; min-height:34px;
+      }
+      .sq.light{ background:#f0d9b5; }
+      .sq.dark{ background:#b58863; }
+      .piece{
+        width:84%; height:84%; border-radius:50%;
+        display:flex; align-items:center; justify-content:center;
+        font-size:clamp(1rem,4.5vw,1.45rem); line-height:1;
+        box-shadow:inset 0 -4px 0 rgba(0,0,0,.22), inset 0 3px 0 rgba(255,255,255,.45);
+        animation:pop .25s ease;
+      }
+      .piece.y{ background:var(--yellow); }
+      .piece.r{ background:var(--red); }
+      .piece.sel{ outline:4px solid #fff; outline-offset:1px; transform:scale(1.1); }
+      .sq.dest{ cursor:pointer; }
+      .sq.dest::after{
+        content:""; position:absolute; width:34%; height:34%; border-radius:50%;
+        background:rgba(37,176,106,.9);
+      }
+      .sq.dest-cap::after{
+        content:""; position:absolute; width:76%; height:76%; border-radius:50%;
+        border:4px solid rgba(255,107,94,.95); background:transparent;
+      }
+      @keyframes pop{ 0%{ transform:scale(.3); } 70%{ transform:scale(1.12); } 100%{ transform:scale(1); } }
+      @media (prefers-color-scheme: dark){
+        .sq.light{ background:#e6cfa5; }
+        .sq.dark{ background:#8a5f43; }
+        .board{ background:#8a5f43; }
+      }
+      .msg{ text-align:center; font-size:1.1rem; font-weight:700; min-height:1.6em; margin:8px 0 2px; }
+      /* Fin de partie */
+      .overlay{
+        position:fixed; inset:0; background:rgba(4,26,46,.55);
+        display:flex; align-items:center; justify-content:center; padding:18px; z-index:40;
+      }
+      .overlay .card{ max-width:420px; width:100%; text-align:center; margin:0; }
+      .overlay .emoji-big{ font-size:3.4rem; }
+      .overlay h2{ font-size:1.6rem; }
+      footer{ text-align:center; color:var(--ink); opacity:.75; font-weight:600; font-size:.9rem; padding:8px 0 4px; }
+      #confetti{ position:fixed; inset:0; pointer-events:none; z-index:50; }
+    </style>
+  </head>
+  <body>
+<div style="position:sticky;top:0;z-index:50;background:#FFF9F0;border-bottom:1px solid #FDE68A;padding:10px 16px;font-family:sans-serif"><a href="index.html" style="color:#047857;font-weight:700;font-size:14px;text-decoration:none">← Retour aux jeux — Adam et ses amis (lgmdesign35.com)</a></div>
+    <canvas id="confetti" class="hidden"></canvas>
+    <div class="wrap">
+      <div class="topbar">
+        <button class="icon-btn" id="soundBtn" aria-label="Son activé ou coupé">🔊</button>
+        <button class="icon-btn hidden" id="homeBtn" aria-label="Retour à l'accueil">🏠</button>
+      </div>
+
+      <!-- ============ ACCUEIL ============ -->
+      <section id="screen-home">
+        <h1 class="title">⚪ Jeu de dames</h1>
+        <p class="subtitle">Saute par-dessus les pions de ton ami pour gagner&nbsp;!</p>
+
+        <div class="card">
+          <h2>🟡 Comment jouer&nbsp;?</h2>
+          <p>👆 Touche un de tes pions jaunes, puis touche une case pour le déplacer en diagonale.</p>
+          <p>🎯 Saute par-dessus un pion rouge pour le prendre&nbsp;! Si tu peux sauter encore, continue avec le même pion.</p>
+          <p>👑 Un pion qui arrive tout en haut devient une <strong>dame</strong> : elle se déplace en diagonale dans tous les sens&nbsp;!</p>
+          <p>🏆 Gagne en prenant tous les pions de ton adversaire — ou en le bloquant&nbsp;!</p>
+          <p>💪 Le niveau <strong>Difficile</strong> est un vrai défi : l'ordinateur réfléchit plusieurs coups à l'avance&nbsp;!</p>
+        </div>
+
+        <div class="card">
+          <button class="btn yellow" id="btnSoloFacile">🤖 Seul — 😊 Facile</button>
+          <div style="height:6px"></div>
+          <button class="btn yellow" id="btnSoloDifficile">🤖 Seul — 💪 Difficile</button>
+          <div style="height:6px"></div>
+          <button class="btn red" id="btnDuo">👥 À deux sur le même écran</button>
+          <p class="status">Pour les 5 à 6 ans — une partie dure quelques minutes&nbsp;!</p>
+        </div>
+
+        <div class="card">
+          <button class="btn" id="btnOnline">🌐 En ligne avec un ami</button>
+          <div id="onlinePanel" class="hidden">
+            <div style="height:10px"></div>
+            <button class="btn green" id="btnCreate">➕ Créer une partie</button>
+            <p style="text-align:center;font-weight:700;margin:10px 0 6px;">— ou rejoins la partie de ton ami —</p>
+            <input class="code-input" id="joinCode" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000" aria-label="Code de la partie" />
+            <div style="height:10px"></div>
+            <button class="btn" id="btnJoin">🔑 Rejoindre</button>
+            <p class="status" id="homeStatus"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SALLE D'ATTENTE ============ -->
+      <section id="screen-wait" class="hidden">
+        <h1 class="title">⚪ Jeu de dames</h1>
+        <div class="card">
+          <h2 style="text-align:center;">Donne ce code à ton ami&nbsp;:</h2>
+          <div class="big-code" id="waitCode">····</div>
+          <button class="btn ghost" id="btnCopy">📋 Copier le code</button>
+          <p class="status" id="waitStatus">En attente de ton ami…</p>
+          <button class="btn red" id="btnCancelWait">✖️ Annuler</button>
+        </div>
+      </section>
+
+      <!-- ============ PARTIE ============ -->
+      <section id="screen-game" class="hidden">
+        <div class="score" id="scoreLine"></div>
+        <div class="banner myturn" id="turnBanner">🟡 À toi de jouer&nbsp;!</div>
+        <div class="board" id="board"></div>
+        <p class="msg" id="gameMsg"></p>
+        <div style="height:10px"></div>
+        <div class="btn-row">
+          <button class="btn green" id="btnReplay">🔁 Rejouer</button>
+          <button class="btn ghost" id="btnQuit">🏠 Accueil</button>
+        </div>
+      </section>
+
+      <footer>Jeu de dames — un jeu d'Adam et ses amis</footer>
+    </div>
+
+    <!-- ============ FIN DE PARTIE ============ -->
+    <div class="overlay hidden" id="endOverlay">
+      <div class="card">
+        <div class="emoji-big" id="endEmoji">🏆</div>
+        <h2 id="endTitle"></h2>
+        <p id="endText" style="font-weight:600;"></p>
+        <p class="score" id="endScore"></p>
+        <button class="btn green" id="btnRematch">🔁 Rejouer&nbsp;!</button>
+        <button class="btn ghost" id="btnEndHome">🏠 Retour à l'accueil</button>
+      </div>
+    </div>
+
+    <!-- ============ AMI PARTI ============ -->
+    <div class="overlay hidden" id="byeOverlay">
+      <div class="card">
+        <div class="emoji-big">👋</div>
+        <h2>Ton ami s'est déconnecté</h2>
+        <p style="font-weight:600;">Ton ami s'est déconnecté — on rejoue&nbsp;?</p>
+        <button class="btn green" id="btnByeRematch">🔁 Nouvelle partie en ligne</button>
+        <button class="btn ghost" id="btnByeHome">🏠 Retour à l'accueil</button>
+      </div>
+    </div>
+
+    <script>
+    "use strict";
+    /* ============ Logique pure (testable) ============ */
+    var N = 8;
+    /* Pièces : 0 vide, 1 pion jaune, 2 pion rouge, 3 dame jaune, 4 dame rouge */
+    function newBoard(){
+      var b = [], r, c;
+      for (r = 0; r < N; r++){ b.push([]); for (c = 0; c < N; c++) b[r].push(0); }
+      for (r = 0; r < 3; r++) for (c = 0; c < N; c++) if ((r + c) % 2 === 1) b[r][c] = 2;
+      for (r = 5; r < 8; r++) for (c = 0; c < N; c++) if ((r + c) % 2 === 1) b[r][c] = 1;
+      return b;
+    }
+    function playerOf(v){ return (v === 1 || v === 3) ? 1 : (v === 2 || v === 4) ? 2 : 0; }
+    function isKing(v){ return v === 3 || v === 4; }
+    function cloneBoard(b){ return b.map(function(row){ return row.slice(); }); }
+    function onBoard(r, c){ return r >= 0 && r < N && c >= 0 && c < N; }
+    function forwardDir(player){ return player === 1 ? -1 : 1; }
+    function crownRow(player){ return player === 1 ? 0 : 7; }
+    function dirsFor(v){
+      if (isKing(v)) return [[-1,-1],[-1,1],[1,-1],[1,1]];
+      var d = forwardDir(playerOf(v));
+      return [[d,-1],[d,1]];
+    }
+    /* Sauts d'un seul pas (pour le jeu pas à pas) */
+    function genSingleJumps(board, r, c){
+      var v = board[r][c];
+      if (!v) return [];
+      var out = [], dirs = dirsFor(v), i, dr, dc, mr, mc, lr, lc, mid;
+      for (i = 0; i < dirs.length; i++){
+        dr = dirs[i][0]; dc = dirs[i][1];
+        mr = r + dr; mc = c + dc; lr = r + 2 * dr; lc = c + 2 * dc;
+        if (!onBoard(lr, lc) || board[lr][lc] !== 0) continue;
+        mid = board[mr][mc];
+        if (!mid || playerOf(mid) === playerOf(v)) continue;
+        out.push({ to: [lr, lc], cap: [mr, mc] });
+      }
+      return out;
+    }
+    /* Chaînes de sauts complètes (un tour entier) */
+    function genJumpsFrom(board, r, c){
+      var v = board[r][c];
+      if (!v) return [];
+      var out = [];
+      var dirs = dirsFor(v);
+      function dfs(b, cr, cc, steps, caps){
+        var i, dr, dc, mr, mc, lr, lc, mid, b2, ns, nc, before;
+        for (i = 0; i < dirs.length; i++){
+          dr = dirs[i][0]; dc = dirs[i][1];
+          mr = cr + dr; mc = cc + dc; lr = cr + 2 * dr; lc = cc + 2 * dc;
+          if (!onBoard(lr, lc) || b[lr][lc] !== 0) continue;
+          mid = b[mr][mc];
+          if (!mid || playerOf(mid) === playerOf(v)) continue;
+          b2 = cloneBoard(b);
+          b2[mr][mc] = 0; b2[cr][cc] = 0; b2[lr][lc] = v;
+          ns = steps.concat([[lr, lc]]); nc = caps.concat([[mr, mc]]);
+          if (!isKing(v) && lr === crownRow(playerOf(v))){ out.push({ steps: ns, caps: nc }); continue; }
+          before = out.length;
+          dfs(b2, lr, lc, ns, nc);
+          if (out.length === before) out.push({ steps: ns, caps: nc });
+        }
+      }
+      dfs(board, r, c, [[r, c]], []);
+      return out;
+    }
+    /* Tous les coups légaux d'un joueur (chaînes complètes) */
+    function genMoves(board, player){
+      var out = [], r, c, v, dirs, i, dr, dc, nr, nc, jumps, j;
+      for (r = 0; r < N; r++) for (c = 0; c < N; c++){
+        v = board[r][c];
+        if (!v || playerOf(v) !== player) continue;
+        jumps = genJumpsFrom(board, r, c);
+        for (j = 0; j < jumps.length; j++) out.push(jumps[j]);
+        dirs = dirsFor(v);
+        for (i = 0; i < dirs.length; i++){
+          dr = dirs[i][0]; dc = dirs[i][1];
+          nr = r + dr; nc = c + dc;
+          if (onBoard(nr, nc) && board[nr][nc] === 0) out.push({ steps: [[r, c], [nr, nc]], caps: [] });
+        }
+      }
+      return out;
+    }
+    function countPieces(board, player){
+      var n = 0, r, c;
+      for (r = 0; r < N; r++) for (c = 0; c < N; c++) if (playerOf(board[r][c]) === player) n++;
+      return n;
+    }
+    function applyMove(board, move){
+      var b = cloneBoard(board);
+      var from = move.steps[0], to = move.steps[move.steps.length - 1];
+      var v = b[from[0]][from[1]], i;
+      b[from[0]][from[1]] = 0;
+      for (i = 0; i < move.caps.length; i++) b[move.caps[i][0]][move.caps[i][1]] = 0;
+      if (!isKing(v) && to[0] === crownRow(playerOf(v))) v = playerOf(v) === 1 ? 3 : 4;
+      b[to[0]][to[1]] = v;
+      return b;
+    }
+    function evaluateEnd(board, nextPlayer, halfMoves){
+      if (countPieces(board, nextPlayer) === 0) return { over: true, winner: nextPlayer === 1 ? 2 : 1, draw: false };
+      if (genMoves(board, nextPlayer).length === 0) return { over: true, winner: nextPlayer === 1 ? 2 : 1, draw: false };
+      if (halfMoves >= 40) return { over: true, winner: null, draw: true };
+      return null;
+    }
+    /* IA Facile : une prise si possible, sinon un coup au hasard (plutôt vers l'avant) */
+    function aiChoose(board, ai, human){
+      var moves = genMoves(board, ai), caps, adv;
+      caps = moves.filter(function(m){ return m.caps.length > 0; });
+      if (caps.length) return caps[Math.floor(Math.random() * caps.length)];
+      adv = moves.filter(function(m){
+        var v = board[m.steps[0][0]][m.steps[0][1]];
+        if (isKing(v)) return false;
+        return (m.steps[1][0] - m.steps[0][0]) === forwardDir(ai);
+      });
+      if (adv.length && Math.random() < 0.7) return adv[Math.floor(Math.random() * adv.length)];
+      return moves[Math.floor(Math.random() * moves.length)];
+    }
+    function evalBoard(board, ai){
+      var human = ai === 1 ? 2 : 1, s = 0, r, c, v, sign, prog;
+      for (r = 0; r < N; r++) for (c = 0; c < N; c++){
+        v = board[r][c];
+        if (!v) continue;
+        sign = playerOf(v) === ai ? 1 : -1;
+        s += sign * (isKing(v) ? 300 : 100);
+        if (!isKing(v)){
+          prog = playerOf(v) === 1 ? (7 - r) : r;
+          s += sign * prog * 5;
+        }
+        if (r >= 2 && r <= 5 && c >= 2 && c <= 5) s += sign * 6;
+      }
+      s += (genMoves(board, ai).length - genMoves(board, human).length) * 3;
+      return s;
+    }
+    function minimax(board, depth, alpha, beta, maximizing, ai, human){
+      var player = maximizing ? ai : human;
+      var moves = genMoves(board, player), i, m, b2, score, best, bestMove;
+      if (moves.length === 0) return [maximizing ? -1000000 - depth * 1000 : 1000000 + depth * 1000, null];
+      if (depth === 0) return [evalBoard(board, ai), null];
+      moves.sort(function(a, b){ return b.caps.length - a.caps.length; });
+      if (maximizing){
+        best = -Infinity; bestMove = moves[0];
+        for (i = 0; i < moves.length; i++){
+          m = moves[i];
+          b2 = applyMove(board, m);
+          score = minimax(b2, depth - 1, alpha, beta, false, ai, human)[0];
+          if (score > best){ best = score; bestMove = m; }
+          if (best > alpha) alpha = best;
+          if (alpha >= beta) break;
+        }
+        return [best, bestMove];
+      }
+      best = Infinity; bestMove = moves[0];
+      for (i = 0; i < moves.length; i++){
+        m = moves[i];
+        b2 = applyMove(board, m);
+        score = minimax(b2, depth - 1, alpha, beta, true, ai, human)[0];
+        if (score < best){ best = score; bestMove = m; }
+        if (best < beta) beta = best;
+        if (alpha >= beta) break;
+      }
+      return [best, bestMove];
+    }
+    function aiChooseHard(board, ai, human){
+      return minimax(board, 4, -Infinity, Infinity, true, ai, human)[1];
+    }
+    /* ---- Réseau : application d'un message (testable, sans DOM) ---- */
+    function applyNetMessage(st, msg){
+      if (!msg || !msg.type) return st;
+      if (msg.type === "move"){
+        st.board = msg.board; st.turn = msg.turn; st.halfMoves = msg.halfMoves || 0;
+        st.over = !!msg.over; st.winner = (msg.winner === undefined ? null : msg.winner); st.draw = !!msg.draw;
+      } else if (msg.type === "rematch"){
+        st.board = newBoard(); st.turn = 1; st.halfMoves = 0; st.over = false; st.winner = null; st.draw = false;
+      }
+      return st;
+    }
+    function makeCode(){ return String(Math.floor(1000 + Math.random() * 9000)); }
+    /* ==== FIN LOGIQUE PURE ==== */
+
+    /* ================= État ================= */
+    var G = null;
+    var scores = { p1: 0, p2: 0 };
+    function $(id){ return document.getElementById(id); }
+
+    /* ================= Sons (WebAudio) ================= */
+    var audioCtx = null, soundOn = true;
+    function ac(){
+      if (!audioCtx){ try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+    function tone(freq, dur, type, vol, when, slideTo){
+      if (!soundOn) return; var ctx = ac(); if (!ctx) return;
+      var t = ctx.currentTime + (when || 0);
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type || "sine"; o.frequency.setValueAtTime(freq, t);
+      if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+      g.gain.setValueAtTime(vol || .18, t);
+      g.gain.exponentialRampToValueAtTime(.001, t + dur);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + dur);
+    }
+    function sndDrop(){ tone(300, .12, "triangle", .22, 0, 140); }
+    function sndClick(){ tone(520, .08, "triangle", .16); }
+    function sndSelect(){ tone(600, .07, "triangle", .14); }
+    function sndCapture(){ tone(500, .1, "triangle", .22, 0, 900); tone(760, .12, "triangle", .18, .08); }
+    function sndWin(){ [523, 659, 784, 1046].forEach(function(f, i){ tone(f, .22, "triangle", .2, i * .13); }); }
+    function sndDraw(){ [392, 330, 262].forEach(function(f, i){ tone(f, .25, "triangle", .14, i * .16); }); }
+    $("soundBtn").addEventListener("click", function(){
+      soundOn = !soundOn;
+      this.textContent = soundOn ? "🔊" : "🔇";
+      if (soundOn) sndClick();
+    });
+
+    /* ================= Navigation ================= */
+    function show(id){
+      $("screen-home").classList.toggle("hidden", id !== "screen-home");
+      $("screen-wait").classList.toggle("hidden", id !== "screen-wait");
+      $("screen-game").classList.toggle("hidden", id !== "screen-game");
+      $("homeBtn").classList.toggle("hidden", id === "screen-home");
+      window.scrollTo(0, 0);
+    }
+    function goHome(){
+      closeNet();
+      G = null;
+      $("endOverlay").classList.add("hidden");
+      $("byeOverlay").classList.add("hidden");
+      show("screen-home");
+    }
+    $("homeBtn").addEventListener("click", goHome);
+    $("btnQuit").addEventListener("click", goHome);
+    $("btnEndHome").addEventListener("click", goHome);
+    $("btnByeHome").addEventListener("click", goHome);
+    $("btnByeRematch").addEventListener("click", function(){
+      sndClick();
+      $("byeOverlay").classList.add("hidden");
+      show("screen-home");
+      $("onlinePanel").classList.remove("hidden");
+    });
+
+    /* ================= Nouvelle partie ================= */
+    function newGame(mode, level, role, myPlayer){
+      G = { mode: mode, level: level || "facile", role: role || null, myPlayer: myPlayer || 1,
+            board: newBoard(), turn: 1, over: false, lock: false,
+            sel: null, dests: [], chain: null, halfMoves: 0, winner: null, draw: false, turnMove: null };
+      $("endOverlay").classList.add("hidden");
+      $("byeOverlay").classList.add("hidden");
+      $("gameMsg").textContent = "";
+      updateScore();
+      show("screen-game");
+      render();
+      setBanner();
+    }
+    function resetBoard(){
+      G.board = newBoard(); G.turn = 1; G.over = false; G.lock = false;
+      G.sel = null; G.dests = []; G.chain = null; G.halfMoves = 0; G.winner = null; G.draw = false; G.turnMove = null;
+      $("endOverlay").classList.add("hidden");
+      $("gameMsg").textContent = "";
+      updateScore(); render(); setBanner();
+    }
+    function onlineRematch(){
+      sendMsg({ type: "rematch" });
+      resetBoard();
+    }
+    $("btnSoloFacile").addEventListener("click", function(){ ac(); sndClick(); scores = { p1: 0, p2: 0 }; newGame("solo", "facile"); });
+    $("btnSoloDifficile").addEventListener("click", function(){ ac(); sndClick(); scores = { p1: 0, p2: 0 }; newGame("solo", "difficile"); });
+    $("btnDuo").addEventListener("click", function(){ ac(); sndClick(); scores = { p1: 0, p2: 0 }; newGame("duo"); });
+    $("btnReplay").addEventListener("click", function(){ sndClick(); if (!G) return; if (G.mode === "online") onlineRematch(); else newGame(G.mode, G.level); });
+    $("btnRematch").addEventListener("click", function(){ sndClick(); if (!G) return; if (G.mode === "online") onlineRematch(); else newGame(G.mode, G.level); });
+    $("btnOnline").addEventListener("click", function(){ ac(); sndClick(); $("onlinePanel").classList.toggle("hidden"); });
+
+    function nameOf(p){
+      if (G.mode === "solo") return p === 1 ? "Toi" : "L'ordinateur";
+      if (G.mode === "online") return p === G.myPlayer ? "Toi" : "Ton ami";
+      return p === 1 ? "Joueur 1" : "Joueur 2";
+    }
+    function updateScore(){
+      var a = nameOf(1), b = nameOf(2);
+      var txt = a + " 🟡 " + scores.p1 + " — " + b + " 🔴 " + scores.p2;
+      if (G.mode === "solo") txt += G.level === "difficile" ? " · 💪 Difficile" : " · 😊 Facile";
+      if (G.mode === "online") txt += " · 🌐 En ligne";
+      $("scoreLine").textContent = txt;
+      $("endScore").textContent = txt;
+    }
+    function setBanner(){
+      var b = $("turnBanner");
+      if (!G || G.over){ b.textContent = "🎉 Partie terminée !"; b.className = "banner wait"; return; }
+      if (G.chain){ b.textContent = "🔁 Encore un saut !"; b.className = "banner myturn"; return; }
+      if (G.mode === "solo" && G.turn === 2){ b.textContent = "⏳ L'ordinateur réfléchit…"; b.className = "banner wait"; return; }
+      if (G.mode === "online" && G.turn !== G.myPlayer){ b.textContent = "⏳ C'est à ton ami de jouer…"; b.className = "banner wait"; return; }
+      if (G.turn === 1){ b.textContent = G.mode === "duo" ? "🟡 Joueur 1, à toi !" : "🟡 À toi de jouer !"; b.className = "banner myturn"; }
+      else { b.textContent = G.mode === "duo" ? "🔴 Joueur 2, à toi !" : "🔴 À toi de jouer !"; b.className = "banner myturn"; }
+    }
+
+    /* ================= Rendu ================= */
+    function render(){
+      var r, c, html = "", v, cls, destMap = {}, i, d, to;
+      for (i = 0; i < G.dests.length; i++){
+        d = G.dests[i];
+        to = d.steps[d.steps.length - 1];
+        destMap[to[0] + "," + to[1]] = d.caps.length > 0 ? "cap" : "dot";
+      }
+      for (r = 0; r < N; r++){
+        for (c = 0; c < N; c++){
+          v = G.board[r][c];
+          cls = "sq " + (((r + c) % 2 === 1) ? "dark" : "light");
+          if (destMap[r + "," + c] === "dot") cls += " dest";
+          else if (destMap[r + "," + c] === "cap") cls += " dest dest-cap";
+          html += '<div class="' + cls + '" data-r="' + r + '" data-c="' + c + '">';
+          if (v){
+            var pc = "piece " + (playerOf(v) === 1 ? "y" : "r");
+            if (G.sel && G.sel[0] === r && G.sel[1] === c) pc += " sel";
+            html += '<div class="' + pc + '">' + (isKing(v) ? "👑" : "") + '</div>';
+          }
+          html += '</div>';
+        }
+      }
+      $("board").innerHTML = html;
+    }
+    $("board").addEventListener("click", function(e){
+      var cell = e.target.closest(".sq");
+      if (!cell) return;
+      onSquare(parseInt(cell.getAttribute("data-r"), 10), parseInt(cell.getAttribute("data-c"), 10));
+    });
+
+    /* ================= Coups ================= */
+    function myTurnNow(){
+      if (!G || G.over || G.lock) return false;
+      if (G.mode === "solo") return G.turn === 1;
+      if (G.mode === "online") return G.turn === G.myPlayer;
+      return true;
+    }
+    function findDest(r, c){
+      for (var i = 0; i < G.dests.length; i++){
+        var to = G.dests[i].steps[G.dests[i].steps.length - 1];
+        if (to[0] === r && to[1] === c) return G.dests[i];
+      }
+      return null;
+    }
+    function clearSel(){ G.sel = null; G.dests = []; }
+    function selectPiece(r, c){
+      var v = G.board[r][c], moves = [], jumps, i, j, dirs, nr, nc;
+      jumps = genSingleJumps(G.board, r, c);
+      for (i = 0; i < jumps.length; i++) moves.push({ steps: [[r, c], jumps[i].to], caps: [jumps[i].cap] });
+      dirs = dirsFor(v);
+      for (j = 0; j < dirs.length; j++){
+        nr = r + dirs[j][0]; nc = c + dirs[j][1];
+        if (onBoard(nr, nc) && G.board[nr][nc] === 0) moves.push({ steps: [[r, c], [nr, nc]], caps: [] });
+      }
+      G.sel = [r, c];
+      G.dests = moves;
+      sndSelect();
+      $("gameMsg").textContent = "";
+      render();
+    }
+    function onSquare(r, c){
+      if (!myTurnNow()) return;
+      var v = G.board[r][c], mv;
+      if (G.chain){
+        mv = findDest(r, c);
+        if (mv){ doHumanStep(mv); }
+        else { $("gameMsg").textContent = "Continue avec le même pion !"; }
+        return;
+      }
+      if (G.sel && G.sel[0] === r && G.sel[1] === c){ clearSel(); render(); return; }
+      if (v && playerOf(v) === G.turn){ selectPiece(r, c); return; }
+      if (G.sel){
+        mv = findDest(r, c);
+        if (mv){ doHumanStep(mv); return; }
+      }
+      clearSel(); render();
+    }
+    /* Un pas humain (un saut ou un déplacement simple) */
+    function doHumanStep(stepMove){
+      var from = stepMove.steps[0];
+      var wasMan = !isKing(G.board[from[0]][from[1]]);
+      var isCapture = stepMove.caps.length > 0;
+      G.board = applyMove(G.board, stepMove);
+      var to = stepMove.steps[stepMove.steps.length - 1];
+      var crowned = wasMan && isKing(G.board[to[0]][to[1]]);
+      if (isCapture){ sndCapture(); G.halfMoves = 0; }
+      else { sndDrop(); G.halfMoves++; }
+      if (!G.turnMove) G.turnMove = { steps: [from], caps: [] };
+      G.turnMove.steps.push(to);
+      for (var i = 0; i < stepMove.caps.length; i++) G.turnMove.caps.push(stepMove.caps[i]);
+      clearSel();
+      if (isCapture && !crowned){
+        var cont = genSingleJumps(G.board, to[0], to[1]);
+        if (cont.length){
+          G.chain = [to[0], to[1]];
+          G.sel = [to[0], to[1]];
+          G.dests = cont.map(function(j){ return { steps: [[to[0], to[1]], j.to], caps: [j.cap] }; });
+          $("gameMsg").textContent = "🔁 Encore un saut !";
+          render(); setBanner();
+          return;
+        }
+      }
+      G.chain = null;
+      finishTurn();
+    }
+    /* Un tour entier de l'ordinateur (chaîne complète d'un coup) */
+    function doAiMove(move){
+      var isCapture = move.caps.length > 0;
+      G.board = applyMove(G.board, move);
+      if (isCapture){ sndCapture(); G.halfMoves = 0; }
+      else { sndDrop(); G.halfMoves++; }
+      clearSel();
+      finishTurn();
+    }
+    function finishTurn(){
+      var next = G.turn === 1 ? 2 : 1;
+      var end = evaluateEnd(G.board, next, G.halfMoves);
+      if (end){
+        G.over = true; G.winner = end.winner; G.draw = end.draw;
+        if (!end.draw) scores[end.winner === 1 ? "p1" : "p2"]++;
+        updateScore(); render(); setBanner();
+        if (G.mode === "online") sendMove(G.turnMove);
+        endGame(end.winner, end.draw);
+        return;
+      }
+      var sentMove = G.turnMove;
+      G.turn = next;
+      G.turnMove = null;
+      $("gameMsg").textContent = "";
+      render(); setBanner();
+      if (G.mode === "online") sendMove(sentMove);
+      else if (G.mode === "solo" && G.turn === 2){
+        G.lock = true; setBanner();
+        setTimeout(aiTurn, 750);
+      }
+    }
+    function sendMove(move){
+      sendMsg({ type: "move", move: move, board: G.board, turn: G.turn, halfMoves: G.halfMoves, over: G.over, winner: G.winner, draw: G.draw });
+    }
+    function aiTurn(){
+      if (!G || G.over) return;
+      var mv = G.level === "difficile" ? aiChooseHard(G.board, 2, 1) : aiChoose(G.board, 2, 1);
+      G.lock = false;
+      if (!mv){ G.turn = 1; render(); setBanner(); return; }
+      doAiMove(mv);
+    }
+
+    /* ================= Fin de partie ================= */
+    function endGame(winner, draw){
+      var humanWon = (G.mode === "duo") || (G.mode === "online" ? winner === G.myPlayer : winner === 1);
+      if (draw){
+        sndDraw();
+        $("endEmoji").textContent = "🤝";
+        $("endTitle").textContent = "Égalité !";
+        $("endText").textContent = "Personne n'a pu avancer — bravo à vous deux, on rejoue ?";
+      } else if (humanWon){
+        sndWin(); confetti();
+        $("endEmoji").textContent = "🏆";
+        $("endTitle").textContent = G.mode === "solo" ? "Bravo, tu as gagné !" : G.mode === "online" ? "Bravo, tu as gagné !" : (winner === 1 ? "Joueur 1 a gagné !" : "Joueur 2 a gagné !");
+        $("endText").textContent = "Superbe partie — tu as très bien joué !";
+      } else {
+        if (G.mode === "solo"){
+          $("endEmoji").textContent = "🤖";
+          $("endTitle").textContent = "L'ordinateur a gagné !";
+          $("endText").textContent = "Bravo quand même, la revanche s'en vient !";
+        } else {
+          $("endEmoji").textContent = "🌐";
+          $("endTitle").textContent = "Ton ami a gagné !";
+          $("endText").textContent = "Bravo quand même, la revanche s'en vient !";
+        }
+      }
+      updateScore();
+      setTimeout(function(){ $("endOverlay").classList.remove("hidden"); }, 900);
+    }
+    function confetti(){
+      var cv = $("confetti"), ctx = cv.getContext("2d");
+      cv.width = window.innerWidth; cv.height = window.innerHeight;
+      cv.classList.remove("hidden");
+      var colors = ["#ffc93c", "#ff6b5e", "#25b06a", "#2e9fd8", "#ff9f43"];
+      var parts = [];
+      for (var i = 0; i < 130; i++) parts.push({
+        x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .4,
+        w: 6 + Math.random() * 6, h: 8 + Math.random() * 8,
+        vy: 2 + Math.random() * 3, vx: -1.5 + Math.random() * 3,
+        rot: Math.random() * Math.PI, vr: -.1 + Math.random() * .2,
+        col: colors[i % colors.length]
+      });
+      var t0 = performance.now();
+      (function frame(t){
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        parts.forEach(function(p){
+          p.y += p.vy; p.x += p.vx; p.rot += p.vr;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.col; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+        });
+        if (t - t0 < 3200) requestAnimationFrame(frame);
+        else { ctx.clearRect(0, 0, cv.width, cv.height); cv.classList.add("hidden"); }
+      })(t0);
+    }
+
+    /* ================= En ligne (PeerJS) ================= */
+    var PREFIX = "lgm-dames-";
+    var peer = null, conn = null, myCode = null, joinTimer = null, hostTimer = null, hostRetry = false;
+
+    function sendMsg(obj){
+      try { if (conn && conn.open) conn.send(obj); } catch(e){}
+    }
+    function closeNet(){
+      if (joinTimer){ clearTimeout(joinTimer); joinTimer = null; }
+      if (hostTimer){ clearTimeout(hostTimer); hostTimer = null; }
+      try { if (conn) conn.close(); } catch(e){}
+      try { if (peer) peer.destroy(); } catch(e){}
+      conn = null; peer = null; myCode = null;
+    }
+    function setStatus(el, txt, kind){
+      if (!el) return;
+      el.textContent = txt;
+      el.className = "status" + (kind === "err" ? " err" : kind === "ok" ? " ok" : "");
+    }
+    function peerAvailable(){
+      if (typeof Peer === "undefined"){
+        setStatus($("homeStatus"), "Oups ! La connexion en ligne n'est pas disponible pour le moment. Essaie le mode contre l'ordinateur !", "err");
+        return false;
+      }
+      return true;
+    }
+    function wireConn(c){
+      conn = c;
+      c.on("data", onData);
+      c.on("close", function(){
+        if (G && G.mode === "online" && !G.over && !$("screen-game").classList.contains("hidden")){
+          $("byeOverlay").classList.remove("hidden");
+        }
+      });
+      c.on("error", function(){});
+    }
+    function onData(msg){
+      if (!msg || !msg.type) return;
+      if (msg.type === "start"){
+        scores = { p1: 0, p2: 0 };
+        newGame("online", null, "guest", 2);
+        setStatus($("homeStatus"), "", "");
+      }
+      else if (msg.type === "move"){
+        if (!G || G.mode !== "online") return;
+        var st = { board: G.board, turn: G.turn, halfMoves: G.halfMoves, over: G.over, winner: G.winner, draw: G.draw };
+        applyNetMessage(st, msg);
+        G.board = st.board; G.turn = st.turn; G.halfMoves = st.halfMoves; G.over = st.over; G.winner = st.winner; G.draw = st.draw;
+        G.sel = null; G.dests = []; G.chain = null; G.turnMove = null;
+        if (msg.move && msg.move.caps && msg.move.caps.length) sndCapture(); else sndDrop();
+        $("gameMsg").textContent = "";
+        render(); setBanner();
+        if (G.over){
+          if (!G.draw) scores[G.winner === 1 ? "p1" : "p2"]++;
+          updateScore();
+          endGame(G.winner, G.draw);
+        } else updateScore();
+      }
+      else if (msg.type === "rematch"){
+        if (!G || G.mode !== "online") return;
+        resetBoard();
+      }
+    }
+    function createRoom(){
+      if (!peerAvailable()) return;
+      ac(); closeNet();
+      myCode = makeCode();
+      setStatus($("homeStatus"), "Création de la partie…", "");
+      try { peer = new Peer(PREFIX + myCode); }
+      catch(e){ setStatus($("homeStatus"), "Oups ! La connexion n'a pas marché. Réessaie.", "err"); return; }
+      if (hostTimer){ clearTimeout(hostTimer); hostTimer = null; }
+      hostTimer = setTimeout(function(){
+        setStatus($("homeStatus"), "La connexion en ligne n'est pas disponible pour le moment. Réessaie dans quelques instants.", "err");
+        closeNet();
+        show("screen-home");
+      }, 10000);
+      peer.on("open", function(){
+        if (hostTimer){ clearTimeout(hostTimer); hostTimer = null; }
+        $("waitCode").textContent = myCode;
+        setStatus($("homeStatus"), "", "");
+        show("screen-wait");
+      });
+      peer.on("connection", function(c){
+        wireConn(c);
+        c.on("open", function(){
+          setStatus($("waitStatus"), "Connecté !", "ok");
+          sendMsg({ type: "start" });
+          scores = { p1: 0, p2: 0 };
+          setTimeout(function(){ newGame("online", null, "host", 1); }, 500);
+        });
+      });
+      peer.on("error", function(err){
+        if (hostTimer){ clearTimeout(hostTimer); hostTimer = null; }
+        if (err && err.type === "unavailable-id" && !hostRetry){
+          hostRetry = true;
+          createRoom();
+        } else {
+          setStatus($("homeStatus"), "Oups ! La connexion n'a pas marché. Réessaie.", "err");
+          show("screen-home");
+        }
+      });
+      peer.on("disconnected", function(){ try { peer.reconnect(); } catch(e){} });
+    }
+    $("btnCreate").addEventListener("click", function(){ hostRetry = false; createRoom(); });
+    $("btnJoin").addEventListener("click", function(){
+      if (!peerAvailable()) return;
+      ac();
+      var code = $("joinCode").value.replace(/\D/g, "");
+      if (code.length !== 4){
+        setStatus($("homeStatus"), "Écris le code à 4 chiffres de ton ami.", "err");
+        return;
+      }
+      closeNet();
+      setStatus($("homeStatus"), "Connexion à la partie de ton ami…", "");
+      try { peer = new Peer(); }
+      catch(e){ setStatus($("homeStatus"), "Oups ! La connexion n'a pas marché. Réessaie.", "err"); return; }
+      var joined = false;
+      if (joinTimer){ clearTimeout(joinTimer); joinTimer = null; }
+      joinTimer = setTimeout(function(){
+        if (!joined){
+          closeNet();
+          setStatus($("homeStatus"), "La connexion n'a pas abouti — vérifie ta connexion Internet et réessaie.", "err");
+        }
+      }, 15000);
+      peer.on("open", function(){
+        var c = peer.connect(PREFIX + code, { reliable: true });
+        wireConn(c);
+        c.on("open", function(){
+          joined = true;
+          if (joinTimer){ clearTimeout(joinTimer); joinTimer = null; }
+          setStatus($("homeStatus"), "Connecté !", "ok");
+        });
+      });
+      peer.on("error", function(err){
+        if (joinTimer){ clearTimeout(joinTimer); joinTimer = null; }
+        if (err && err.type === "peer-unavailable"){
+          setStatus($("homeStatus"), "Ce code n'existe pas — vérifie-le et réessaie.", "err");
+        } else if (!joined){
+          setStatus($("homeStatus"), "Oups ! La connexion n'a pas marché. Réessaie.", "err");
+        }
+      });
+      peer.on("disconnected", function(){ try { peer.reconnect(); } catch(e){} });
+    });
+    $("joinCode").addEventListener("input", function(){
+      this.value = this.value.replace(/\D/g, "").slice(0, 4);
+    });
+    $("btnCopy").addEventListener("click", function(){
+      var code = $("waitCode").textContent;
+      function done(){ setStatus($("waitStatus"), "Code copié ! Envoie-le à ton ami.", "ok"); }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(code).then(done, function(){ setStatus($("waitStatus"), "Code : " + code, ""); });
+      } else setStatus($("waitStatus"), "Code : " + code, "");
+    });
+    $("btnCancelWait").addEventListener("click", goHome);
+    </script>
+  <script data-goatcounter="https://lgmdesign35.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* Mesure du temps de visite (événements GoatCounter, sans témoins) */
+(function(){
+var S=[[30,"duree-30-secondes"],[60,"duree-1-minute"],[180,"duree-3-minutes"],[300,"duree-5-minutes"],[600,"duree-10-minutes"]],p=0,d=null,f={};
+function vis(){return document.visibilityState==="visible";}
+function tick(){var n=Date.now();if(d){p+=n-d;d=null;}var s=p/1000;for(var i=0;i<S.length;i++){if(s>=S[i][0]&&!f[S[i][1]]){f[S[i][1]]=1;try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:S[i][1],event:true});}}catch(e){}}}if(vis()){d=n;}}
+document.addEventListener("visibilitychange",tick);
+window.addEventListener("pagehide",tick);
+if(vis()){d=Date.now();}
+setInterval(tick,5000);
+})();
+</script>
+</body>
+</html>
