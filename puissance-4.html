@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="fr-CA">
+  <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GN5N4XJKB1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GN5N4XJKB1');
+</script>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Puissance 4 — aligne 4 jetons jaunes pour gagner ! Joue seul contre l'ordinateur ou à deux sur le même écran. Un jeu d'Adam et ses amis, pour les 4 à 6 ans." />
+    <link rel="icon" href="data:," />
+    <title>Puissance 4 — aligne 4 jetons ! | Adam et ses amis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#8fd3ee;
+        --bg-deep:#3d9bc4;
+        --card:#ffffff;
+        --card-soft:#eaf7fd;
+        --ink:#0b3552;
+        --ink-soft:#3d6480;
+        --sea:#2e9fd8;
+        --sea-dark:#1b7fb8;
+        --board:#1668a0;
+        --yellow:#ffc93c;
+        --yellow-dark:#d99e06;
+        --red:#ff6b5e;
+        --red-dark:#c94a3e;
+        --green:#25b06a;
+        --green-dark:#1c9457;
+        --line:#bfe6f5;
+        --shadow:0 6px 0 rgba(11,53,82,.18);
+        --radius:18px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#062741;
+          --bg-deep:#041a2e;
+          --card:#0d3a5c;
+          --card-soft:#0a304e;
+          --ink:#eaf7ff;
+          --ink-soft:#a9cde4;
+          --sea:#1668a0;
+          --sea-dark:#0f5485;
+          --board:#0f5485;
+          --line:#17557f;
+          --shadow:0 6px 0 rgba(0,0,0,.35);
+        }
+      }
+      *{ box-sizing:border-box; }
+      html,body{ margin:0; padding:0; }
+      body{
+        font-family:"Baloo 2","Comic Sans MS",system-ui,-apple-system,"Segoe UI",sans-serif;
+        background:linear-gradient(180deg,var(--bg) 0%,var(--bg-deep) 100%);
+        background-attachment:fixed;
+        color:var(--ink);
+        min-height:100vh;
+        -webkit-tap-highlight-color:transparent;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]){ min-height:2.25rem; }
+      button{ font-family:inherit; cursor:pointer; }
+      .wrap{ max-width:680px; margin:0 auto; padding:14px 14px 30px; }
+      .topbar{ display:flex; justify-content:flex-end; gap:8px; }
+      .icon-btn{
+        border:none; background:var(--card); color:var(--ink);
+        width:46px; height:46px; border-radius:50%;
+        font-size:1.3rem; box-shadow:var(--shadow);
+        display:inline-flex; align-items:center; justify-content:center;
+      }
+      .icon-btn:active{ transform:translateY(2px); box-shadow:none; }
+      h1.title{
+        text-align:center; font-size:clamp(2rem,8vw,3rem); font-weight:800;
+        margin:6px 0 2px; color:var(--ink); letter-spacing:.5px;
+      }
+      .subtitle{ text-align:center; font-size:clamp(1rem,4vw,1.2rem); color:var(--ink-soft); font-weight:600; margin:0 0 18px; }
+      .card{
+        background:var(--card); border-radius:var(--radius);
+        box-shadow:var(--shadow); padding:16px; margin-bottom:16px;
+      }
+      .card h2{ margin:0 0 10px; font-size:1.25rem; font-weight:800; }
+      .card p{ margin:8px 0; font-weight:600; line-height:1.5; }
+      .btn{
+        display:block; width:100%; border:none; border-radius:14px;
+        padding:14px 16px; font-size:1.15rem; font-weight:800; color:#fff;
+        background:var(--sea-dark); box-shadow:0 5px 0 rgba(11,53,82,.35);
+        margin-bottom:10px; text-align:center;
+      }
+      .btn:active{ transform:translateY(3px); box-shadow:0 2px 0 rgba(11,53,82,.35); }
+      .btn.yellow{ background:#f5b301; color:#0b3552; box-shadow:0 5px 0 var(--yellow-dark); }
+      .btn.yellow:active{ box-shadow:0 2px 0 var(--yellow-dark); }
+      .btn.red{ background:var(--red); box-shadow:0 5px 0 var(--red-dark); }
+      .btn.red:active{ box-shadow:0 2px 0 var(--red-dark); }
+      .btn.green{ background:var(--green); box-shadow:0 5px 0 var(--green-dark); }
+      .btn.green:active{ box-shadow:0 2px 0 var(--green-dark); }
+      .btn.ghost{ background:var(--card-soft); color:var(--ink); box-shadow:0 5px 0 var(--line); }
+      .btn:disabled{ opacity:.45; cursor:not-allowed; transform:none; }
+      .btn-row{ display:flex; gap:10px; }
+      .btn-row .btn{ flex:1; }
+      .hidden{ display:none !important; }
+      .banner{
+        text-align:center; font-size:clamp(1.15rem,5vw,1.45rem); font-weight:800;
+        border-radius:14px; padding:12px; margin-bottom:14px; color:#fff;
+        background:var(--sea-dark); box-shadow:var(--shadow);
+      }
+      .banner.myturn{ background:var(--green); }
+      .banner.wait{ background:var(--sea-dark); }
+      .score{
+        text-align:center; font-weight:800; font-size:1.05rem; margin-bottom:12px;
+        background:var(--card-soft); border-radius:999px; padding:7px 10px;
+      }
+      .status{ text-align:center; font-weight:700; font-size:1.05rem; min-height:1.5em; margin:6px 0; }
+      /* Plateau */
+      .drop-row{
+        display:grid; grid-template-columns:repeat(7, 1fr); gap:6px;
+        width:100%; max-width:460px; margin:0 auto 8px;
+      }
+      .drop-btn{
+        border:none; border-radius:10px; min-height:46px; padding:0;
+        background:var(--card-soft); color:var(--ink);
+        font-size:1.35rem; line-height:1; box-shadow:0 4px 0 var(--line);
+      }
+      .drop-btn:active{ transform:translateY(2px); box-shadow:0 2px 0 var(--line); }
+      .drop-btn:disabled{ opacity:.35; cursor:default; transform:none; }
+      .board{
+        display:grid; grid-template-columns:repeat(7, 1fr); gap:6px;
+        width:100%; max-width:460px; margin:0 auto;
+        background:var(--board); padding:8px; border-radius:16px;
+        box-shadow:var(--shadow);
+      }
+      .cell{
+        aspect-ratio:1/1; border-radius:50%; min-height:34px;
+        background:#eaf7fd; box-shadow:inset 0 3px 0 rgba(11,53,82,.15);
+      }
+      .cell.disc-y{
+        background:var(--yellow);
+        box-shadow:inset 0 -5px 0 var(--yellow-dark), inset 0 3px 0 rgba(255,255,255,.55);
+        animation:pop .25s ease;
+      }
+      .cell.disc-r{
+        background:var(--red);
+        box-shadow:inset 0 -5px 0 var(--red-dark), inset 0 3px 0 rgba(255,255,255,.45);
+        animation:pop .25s ease;
+      }
+      .cell.win{ outline:4px solid #fff; outline-offset:-2px; animation:pulse .6s ease infinite alternate; }
+      @keyframes pop{ 0%{ transform:scale(.3); } 70%{ transform:scale(1.12); } 100%{ transform:scale(1); } }
+      @keyframes pulse{ from{ transform:scale(1); } to{ transform:scale(1.1); } }
+      .msg{ text-align:center; font-size:1.1rem; font-weight:700; min-height:1.6em; margin:8px 0 2px; }
+      /* Fin de partie */
+      .overlay{
+        position:fixed; inset:0; background:rgba(4,26,46,.55);
+        display:flex; align-items:center; justify-content:center; padding:18px; z-index:40;
+      }
+      .overlay .card{ max-width:420px; width:100%; text-align:center; margin:0; }
+      .overlay .emoji-big{ font-size:3.4rem; }
+      .overlay h2{ font-size:1.6rem; }
+      footer{ text-align:center; color:var(--ink); opacity:.75; font-weight:600; font-size:.9rem; padding:8px 0 4px; }
+      #confetti{ position:fixed; inset:0; pointer-events:none; z-index:50; }
+    </style>
+  </head>
+  <body>
+<div style="position:sticky;top:0;z-index:50;background:#FFF9F0;border-bottom:1px solid #FDE68A;padding:10px 16px;font-family:sans-serif"><a href="index.html" style="color:#047857;font-weight:700;font-size:14px;text-decoration:none">← Retour aux jeux — Adam et ses amis (lgmdesign35.com)</a></div>
+    <canvas id="confetti" class="hidden"></canvas>
+    <div class="wrap">
+      <div class="topbar">
+        <button class="icon-btn" id="soundBtn" aria-label="Son activé ou coupé">🔊</button>
+        <button class="icon-btn hidden" id="homeBtn" aria-label="Retour à l'accueil">🏠</button>
+      </div>
+
+      <!-- ============ ACCUEIL ============ -->
+      <section id="screen-home">
+        <h1 class="title">🔴 Puissance 4</h1>
+        <p class="subtitle">Aligne 4 jetons pour gagner&nbsp;!</p>
+
+        <div class="card">
+          <h2>🟡 Comment jouer&nbsp;?</h2>
+          <p>👆 Touche une colonne pour y laisser tomber ton jeton jaune.</p>
+          <p>🎯 Le premier qui aligne <strong>4 jetons</strong> — en ligne, en colonne ou en diagonale — gagne la partie&nbsp;!</p>
+          <p>🤔 Réfléchis bien : bloque ton adversaire avant qu'il aligne ses 4 jetons&nbsp;!</p>
+        </div>
+
+        <div class="card">
+          <button class="btn yellow" id="btnSolo">🤖 Seul contre l'ordinateur</button>
+          <div style="height:6px"></div>
+          <button class="btn red" id="btnDuo">👥 À deux sur le même écran</button>
+          <p class="status">Pour les 4 à 6 ans — une partie dure quelques minutes&nbsp;!</p>
+        </div>
+      </section>
+
+      <!-- ============ PARTIE ============ -->
+      <section id="screen-game" class="hidden">
+        <div class="score" id="scoreLine"></div>
+        <div class="banner myturn" id="turnBanner">🟡 À toi de jouer&nbsp;!</div>
+        <div class="drop-row" id="dropRow"></div>
+        <div class="board" id="board"></div>
+        <p class="msg" id="gameMsg"></p>
+        <div style="height:10px"></div>
+        <div class="btn-row">
+          <button class="btn green" id="btnReplay">🔁 Rejouer</button>
+          <button class="btn ghost" id="btnQuit">🏠 Accueil</button>
+        </div>
+      </section>
+
+      <footer>Puissance 4 — un jeu d'Adam et ses amis</footer>
+    </div>
+
+    <!-- ============ FIN DE PARTIE ============ -->
+    <div class="overlay hidden" id="endOverlay">
+      <div class="card">
+        <div class="emoji-big" id="endEmoji">🏆</div>
+        <h2 id="endTitle"></h2>
+        <p id="endText" style="font-weight:600;"></p>
+        <p class="score" id="endScore"></p>
+        <button class="btn green" id="btnRematch">🔁 Rejouer&nbsp;!</button>
+        <button class="btn ghost" id="btnEndHome">🏠 Retour à l'accueil</button>
+      </div>
+    </div>
+
+    <script>
+    "use strict";
+    /* ============ Logique pure (testable) ============ */
+    var COLS = 7, ROWS = 6;
+    function newBoard(){
+      var b = [], r, c;
+      for (r = 0; r < ROWS; r++){ b.push([]); for (c = 0; c < COLS; c++) b[r].push(0); }
+      return b;
+    }
+    function dropIn(board, col, player){
+      var r;
+      if (col < 0 || col >= COLS) return -1;
+      for (r = ROWS - 1; r >= 0; r--){ if (board[r][col] === 0){ board[r][col] = player; return r; } }
+      return -1;
+    }
+    function countDir(board, r, c, dr, dc, player){
+      var n = 0, rr = r, cc = c;
+      while (rr >= 0 && rr < ROWS && cc >= 0 && cc < COLS && board[rr][cc] === player){ n++; rr += dr; cc += dc; }
+      return n;
+    }
+    function checkWin(board, r, c, player){
+      var dirs = [[0,1],[1,0],[1,1],[1,-1]], d, cells, rr, cc, sr, sc;
+      for (d = 0; d < dirs.length; d++){
+        var dr = dirs[d][0], dc = dirs[d][1];
+        var total = countDir(board, r, c, dr, dc, player) + countDir(board, r, c, -dr, -dc, player) - 1;
+        if (total >= 4){
+          cells = [];
+          sr = r; sc = c;
+          while (sr - dr >= 0 && sr - dr < ROWS && sc - dc >= 0 && sc - dc < COLS && board[sr - dr][sc - dc] === player){ sr -= dr; sc -= dc; }
+          rr = sr; cc = sc;
+          while (rr >= 0 && rr < ROWS && cc >= 0 && cc < COLS && board[rr][cc] === player){ cells.push(rr * COLS + cc); rr += dr; cc += dc; }
+          return cells.slice(0, 4);
+        }
+      }
+      return null;
+    }
+    function boardFull(board){
+      var c;
+      for (c = 0; c < COLS; c++) if (board[0][c] === 0) return false;
+      return true;
+    }
+    function validCols(board){
+      var out = [], c;
+      for (c = 0; c < COLS; c++) if (board[0][c] === 0) out.push(c);
+      return out;
+    }
+    function aiChoose(board, ai, human){
+      var cols = validCols(board), i, c, r, b2;
+      for (i = 0; i < cols.length; i++){
+        c = cols[i];
+        b2 = board.map(function(row){ return row.slice(); });
+        r = dropIn(b2, c, ai);
+        if (r >= 0 && checkWin(b2, r, c, ai)) return c;
+      }
+      for (i = 0; i < cols.length; i++){
+        c = cols[i];
+        b2 = board.map(function(row){ return row.slice(); });
+        r = dropIn(b2, c, human);
+        if (r >= 0 && checkWin(b2, r, c, human)) return c;
+      }
+      var pref = [3, 2, 4, 1, 5, 0, 6];
+      for (i = 0; i < pref.length; i++) if (cols.indexOf(pref[i]) >= 0) return pref[i];
+      return cols[0];
+    }
+    /* ==== FIN LOGIQUE PURE ==== */
+
+    /* ================= État ================= */
+    var G = null;
+    var scores = { p1: 0, p2: 0 };
+    function $(id){ return document.getElementById(id); }
+
+    /* ================= Sons (WebAudio) ================= */
+    var audioCtx = null, soundOn = true;
+    function ac(){
+      if (!audioCtx){ try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+    function tone(freq, dur, type, vol, when, slideTo){
+      if (!soundOn) return; var ctx = ac(); if (!ctx) return;
+      var t = ctx.currentTime + (when || 0);
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type || "sine"; o.frequency.setValueAtTime(freq, t);
+      if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+      g.gain.setValueAtTime(vol || .18, t);
+      g.gain.exponentialRampToValueAtTime(.001, t + dur);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + dur);
+    }
+    function sndDrop(){ tone(300, .12, "triangle", .22, 0, 140); }
+    function sndClick(){ tone(520, .08, "triangle", .16); }
+    function sndWin(){ [523, 659, 784, 1046].forEach(function(f, i){ tone(f, .22, "triangle", .2, i * .13); }); }
+    function sndDraw(){ [392, 330, 262].forEach(function(f, i){ tone(f, .25, "triangle", .14, i * .16); }); }
+    $("soundBtn").addEventListener("click", function(){
+      soundOn = !soundOn;
+      this.textContent = soundOn ? "🔊" : "🔇";
+      if (soundOn) sndClick();
+    });
+
+    /* ================= Navigation ================= */
+    function show(id){
+      $("screen-home").classList.toggle("hidden", id !== "screen-home");
+      $("screen-game").classList.toggle("hidden", id !== "screen-game");
+      $("homeBtn").classList.toggle("hidden", id === "screen-home");
+      window.scrollTo(0, 0);
+    }
+    function goHome(){
+      G = null;
+      $("endOverlay").classList.add("hidden");
+      show("screen-home");
+    }
+    $("homeBtn").addEventListener("click", goHome);
+    $("btnQuit").addEventListener("click", goHome);
+    $("btnEndHome").addEventListener("click", goHome);
+
+    /* ================= Nouvelle partie ================= */
+    function newGame(mode){
+      G = { mode: mode, board: newBoard(), turn: 1, over: false, lock: false, winCells: null };
+      $("endOverlay").classList.add("hidden");
+      $("gameMsg").textContent = "";
+      updateScore();
+      show("screen-game");
+      render();
+      setBanner();
+    }
+    $("btnSolo").addEventListener("click", function(){ ac(); sndClick(); scores = { p1: 0, p2: 0 }; newGame("solo"); });
+    $("btnDuo").addEventListener("click", function(){ ac(); sndClick(); scores = { p1: 0, p2: 0 }; newGame("duo"); });
+    $("btnReplay").addEventListener("click", function(){ sndClick(); if (G) newGame(G.mode); });
+    $("btnRematch").addEventListener("click", function(){ sndClick(); if (G) newGame(G.mode); });
+
+    function nameOf(p){
+      if (G.mode === "solo") return p === 1 ? "Toi" : "L'ordinateur";
+      return p === 1 ? "Joueur 1" : "Joueur 2";
+    }
+    function updateScore(){
+      var a = G.mode === "solo" ? "Toi" : "Joueur 1";
+      var b = G.mode === "solo" ? "L'ordinateur" : "Joueur 2";
+      var txt = a + " 🟡 " + scores.p1 + " — " + b + " 🔴 " + scores.p2;
+      $("scoreLine").textContent = txt;
+      $("endScore").textContent = txt;
+    }
+    function setBanner(){
+      var b = $("turnBanner");
+      if (!G || G.over){ b.textContent = "🎉 Partie terminée !"; b.className = "banner wait"; return; }
+      if (G.mode === "solo" && G.turn === 2){ b.textContent = "⏳ L'ordinateur réfléchit…"; b.className = "banner wait"; }
+      else if (G.turn === 1){ b.textContent = G.mode === "solo" ? "🟡 À toi de jouer !" : "🟡 Joueur 1, à toi !"; b.className = "banner myturn"; }
+      else { b.textContent = "🔴 Joueur 2, à toi !"; b.className = "banner myturn"; }
+    }
+
+    /* ================= Rendu ================= */
+    function render(){
+      var r, c, i, html = "";
+      var dr = $("dropRow");
+      var dh = "";
+      for (c = 0; c < COLS; c++){
+        var full = G.board[0][c] !== 0;
+        dh += '<button class="drop-btn" data-c="' + c + '"' + (full || G.over ? " disabled" : "") + ' aria-label="Colonne ' + (c + 1) + '">▼</button>';
+      }
+      dr.innerHTML = dh;
+      for (r = 0; r < ROWS; r++){
+        for (c = 0; c < COLS; c++){
+          i = r * COLS + c;
+          var v = G.board[r][c];
+          var cls = "cell" + (v === 1 ? " disc-y" : v === 2 ? " disc-r" : "");
+          if (G.winCells && G.winCells.indexOf(i) >= 0) cls += " win";
+          html += '<div class="' + cls + '" data-c="' + c + '"></div>';
+        }
+      }
+      $("board").innerHTML = html;
+    }
+    $("dropRow").addEventListener("click", function(e){
+      var b = e.target.closest(".drop-btn");
+      if (!b || b.disabled) return;
+      playCol(parseInt(b.getAttribute("data-c"), 10));
+    });
+    $("board").addEventListener("click", function(e){
+      var cell = e.target.closest(".cell");
+      if (!cell) return;
+      playCol(parseInt(cell.getAttribute("data-c"), 10));
+    });
+
+    /* ================= Coups ================= */
+    function playCol(col){
+      if (!G || G.over || G.lock) return;
+      if (G.mode === "solo" && G.turn === 2) return;
+      var r = dropIn(G.board, col, G.turn);
+      if (r < 0){ $("gameMsg").textContent = "Cette colonne est pleine — essaie une autre !"; return; }
+      sndDrop();
+      afterMove(r, col);
+      if (!G.over && G.mode === "solo" && G.turn === 2){
+        G.lock = true;
+        setBanner();
+        setTimeout(aiTurn, 750);
+      }
+    }
+    function aiTurn(){
+      if (!G || G.over) return;
+      var col = aiChoose(G.board, 2, 1);
+      var r = dropIn(G.board, col, 2);
+      G.lock = false;
+      if (r < 0){ G.turn = 1; render(); setBanner(); return; }
+      sndDrop();
+      afterMove(r, col);
+    }
+    function afterMove(r, col){
+      var player = G.turn;
+      var win = checkWin(G.board, r, col, player);
+      render();
+      if (win){
+        G.over = true;
+        G.winCells = win;
+        scores[player === 1 ? "p1" : "p2"]++;
+        updateScore();
+        render();
+        setBanner();
+        endGame(player, false);
+        return;
+      }
+      if (boardFull(G.board)){
+        G.over = true;
+        render();
+        setBanner();
+        endGame(0, true);
+        return;
+      }
+      G.turn = player === 1 ? 2 : 1;
+      $("gameMsg").textContent = "";
+      render();
+      setBanner();
+    }
+
+    /* ================= Fin de partie ================= */
+    function endGame(winner, draw){
+      var humanWon = (G.mode === "duo") || (winner === 1);
+      if (draw){
+        sndDraw();
+        $("endEmoji").textContent = "🤝";
+        $("endTitle").textContent = "Égalité !";
+        $("endText").textContent = "La grille est pleine — bravo à vous deux, on rejoue ?";
+      } else if (winner === 1){
+        sndWin(); confetti();
+        $("endEmoji").textContent = "🏆";
+        $("endTitle").textContent = G.mode === "solo" ? "Bravo, tu as gagné !" : "Joueur 1 a gagné !";
+        $("endText").textContent = "Tu as aligné 4 jetons — superbe partie !";
+      } else {
+        if (G.mode === "solo"){
+          $("endEmoji").textContent = "🤖";
+          $("endTitle").textContent = "L'ordinateur a gagné !";
+          $("endText").textContent = "Il a aligné 4 jetons — bravo quand même, la revanche s'en vient !";
+        } else {
+          sndWin(); confetti();
+          $("endEmoji").textContent = "🏆";
+          $("endTitle").textContent = "Joueur 2 a gagné !";
+          $("endText").textContent = "4 jetons alignés — superbe partie !";
+        }
+      }
+      updateScore();
+      setTimeout(function(){ $("endOverlay").classList.remove("hidden"); }, 900);
+    }
+    function confetti(){
+      var cv = $("confetti"), ctx = cv.getContext("2d");
+      cv.width = window.innerWidth; cv.height = window.innerHeight;
+      cv.classList.remove("hidden");
+      var colors = ["#ffc93c", "#ff6b5e", "#25b06a", "#2e9fd8", "#ff9f43"];
+      var parts = [];
+      for (var i = 0; i < 130; i++) parts.push({
+        x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .4,
+        w: 6 + Math.random() * 6, h: 8 + Math.random() * 8,
+        vy: 2 + Math.random() * 3, vx: -1.5 + Math.random() * 3,
+        rot: Math.random() * Math.PI, vr: -.1 + Math.random() * .2,
+        col: colors[i % colors.length]
+      });
+      var t0 = performance.now();
+      (function frame(t){
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        parts.forEach(function(p){
+          p.y += p.vy; p.x += p.vx; p.rot += p.vr;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.col; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+        });
+        if (t - t0 < 3200) requestAnimationFrame(frame);
+        else { ctx.clearRect(0, 0, cv.width, cv.height); cv.classList.add("hidden"); }
+      })(t0);
+    }
+    </script>
+  <script data-goatcounter="https://lgmdesign35.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* Mesure du temps de visite (événements GoatCounter, sans témoins) */
+(function(){
+var S=[[30,"duree-30-secondes"],[60,"duree-1-minute"],[180,"duree-3-minutes"],[300,"duree-5-minutes"],[600,"duree-10-minutes"]],p=0,d=null,f={};
+function vis(){return document.visibilityState==="visible";}
+function tick(){var n=Date.now();if(d){p+=n-d;d=null;}var s=p/1000;for(var i=0;i<S.length;i++){if(s>=S[i][0]&&!f[S[i][1]]){f[S[i][1]]=1;try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:S[i][1],event:true});}}catch(e){}}}if(vis()){d=n;}}
+document.addEventListener("visibilitychange",tick);
+window.addEventListener("pagehide",tick);
+if(vis()){d=Date.now();}
+setInterval(tick,5000);
+})();
+</script>
+</body>
+</html>
