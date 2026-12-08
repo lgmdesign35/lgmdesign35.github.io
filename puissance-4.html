@@ -184,10 +184,13 @@
           <p>👆 Touche une colonne pour y laisser tomber ton jeton jaune.</p>
           <p>🎯 Le premier qui aligne <strong>4 jetons</strong> — en ligne, en colonne ou en diagonale — gagne la partie&nbsp;!</p>
           <p>🤔 Réfléchis bien : bloque ton adversaire avant qu'il aligne ses 4 jetons&nbsp;!</p>
+          <p>💪 Le niveau <strong>Difficile</strong> est un vrai défi : l'ordinateur réfléchit plusieurs coups à l'avance&nbsp;!</p>
         </div>
 
         <div class="card">
-          <button class="btn yellow" id="btnSolo">🤖 Seul contre l'ordinateur</button>
+          <button class="btn yellow" id="btnSoloFacile">🤖 Seul — 😊 Facile</button>
+          <div style="height:6px"></div>
+          <button class="btn yellow" id="btnSoloDifficile">🤖 Seul — 💪 Difficile</button>
           <div style="height:6px"></div>
           <button class="btn red" id="btnDuo">👥 À deux sur le même écran</button>
           <p class="status">Pour les 4 à 6 ans — une partie dure quelques minutes&nbsp;!</p>
@@ -287,6 +290,78 @@
       for (i = 0; i < pref.length; i++) if (cols.indexOf(pref[i]) >= 0) return pref[i];
       return cols[0];
     }
+    function scoreWindow(cells, ai){
+      var a = 0, h = 0, e = 0, i;
+      for (i = 0; i < 4; i++){ if (cells[i] === ai) a++; else if (cells[i] === 0) e++; else h++; }
+      if (a === 4) return 100000;
+      if (h === 4) return -100000;
+      if (a === 3 && e === 1) return 120;
+      if (h === 3 && e === 1) return -120;
+      if (a === 2 && e === 2) return 12;
+      if (h === 2 && e === 2) return -12;
+      return 0;
+    }
+    function evalBoard(board, ai){
+      var s = 0, r, c;
+      for (r = 0; r < ROWS; r++){
+        if (board[r][3] === ai) s += 6;
+        else if (board[r][3] !== 0) s -= 6;
+      }
+      for (r = 0; r < ROWS; r++) for (c = 0; c <= COLS - 4; c++) s += scoreWindow([board[r][c], board[r][c+1], board[r][c+2], board[r][c+3]], ai);
+      for (c = 0; c < COLS; c++) for (r = 0; r <= ROWS - 4; r++) s += scoreWindow([board[r][c], board[r+1][c], board[r+2][c], board[r+3][c]], ai);
+      for (r = 0; r <= ROWS - 4; r++) for (c = 0; c <= COLS - 4; c++) s += scoreWindow([board[r][c], board[r+1][c+1], board[r+2][c+2], board[r+3][c+3]], ai);
+      for (r = 3; r < ROWS; r++) for (c = 0; c <= COLS - 4; c++) s += scoreWindow([board[r][c], board[r-1][c+1], board[r-2][c+2], board[r-3][c+3]], ai);
+      return s;
+    }
+    var AI_ORDER = [3, 2, 4, 1, 5, 0, 6];
+    function minimax(board, depth, alpha, beta, maximizing, ai, human){
+      var cols = validCols(board), i, c, r, b2, score, best, bestCol;
+      if (depth === 0 || cols.length === 0) return [evalBoard(board, ai), -1];
+      if (maximizing){
+        best = -Infinity; bestCol = cols[0];
+        for (i = 0; i < AI_ORDER.length; i++){
+          c = AI_ORDER[i];
+          if (board[0][c] !== 0) continue;
+          b2 = board.map(function(row){ return row.slice(); });
+          r = dropIn(b2, c, ai);
+          if (r >= 0 && checkWin(b2, r, c, ai)) return [1000000 + depth * 1000, c];
+          score = minimax(b2, depth - 1, alpha, beta, false, ai, human)[0];
+          if (score > best){ best = score; bestCol = c; }
+          if (best > alpha) alpha = best;
+          if (alpha >= beta) break;
+        }
+        return [best, bestCol];
+      }
+      best = Infinity; bestCol = cols[0];
+      for (i = 0; i < AI_ORDER.length; i++){
+        c = AI_ORDER[i];
+        if (board[0][c] !== 0) continue;
+        b2 = board.map(function(row){ return row.slice(); });
+        r = dropIn(b2, c, human);
+        if (r >= 0 && checkWin(b2, r, c, human)) return [-1000000 - depth * 1000, c];
+        score = minimax(b2, depth - 1, alpha, beta, true, ai, human)[0];
+        if (score < best){ best = score; bestCol = c; }
+        if (best < beta) beta = best;
+        if (alpha >= beta) break;
+      }
+      return [best, bestCol];
+    }
+    function aiChooseHard(board, ai, human){
+      var cols = validCols(board), i, c, r, b2;
+      for (i = 0; i < cols.length; i++){
+        c = cols[i];
+        b2 = board.map(function(row){ return row.slice(); });
+        r = dropIn(b2, c, ai);
+        if (r >= 0 && checkWin(b2, r, c, ai)) return c;
+      }
+      for (i = 0; i < cols.length; i++){
+        c = cols[i];
+        b2 = board.map(function(row){ return row.slice(); });
+        r = dropIn(b2, c, human);
+        if (r >= 0 && checkWin(b2, r, c, human)) return c;
+      }
+      return minimax(board, 5, -Infinity, Infinity, true, ai, human)[1];
+    }
     /* ==== FIN LOGIQUE PURE ==== */
 
     /* ================= État ================= */
@@ -338,8 +413,8 @@
     $("btnEndHome").addEventListener("click", goHome);
 
     /* ================= Nouvelle partie ================= */
-    function newGame(mode){
-      G = { mode: mode, board: newBoard(), turn: 1, over: false, lock: false, winCells: null };
+    function newGame(mode, level){
+      G = { mode: mode, level: level || "facile", board: newBoard(), turn: 1, over: false, lock: false, winCells: null };
       $("endOverlay").classList.add("hidden");
       $("gameMsg").textContent = "";
       updateScore();
@@ -347,10 +422,11 @@
       render();
       setBanner();
     }
-    $("btnSolo").addEventListener("click", function(){ ac(); sndClick(); scores = { p1: 0, p2: 0 }; newGame("solo"); });
+    $("btnSoloFacile").addEventListener("click", function(){ ac(); sndClick(); scores = { p1: 0, p2: 0 }; newGame("solo", "facile"); });
+    $("btnSoloDifficile").addEventListener("click", function(){ ac(); sndClick(); scores = { p1: 0, p2: 0 }; newGame("solo", "difficile"); });
     $("btnDuo").addEventListener("click", function(){ ac(); sndClick(); scores = { p1: 0, p2: 0 }; newGame("duo"); });
-    $("btnReplay").addEventListener("click", function(){ sndClick(); if (G) newGame(G.mode); });
-    $("btnRematch").addEventListener("click", function(){ sndClick(); if (G) newGame(G.mode); });
+    $("btnReplay").addEventListener("click", function(){ sndClick(); if (G) newGame(G.mode, G.level); });
+    $("btnRematch").addEventListener("click", function(){ sndClick(); if (G) newGame(G.mode, G.level); });
 
     function nameOf(p){
       if (G.mode === "solo") return p === 1 ? "Toi" : "L'ordinateur";
@@ -360,6 +436,7 @@
       var a = G.mode === "solo" ? "Toi" : "Joueur 1";
       var b = G.mode === "solo" ? "L'ordinateur" : "Joueur 2";
       var txt = a + " 🟡 " + scores.p1 + " — " + b + " 🔴 " + scores.p2;
+      if (G.mode === "solo") txt += G.level === "difficile" ? " · 💪 Difficile" : " · 😊 Facile";
       $("scoreLine").textContent = txt;
       $("endScore").textContent = txt;
     }
@@ -419,7 +496,7 @@
     }
     function aiTurn(){
       if (!G || G.over) return;
-      var col = aiChoose(G.board, 2, 1);
+      var col = G.level === "difficile" ? aiChooseHard(G.board, 2, 1) : aiChoose(G.board, 2, 1);
       var r = dropIn(G.board, col, 2);
       G.lock = false;
       if (r < 0){ G.turn = 1; render(); setBanner(); return; }
