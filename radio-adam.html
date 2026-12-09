@@ -168,11 +168,12 @@ function playLive(){
    Le programme continue virtuellement pendant la chanson (position = horloge) ;
    à la fin de la chanson, on rejoint le programme en cours. Les chansons
    programmées ne déclenchent jamais le compteur radio-play. */
-/* Chanson du matin (8 h) — À REMPLACER APRÈS LES FÊTES : changez ce seul chemin
-   (le nouveau fichier sera publié sous audio/podcast/). */
-var MORNING_SONG='audio/podcast/bienvenue-histoire.mp3';
+/* Chanson du matin (8 h) — thème d'hiver : « Je mets ma tuque » (remplace « Bienvenue » le 2026-12-09).
+   Pour changer la chanson du matin, changez ce seul chemin. Thème de printemps en réserve :
+   « Bonjour, les amis ! » (à enregistrer). */
+var MORNING_SONG='audio/podcast/je-mets-ma-tuque.mp3';
 var SCHED={
-  m:{src:MORNING_SONG,t:'Bienvenue dans notre histoire',k:'Chanson',tile:'🌅',bg:'linear-gradient(135deg,#fde68a,#fca5a5)',d:65.39},
+  m:{src:MORNING_SONG,t:'Je mets ma tuque',k:'Chanson',tile:'⛄',bg:'linear-gradient(135deg,#bfdbfe,#dbeafe)',d:124.37},
   e:{src:'audio/podcast/au-revoir.mp3',t:'Au revoir, les amis !',k:'Chanson',tile:'👋',bg:'linear-gradient(135deg,#fde68a,#fef3c7)',d:117.66}
 };
 var schedActive=null,schedFired={};
