@@ -88,7 +88,7 @@ input[type=range]{accent-color:#f59e0b}
   <!-- C'est quoi, Radio Adam ? -->
   <section class="mt-8 bg-white rounded-3xl shadow-sm border border-amber-100 p-5 sm:p-6">
     <h2 class="brand-font text-2xl font-semibold" style="color:#7c2d12">🎧 C'est quoi, Radio Adam ?</h2>
-    <p class="font-semibold mt-2 leading-relaxed" style="color:#57534e">Un seul programme à écouter en continu : Adam écrit au Père Noël, et le Père Noël lui raconte des histoires. Appuie sur lecture, et laisse jouer : le programme enchaîne tout seul, jusqu'au petit mot d'Adam à la fin.</p>
+    <p class="font-semibold mt-2 leading-relaxed" style="color:#57534e">Un seul programme à écouter en continu : Adam écrit au Père Noël, et le Père Noël lui raconte des histoires. Appuie sur lecture, et laisse jouer : le programme enchaîne tout seul, puis recommence du début.</p>
   </section>
 
   <!-- Écouter ailleurs : Spotify -->
@@ -122,7 +122,7 @@ var TRACKS=[
 ];
 var PROG={0:[0,1,2,3,4,5,6,7,8,9,10,11],1:[0,1,2,3,4,5,6,7,8,9,10,11],2:[0,1,2,3,4,5,6,7,8,9,10,11],3:[0,1,2,3,4,5,6,7,8,9,10,11],4:[0,1,2,3,4,5,6,7,8,9,10,11],5:[0,1,2,3,4,5,6,7,8,9,10,11],6:[0,1,2,3,4,5,6,7,8,9,10,11]};
 var DAYS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
-var FULL=[0,1,2,3,4,5];
+var FULL=[0,1,2,3,4,5,6,7,8,9,10,11];
 var A=document.getElementById('player');
 var queue=FULL.slice(),qi=-1;
 var YTP=null,ytApiReady=false,ytPending=false,ytDurKnown=false,pendingSeek=null;
@@ -212,7 +212,7 @@ function playQueue(list,pos){
 function nextTrack(){
   if(qi<0){playQueue(queue.length?queue:FULL,0);return;}
   if(qi<queue.length-1){qi++;loadTrack();var tr=curTrack();if(!isYT(tr)){A.play();document.getElementById('btn-play').textContent='⏸';}}
-  else{document.getElementById('btn-play').textContent='▶';}
+  else{qi=0;loadTrack();var tr2=curTrack();if(!isYT(tr2)){A.play();}document.getElementById('btn-play').textContent='⏸';}
 }
 function seekGlobal(t){
   var acc=0;
