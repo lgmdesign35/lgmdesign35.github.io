@@ -111,6 +111,7 @@ var TRACKS=[
 {id:'adam-intro',t:'Allez, on écoute !',k:'Adam',papa:false,src:'audio/podcast/adam-intro-chanson.mp3',tile:'⭐',bg:'linear-gradient(135deg,#fde68a,#fca5a5)',d:4.27,link:null},
 {id:'yt-noel',t:'Petit Papa Noël',k:'YouTube',papa:false,yt:'TNViwumIf58',tile:'🎵',bg:'linear-gradient(135deg,#fda4af,#fde68a)',d:238,link:'https://www.youtube.com/watch?v=TNViwumIf58'},
 {id:'adam-retour',t:'On est de retour !',k:'Adam',papa:false,src:'audio/podcast/adam-retour-chanson.mp3',tile:'⭐',bg:'linear-gradient(135deg,#fde68a,#fca5a5)',d:6.58,link:null},
+{id:'rennes-noel',t:'Les rennes du Père Noël',k:'Chanson',papa:false,src:'audio/podcast/rennes-noel.mp3',tile:'🦌',bg:'linear-gradient(135deg,#fda4af,#fde68a)',d:133.70,link:null},
 {id:'ep2lapin',t:'L’histoire du Lapin',k:'Podcast',papa:false,src:'audio/podcast/ep2-lapin.mp3',tile:'🐰',bg:'linear-gradient(135deg,#fdba74,#fde68a)',d:371.10,link:null},
 {id:'ep3polenord',t:'Une journée au Pôle Nord',k:'Podcast',papa:false,src:'audio/podcast/ep3-polenord.mp3',tile:'🦆',bg:'linear-gradient(135deg,#93c5fd,#fde68a)',d:404.02,link:null},
 {id:'apresnoel',t:'Après Noël',k:'Podcast',papa:false,src:'audio/podcast/apres-noel.mp3',tile:'❄️',bg:'linear-gradient(135deg,#bfdbfe,#fde68a)',d:382.98,link:null},
@@ -118,11 +119,12 @@ var TRACKS=[
 {id:'ep6flocon',t:'Le premier flocon',k:'Podcast',papa:false,src:'audio/podcast/ep6-flocon.mp3',tile:'❄️',bg:'linear-gradient(135deg,#bfdbfe,#e0f2fe)',d:1022.17,link:null},
 {id:'ep7bonhomme',t:'Le bonhomme de neige',k:'Podcast',papa:false,src:'audio/podcast/ep7-bonhomme.mp3',tile:'⛄',bg:'linear-gradient(135deg,#e0f2fe,#fef3c7)',d:863.57,link:null},
 {id:'ep8sapin',t:'Le sapin qui brille encore',k:'Podcast',papa:false,src:'audio/podcast/ep8-sapin.mp3',tile:'🎄',bg:'linear-gradient(135deg,#fef3c7,#e0f2fe)',d:796.89,link:null},
+{id:'flocon-noel',t:'Le premier flocon',k:'Chanson',papa:false,src:'audio/podcast/flocon-noel.mp3',tile:'❄️',bg:'linear-gradient(135deg,#bfdbfe,#e0f2fe)',d:138.85,link:null},
 {id:'adam-fin',t:'À lundi prochain !',k:'Adam',papa:false,src:'audio/podcast/adam-fin-lundi.mp3',tile:'⭐',bg:'linear-gradient(135deg,#fde68a,#fca5a5)',d:6.48,link:null}
 ];
-var PROG={0:[0,1,2,3,4,5,6,7,8,9,10,11],1:[0,1,2,3,4,5,6,7,8,9,10,11],2:[0,1,2,3,4,5,6,7,8,9,10,11],3:[0,1,2,3,4,5,6,7,8,9,10,11],4:[0,1,2,3,4,5,6,7,8,9,10,11],5:[0,1,2,3,4,5,6,7,8,9,10,11],6:[0,1,2,3,4,5,6,7,8,9,10,11]};
+var PROG={0:[0,1,2,3,4,5,6,7,8,9,10,11,12,13],1:[0,1,2,3,4,5,6,7,8,9,10,11,12,13],2:[0,1,2,3,4,5,6,7,8,9,10,11,12,13],3:[0,1,2,3,4,5,6,7,8,9,10,11,12,13],4:[0,1,2,3,4,5,6,7,8,9,10,11,12,13],5:[0,1,2,3,4,5,6,7,8,9,10,11,12,13],6:[0,1,2,3,4,5,6,7,8,9,10,11,12,13]};
 var DAYS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
-var FULL=[0,1,2,3,4,5,6,7,8,9,10,11];
+var FULL=[0,1,2,3,4,5,6,7,8,9,10,11,12,13];
 var A=document.getElementById('player');
 var queue=FULL.slice(),qi=-1;
 var YTP=null,ytApiReady=false,ytPending=false,ytDurKnown=false,pendingSeek=null;
