@@ -62,12 +62,6 @@ input[type=range]{accent-color:#f59e0b}
       <button id="btn-play" aria-label="Lecture ou pause" class="w-20 h-20 rounded-full text-white text-4xl shadow-lg" style="background:#f59e0b">▶</button>
     </div>
 
-    <div id="bar" class="h-3 rounded-full mt-5 cursor-pointer" style="background:#fde68a">
-      <div id="fill" class="h-3 rounded-full" style="background:#f59e0b;width:0%"></div>
-    </div>
-    <div class="flex justify-between text-sm font-bold mt-1" style="color:#78716c">
-      <span id="t-cur">0:00</span><span id="t-tot">0:00</span>
-    </div>
 
     <div class="flex items-center gap-2 mt-4">
       <span class="text-lg">🔊</span>
@@ -81,7 +75,7 @@ input[type=range]{accent-color:#f59e0b}
   <!-- Programme du jour : un seul programme -->
   <section class="mt-8">
     <h2 class="brand-font text-2xl font-semibold" style="color:#7c2d12">📻 Programme du jour</h2>
-    <p class="font-semibold mt-1" style="color:#78716c">La sélection du <span id="prog-day">—</span> — appuie sur lecture pour rejoindre le programme en cours. <span id="prog-dur"></span></p>
+    <p class="font-semibold mt-1" style="color:#78716c">La sélection du <span id="prog-day">—</span> — appuie sur lecture pour rejoindre le programme en cours.</p>
     <button id="btn-prog" class="mt-3 w-full font-bold text-white rounded-full py-3 text-lg shadow" style="background:#ea580c">▶ Écouter le programme</button>
   </section>
 
@@ -147,7 +141,7 @@ function createYT(){
     playerVars:{rel:0,modestbranding:1,playsinline:1},
     events:{onReady:function(){
       var dur=YTP.getDuration();
-      if(dur&&!ytDurKnown){ytDurKnown=true;tr.d=dur;renderProg();document.getElementById('t-tot').textContent=fmt(totalDur());}
+      if(dur&&!ytDurKnown){ytDurKnown=true;tr.d=dur;renderProg();}
       if(pendingSeek!=null){try{YTP.seekTo(pendingSeek,true);}catch(e){}pendingSeek=null;}
       YTP.playVideo();
     },
@@ -160,36 +154,17 @@ function createYT(){
 function curTrack(){return qi>=0?TRACKS[queue[qi]]:null;}
 function isYT(tr){return tr&&!!tr.yt;}
 function totalDur(){var t=0;FULL.forEach(function(i){t+=TRACKS[i].d;});return t;}
-function globalPos(){
-  var pos=0;
-  for(var j=0;j<qi;j++){pos+=TRACKS[queue[j]].d;}
-  var tr=curTrack();
-  if(!tr)return 0;
-  if(isYT(tr)){if(YTP&&YTP.getCurrentTime){try{pos+=YTP.getCurrentTime();}catch(e){}}}
-  else{pos+=A.currentTime||0;}
-  return pos;
-}
-function updateProgress(){
-  var tot=totalDur();
-  if(tot>0){document.getElementById('fill').style.width=(globalPos()/tot*100)+'%';}
-  document.getElementById('t-cur').textContent=fmt(globalPos());
-}
 
-function fmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
-function mins(s){var m=Math.round(s/60);return 'Environ '+m+' minutes';}
 function badge(tr){return tr.k+(tr.papa?' · 🎙️ Lu par papa':'');}
 
 function renderProg(){
   var today=new Date().getDay();
   document.getElementById('prog-day').textContent=DAYS[today];
-  document.getElementById('prog-dur').textContent='· '+mins(totalDur());
-  document.getElementById('t-tot').textContent=fmt(totalDur());
 }
 function loadTrack(){
   var tr=curTrack();
   document.getElementById('now-title').textContent=tr.t;
   document.getElementById('now-badge').textContent=badge(tr);
-  document.getElementById('t-tot').textContent=fmt(totalDur());
   var c=document.getElementById('now-cover');
   if(tr.img){c.outerHTML='<img id="now-cover" src="'+tr.img+'" alt="" class="w-24 h-24 rounded-2xl" style="object-fit:cover;flex:none">';}
   else{c.outerHTML='<div id="now-cover" class="tile w-24 h-24" style="background:'+(tr.bg||'#fde68a')+'">'+(tr.tile||'🎵')+'</div>';}
@@ -209,7 +184,6 @@ function loadTrack(){
       else{A.addEventListener('loadedmetadata',onMeta);}
     }
   }
-  updateProgress();
 }
 function playQueue(list,pos){
   queue=list.slice();qi=pos;loadTrack();
@@ -227,6 +201,7 @@ function livePos(){
   if(tot<=0)return 0;
   return Math.floor(Date.now()/1000)%Math.floor(tot);
 }
+function countRadioPlay(){try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'radio-play',event:true});}}catch(e){}}
 function playLive(){
   seekGlobal(livePos());
   document.getElementById('btn-play').textContent='⏸';
@@ -240,7 +215,6 @@ function seekGlobal(t){
       if(i===qi){
         if(isYT(curTrack())){if(YTP&&YTP.seekTo){try{YTP.seekTo(off,true);}catch(e){}}}
         else{try{A.currentTime=off;}catch(e){}}
-        updateProgress();
         return;
       }
       queue=FULL.slice();qi=i;pendingSeek=off;loadTrack();
@@ -252,39 +226,33 @@ function seekGlobal(t){
   }
 }
 document.getElementById('btn-play').onclick=function(){
-  if(qi<0){playLive();return;}
+  if(qi<0){countRadioPlay();playLive();return;}
   var tr=curTrack();
   if(isYT(tr)){
     if(YTP&&YTP.getPlayerState){
       var st=YTP.getPlayerState();
       if(st===YT.PlayerState.PLAYING){YTP.pauseVideo();}
-      else{YTP.playVideo();}
+      else{YTP.playVideo();countRadioPlay();}
     }
     return;
   }
-  if(A.paused){A.play();this.textContent='⏸';}
+  if(A.paused){A.play();countRadioPlay();this.textContent='⏸';}
   else{A.pause();this.textContent='▶';}
 };
-document.getElementById('btn-prog').onclick=function(){playLive();};
+document.getElementById('btn-prog').onclick=function(){countRadioPlay();playLive();};
 document.getElementById('vol').oninput=function(){
   var v=parseFloat(this.value);A.volume=v;
   if(YTP&&YTP.setVolume){try{YTP.setVolume(Math.round(v*100));}catch(e){}}
 };
 A.addEventListener('ended',nextTrack);
-A.addEventListener('timeupdate',updateProgress);
 setInterval(function(){
   var tr=curTrack();
   if(isYT(tr)&&YTP&&YTP.getDuration){
     try{
       if(pendingSeek!=null&&YTP.getDuration()>0){YTP.seekTo(pendingSeek,true);pendingSeek=null;}
     }catch(e){}
-    updateProgress();
   }
 },500);
-document.getElementById('bar').onclick=function(e){
-  var r=this.getBoundingClientRect(),f=(e.clientX-r.left)/r.width;
-  seekGlobal(f*totalDur());
-};
 renderProg();
 </script>
 <script>
