@@ -81,14 +81,14 @@ input[type=range]{accent-color:#f59e0b}
   <!-- Programme du jour : un seul programme -->
   <section class="mt-8">
     <h2 class="brand-font text-2xl font-semibold" style="color:#7c2d12">📻 Programme du jour</h2>
-    <p class="font-semibold mt-1" style="color:#78716c">La sélection du <span id="prog-day">—</span> — appuie sur lecture et laisse jouer. <span id="prog-dur"></span></p>
+    <p class="font-semibold mt-1" style="color:#78716c">La sélection du <span id="prog-day">—</span> — appuie sur lecture pour rejoindre le programme en cours. <span id="prog-dur"></span></p>
     <button id="btn-prog" class="mt-3 w-full font-bold text-white rounded-full py-3 text-lg shadow" style="background:#ea580c">▶ Écouter le programme</button>
   </section>
 
   <!-- C'est quoi, Radio Adam ? -->
   <section class="mt-8 bg-white rounded-3xl shadow-sm border border-amber-100 p-5 sm:p-6">
     <h2 class="brand-font text-2xl font-semibold" style="color:#7c2d12">🎧 C'est quoi, Radio Adam ?</h2>
-    <p class="font-semibold mt-2 leading-relaxed" style="color:#57534e">Un seul programme à écouter en continu : Adam écrit au Père Noël, et le Père Noël lui raconte des histoires. Appuie sur lecture, et laisse jouer : le programme enchaîne tout seul, puis recommence du début.</p>
+    <p class="font-semibold mt-2 leading-relaxed" style="color:#57534e">Un seul programme à écouter en continu : Adam écrit au Père Noël, et le Père Noël lui raconte des histoires. Appuie sur lecture : tu rejoins le programme en cours, comme une vraie radio. Il enchaîne tout seul, puis recommence du début.</p>
   </section>
 
   <!-- Écouter ailleurs : Spotify -->
@@ -214,6 +214,15 @@ function nextTrack(){
   if(qi<queue.length-1){qi++;loadTrack();var tr=curTrack();if(!isYT(tr)){A.play();document.getElementById('btn-play').textContent='⏸';}}
   else{qi=0;loadTrack();var tr2=curTrack();if(!isYT(tr2)){A.play();}document.getElementById('btn-play').textContent='⏸';}
 }
+function livePos(){
+  var tot=totalDur();
+  if(tot<=0)return 0;
+  return Math.floor(Date.now()/1000)%Math.floor(tot);
+}
+function playLive(){
+  seekGlobal(livePos());
+  document.getElementById('btn-play').textContent='⏸';
+}
 function seekGlobal(t){
   var acc=0;
   for(var i=0;i<FULL.length;i++){
@@ -235,7 +244,7 @@ function seekGlobal(t){
   }
 }
 document.getElementById('btn-play').onclick=function(){
-  if(qi<0){playQueue(FULL,0);return;}
+  if(qi<0){playLive();return;}
   var tr=curTrack();
   if(isYT(tr)){
     if(YTP&&YTP.getPlayerState){
@@ -248,7 +257,7 @@ document.getElementById('btn-play').onclick=function(){
   if(A.paused){A.play();this.textContent='⏸';}
   else{A.pause();this.textContent='▶';}
 };
-document.getElementById('btn-prog').onclick=function(){playQueue(PROG[new Date().getDay()],0);};
+document.getElementById('btn-prog').onclick=function(){playLive();};
 document.getElementById('vol').oninput=function(){
   var v=parseFloat(this.value);A.volume=v;
   if(YTP&&YTP.setVolume){try{YTP.setVolume(Math.round(v*100));}catch(e){}}
