@@ -19,13 +19,11 @@
   gtag('config', 'G-GN5N4XJKB1');
 </script>
 <script data-goatcounter="https://lgmdesign35.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="https://www.youtube.com/iframe_api"></script>
 <style>
 body{font-family:'Quicksand',sans-serif}
 .brand-font{font-family:'Fredoka',sans-serif}
 .tile{display:flex;align-items:center;justify-content:center;font-size:34px;border-radius:16px;flex:none}
 input[type=range]{accent-color:#f59e0b}
-#yt-box iframe{width:100%;height:100%;border-radius:16px}
 </style>
 </head>
 <body class="min-h-screen" style="background:#FFF8EC;color:#292524">
@@ -51,11 +49,6 @@ input[type=range]{accent-color:#f59e0b}
         <h2 id="now-title" class="brand-font text-xl font-semibold leading-snug truncate">Prêt à écouter</h2>
         <p id="now-badge" class="text-sm font-bold" style="color:#78716c">Appuie sur lecture et laisse jouer</p>
       </div>
-    </div>
-
-    <div id="yt-box" class="mt-4 hidden" style="aspect-ratio:16/9">
-      <div id="yt-player" class="w-full h-full"></div>
-      <p class="text-xs font-bold mt-2 text-center" style="color:#a8a29e">Vidéo YouTube — <a href="https://www.youtube.com/watch?v=TNViwumIf58" target="_blank" rel="noopener" class="underline" style="color:#b45309">voir sur YouTube →</a></p>
     </div>
 
     <div class="flex items-center justify-center gap-4 mt-5">
@@ -99,12 +92,9 @@ input[type=range]{accent-color:#f59e0b}
 </div>
 
 <script>
-/* Radio Adam — un seul programme en continu. La chanson vient de YouTube (lecteur YouTube, pas de copie sur le site). */
+/* Radio Adam — un seul programme en continu, 100 % voix de Papa et d'Adam. Chansons programmées : « Bienvenue dans notre histoire » à 8 h, « Au revoir, les amis ! » à 20 h (heure locale). */
 var TRACKS=[
 {id:'lettre',t:'La lettre d’Adam',k:'Podcast',papa:false,src:'audio/podcast/la-lettre-dadam.mp3',tile:'🎄',bg:'linear-gradient(135deg,#fca5a5,#fde68a)',d:293.25,link:null},
-{id:'adam-intro',t:'Allez, on écoute !',k:'Adam',papa:false,src:'audio/podcast/adam-intro-chanson.mp3',tile:'⭐',bg:'linear-gradient(135deg,#fde68a,#fca5a5)',d:4.27,link:null},
-{id:'yt-noel',t:'Petit Papa Noël',k:'YouTube',papa:false,yt:'TNViwumIf58',tile:'🎵',bg:'linear-gradient(135deg,#fda4af,#fde68a)',d:238,link:'https://www.youtube.com/watch?v=TNViwumIf58'},
-{id:'adam-retour',t:'On est de retour !',k:'Adam',papa:false,src:'audio/podcast/adam-retour-chanson.mp3',tile:'⭐',bg:'linear-gradient(135deg,#fde68a,#fca5a5)',d:6.58,link:null},
 {id:'rennes-noel',t:'Les rennes du Père Noël',k:'Chanson',papa:false,src:'audio/podcast/rennes-noel.mp3',tile:'🦌',bg:'linear-gradient(135deg,#fda4af,#fde68a)',d:133.70,link:null},
 {id:'ep2lapin',t:'L’histoire du Lapin',k:'Podcast',papa:false,src:'audio/podcast/ep2-lapin.mp3',tile:'🐰',bg:'linear-gradient(135deg,#fdba74,#fde68a)',d:371.10,link:null},
 {id:'carottes',t:'La chanson des carottes',k:'Chanson',papa:false,src:'audio/podcast/carottes.mp3',tile:'🥕',bg:'linear-gradient(135deg,#fdba74,#fef3c7)',d:101.75,link:null},
@@ -122,37 +112,14 @@ var TRACKS=[
 {id:'au-revoir',t:'Au revoir, les amis !',k:'Chanson',papa:false,src:'audio/podcast/au-revoir.mp3',tile:'👋',bg:'linear-gradient(135deg,#fde68a,#fef3c7)',d:117.66,link:null},
 {id:'adam-fin',t:'À lundi prochain !',k:'Adam',papa:false,src:'audio/podcast/adam-fin-lundi.mp3',tile:'⭐',bg:'linear-gradient(135deg,#fde68a,#fca5a5)',d:6.48,link:null}
 ];
-var PROG={0:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],1:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],2:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],3:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],4:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],5:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],6:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]};
+var PROG={0:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],1:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],2:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],3:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],4:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],5:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],6:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]};
 var DAYS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
-var FULL=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19];
+var FULL=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16];
 var A=document.getElementById('player');
 var queue=FULL.slice(),qi=-1;
-var YTP=null,ytApiReady=false,ytPending=false,ytDurKnown=false,pendingSeek=null;
+var pendingSeek=null;
 
-function onYouTubeIframeAPIReady(){
-  ytApiReady=true;
-  if(ytPending){ytPending=false;createYT();}
-}
-function createYT(){
-  var tr=TRACKS[queue[qi]];
-  if(!tr||!tr.yt)return;
-  if(YTP){YTP.loadVideoById(tr.yt);return;}
-  YTP=new YT.Player('yt-player',{host:'https://www.youtube-nocookie.com',videoId:tr.yt,
-    playerVars:{rel:0,modestbranding:1,playsinline:1},
-    events:{onReady:function(){
-      var dur=YTP.getDuration();
-      if(dur&&!ytDurKnown){ytDurKnown=true;tr.d=dur;renderProg();}
-      if(pendingSeek!=null){try{YTP.seekTo(pendingSeek,true);}catch(e){}pendingSeek=null;}
-      YTP.playVideo();
-    },
-    onStateChange:function(e){
-      if(e.data===YT.PlayerState.ENDED){nextTrack();}
-      else if(e.data===YT.PlayerState.PLAYING){if(isYT(curTrack())){document.getElementById('btn-play').textContent='⏸';}}
-      else if(e.data===YT.PlayerState.PAUSED){if(isYT(curTrack())){document.getElementById('btn-play').textContent='▶';}}
-    }}});
-}
 function curTrack(){return qi>=0?TRACKS[queue[qi]]:null;}
-function isYT(tr){return tr&&!!tr.yt;}
 function totalDur(){var t=0;FULL.forEach(function(i){t+=TRACKS[i].d;});return t;}
 
 function badge(tr){return tr.k+(tr.papa?' · 🎙️ Lu par papa':'');}
@@ -168,33 +135,23 @@ function loadTrack(){
   var c=document.getElementById('now-cover');
   if(tr.img){c.outerHTML='<img id="now-cover" src="'+tr.img+'" alt="" class="w-24 h-24 rounded-2xl" style="object-fit:cover;flex:none">';}
   else{c.outerHTML='<div id="now-cover" class="tile w-24 h-24" style="background:'+(tr.bg||'#fde68a')+'">'+(tr.tile||'🎵')+'</div>';}
-  if(isYT(tr)){
-    A.pause();A.removeAttribute('src');A.load();
-    document.getElementById('yt-box').classList.remove('hidden');
-    if(ytApiReady){createYT();}
-    else{ytPending=true;}
-  }else{
-    document.getElementById('yt-box').classList.add('hidden');
-    if(YTP&&YTP.pauseVideo){try{YTP.pauseVideo();}catch(e){}}
-    A.src=tr.src;
-    if(pendingSeek!=null){
-      var off=pendingSeek;pendingSeek=null;
-      var onMeta=function(){try{A.currentTime=off;}catch(e){}A.removeEventListener('loadedmetadata',onMeta);};
-      if(A.readyState>=1){try{A.currentTime=off;}catch(e){}}
-      else{A.addEventListener('loadedmetadata',onMeta);}
-    }
+  A.src=tr.src;
+  if(pendingSeek!=null){
+    var off=pendingSeek;pendingSeek=null;
+    var onMeta=function(){try{A.currentTime=off;}catch(e){}A.removeEventListener('loadedmetadata',onMeta);};
+    if(A.readyState>=1){try{A.currentTime=off;}catch(e){}}
+    else{A.addEventListener('loadedmetadata',onMeta);}
   }
 }
 function playQueue(list,pos){
   queue=list.slice();qi=pos;loadTrack();
-  var tr=curTrack();
-  if(!isYT(tr)){A.play();}
+  A.play();
   document.getElementById('btn-play').textContent='⏸';
 }
 function nextTrack(){
   if(qi<0){playQueue(queue.length?queue:FULL,0);return;}
-  if(qi<queue.length-1){qi++;loadTrack();var tr=curTrack();if(!isYT(tr)){A.play();document.getElementById('btn-play').textContent='⏸';}}
-  else{qi=0;loadTrack();var tr2=curTrack();if(!isYT(tr2)){A.play();}document.getElementById('btn-play').textContent='⏸';}
+  if(qi<queue.length-1){qi++;loadTrack();A.play();document.getElementById('btn-play').textContent='⏸';}
+  else{qi=0;loadTrack();A.play();document.getElementById('btn-play').textContent='⏸';}
 }
 function livePos(){
   var tot=totalDur();
@@ -203,8 +160,49 @@ function livePos(){
 }
 function countRadioPlay(){try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'radio-play',event:true});}}catch(e){}}
 function playLive(){
+  qi=-1; /* force reload: after a scheduled song, A.src is the song, not the programme track */
   seekGlobal(livePos());
   document.getElementById('btn-play').textContent='⏸';
+}
+/* Chansons programmées : ouverture le matin, fermeture le soir (heure locale du visiteur).
+   Le programme continue virtuellement pendant la chanson (position = horloge) ;
+   à la fin de la chanson, on rejoint le programme en cours. Les chansons
+   programmées ne déclenchent jamais le compteur radio-play. */
+/* Chanson du matin (8 h) — À REMPLACER APRÈS LES FÊTES : changez ce seul chemin
+   (le nouveau fichier sera publié sous audio/podcast/). */
+var MORNING_SONG='audio/podcast/bienvenue-histoire.mp3';
+var SCHED={
+  m:{src:MORNING_SONG,t:'Bienvenue dans notre histoire',k:'Chanson',tile:'🌅',bg:'linear-gradient(135deg,#fde68a,#fca5a5)',d:65.39},
+  e:{src:'audio/podcast/au-revoir.mp3',t:'Au revoir, les amis !',k:'Chanson',tile:'👋',bg:'linear-gradient(135deg,#fde68a,#fef3c7)',d:117.66}
+};
+var schedActive=null,schedFired={};
+function schedKey(slot){var n=new Date();return slot+'-'+n.getFullYear()+'-'+(n.getMonth()+1)+'-'+n.getDate();}
+function schedTick(){
+  var n=new Date(),h=n.getHours(),mi=n.getMinutes(),s=n.getSeconds(),slot=null;
+  if(h===8&&mi===0&&s<5)slot='m';
+  else if(h===20&&mi===0&&s<5)slot='e';
+  if(!slot||schedActive)return;
+  var k=schedKey(slot);
+  if(schedFired[k])return;
+  schedFired[k]=1;
+  if(qi<0||A.paused)return;
+  startSched(slot);
+}
+function startSched(slot){
+  var sc=SCHED[slot];
+  schedActive=slot;
+  A.pause();
+  document.getElementById('now-title').textContent=sc.t;
+  document.getElementById('now-badge').textContent=sc.k;
+  var c=document.getElementById('now-cover');
+  c.outerHTML='<div id="now-cover" class="tile w-24 h-24" style="background:'+sc.bg+'">'+sc.tile+'</div>';
+  A.src=sc.src;
+  A.play();
+  document.getElementById('btn-play').textContent='⏸';
+}
+function endSched(){
+  schedActive=null;
+  playLive();
 }
 function seekGlobal(t){
   var acc=0;
@@ -213,13 +211,11 @@ function seekGlobal(t){
     if(t<acc+d||i===FULL.length-1){
       var off=Math.max(0,t-acc);
       if(i===qi){
-        if(isYT(curTrack())){if(YTP&&YTP.seekTo){try{YTP.seekTo(off,true);}catch(e){}}}
-        else{try{A.currentTime=off;}catch(e){}}
+        try{A.currentTime=off;}catch(e){}
         return;
       }
       queue=FULL.slice();qi=i;pendingSeek=off;loadTrack();
-      var tr=curTrack();
-      if(!isYT(tr)){A.play();document.getElementById('btn-play').textContent='⏸';}
+      A.play();document.getElementById('btn-play').textContent='⏸';
       return;
     }
     acc+=d;
@@ -227,32 +223,23 @@ function seekGlobal(t){
 }
 document.getElementById('btn-play').onclick=function(){
   if(qi<0){countRadioPlay();playLive();return;}
-  var tr=curTrack();
-  if(isYT(tr)){
-    if(YTP&&YTP.getPlayerState){
-      var st=YTP.getPlayerState();
-      if(st===YT.PlayerState.PLAYING){YTP.pauseVideo();}
-      else{YTP.playVideo();countRadioPlay();}
-    }
+  if(schedActive){
+    if(A.paused){A.play();this.textContent='⏸';}
+    else{A.pause();this.textContent='▶';}
     return;
   }
   if(A.paused){A.play();countRadioPlay();this.textContent='⏸';}
   else{A.pause();this.textContent='▶';}
 };
-document.getElementById('btn-prog').onclick=function(){countRadioPlay();playLive();};
+document.getElementById('btn-prog').onclick=function(){schedActive=null;countRadioPlay();playLive();};
 document.getElementById('vol').oninput=function(){
   var v=parseFloat(this.value);A.volume=v;
-  if(YTP&&YTP.setVolume){try{YTP.setVolume(Math.round(v*100));}catch(e){}}
 };
-A.addEventListener('ended',nextTrack);
-setInterval(function(){
-  var tr=curTrack();
-  if(isYT(tr)&&YTP&&YTP.getDuration){
-    try{
-      if(pendingSeek!=null&&YTP.getDuration()>0){YTP.seekTo(pendingSeek,true);pendingSeek=null;}
-    }catch(e){}
-  }
-},500);
+A.addEventListener('ended',function(){
+  if(schedActive){endSched();}
+  else{nextTrack();}
+});
+setInterval(schedTick,1000);
 renderProg();
 </script>
 <script>
