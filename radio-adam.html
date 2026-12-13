@@ -92,7 +92,7 @@ input[type=range]{accent-color:#f59e0b}
 </div>
 
 <script>
-/* Radio Adam — un seul programme en continu, 100 % voix de Papa et d'Adam. Chansons programmées : « Bienvenue dans notre histoire » à 8 h, « Au revoir, les amis ! » à 20 h (heure locale). */
+/* Radio Adam — un seul programme en continu, 100 % voix de Papa et d'Adam. Chansons programmées : « Je mets ma tuque » à 8 h, « Au revoir, les amis ! » à 20 h (heure locale). */
 var TRACKS=[
 {id:'lettre',t:'La lettre d’Adam',k:'Podcast',papa:false,src:'audio/podcast/la-lettre-dadam.mp3',tile:'🎄',bg:'linear-gradient(135deg,#fca5a5,#fde68a)',d:293.25,link:null},
 {id:'rennes-noel',t:'Les rennes du Père Noël',k:'Chanson',papa:false,src:'audio/podcast/rennes-noel.mp3',tile:'🦌',bg:'linear-gradient(135deg,#fda4af,#fde68a)',d:133.70,link:null},
@@ -107,14 +107,16 @@ var TRACKS=[
 {id:'nuit-noel',t:'La nuit de Noël',k:'Chanson',papa:false,src:'audio/podcast/nuit-noel.mp3',tile:'🌙',bg:'linear-gradient(135deg,#c7d2fe,#e0e7ff)',d:146.64,link:null},
 {id:'ep7bonhomme',t:'Le bonhomme de neige',k:'Podcast',papa:false,src:'audio/podcast/ep7-bonhomme.mp3',tile:'⛄',bg:'linear-gradient(135deg,#e0f2fe,#fef3c7)',d:939.54,link:null},
 {id:'ep8sapin',t:'Le sapin qui brille encore',k:'Podcast',papa:false,src:'audio/podcast/ep8-sapin.mp3',tile:'🎄',bg:'linear-gradient(135deg,#fef3c7,#e0f2fe)',d:936.01,link:null},
+{id:'ep9patinoire',t:'La patinoire du village',k:'Podcast',papa:false,src:'audio/podcast/ep9-patinoire.mp3',tile:'⛸️',bg:'linear-gradient(135deg,#bfdbfe,#e0f2fe)',d:940.44,link:null},
+{id:'ep10castor',t:'Castor construit un barrage',k:'Podcast',papa:false,src:'audio/podcast/ep10-castor.mp3',tile:'🦫',bg:'linear-gradient(135deg,#fed7aa,#fef3c7)',d:888.80,link:null},
 {id:'flocon-noel',t:'Le premier flocon',k:'Chanson',papa:false,src:'audio/podcast/flocon-noel.mp3',tile:'❄️',bg:'linear-gradient(135deg,#bfdbfe,#e0f2fe)',d:138.85,link:null},
 {id:'bonne-nuit-noel',t:'Bonne nuit de Noël',k:'Chanson',papa:false,src:'audio/podcast/bonne-nuit-noel.mp3',tile:'😴',bg:'linear-gradient(135deg,#ddd6fe,#ede9fe)',d:166.62,link:null},
 {id:'au-revoir',t:'Au revoir, les amis !',k:'Chanson',papa:false,src:'audio/podcast/au-revoir.mp3',tile:'👋',bg:'linear-gradient(135deg,#fde68a,#fef3c7)',d:117.66,link:null},
 {id:'adam-fin',t:'À lundi prochain !',k:'Adam',papa:false,src:'audio/podcast/adam-fin-lundi.mp3',tile:'⭐',bg:'linear-gradient(135deg,#fde68a,#fca5a5)',d:6.48,link:null}
 ];
-var PROG={0:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],1:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],2:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],3:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],4:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],5:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],6:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]};
+var PROG={0:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],1:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],2:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],3:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],4:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],5:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],6:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]};
 var DAYS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
-var FULL=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16];
+var FULL=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18];
 var A=document.getElementById('player');
 var queue=FULL.slice(),qi=-1;
 var pendingSeek=null;
