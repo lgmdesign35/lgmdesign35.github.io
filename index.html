@@ -396,22 +396,6 @@ aBuild();
 
 
 
-<div id="spotlight-lundi" class="bg-gradient-to-r from-sky-600 via-qcblue-600 to-indigo-700 rounded-3xl p-4 sm:p-6 text-white shadow-xl">
-    <div class="flex flex-col sm:flex-row gap-3 sm:gap-5 items-center">
-      <!-- SPOTLIGHT-LUNDI:BEGIN — le livre gratuit à découvrir -->
-      <a href="adam-tempete-de-neige.html" class="flex-none"><img src="images/adam-tempete-de-neige/page-01.jpg" alt="Couverture du livre Adam et la tempête de neige" class="w-28 sm:w-44 rounded-2xl border-4 border-amber-300 shadow-lg" loading="lazy"></a>
-      <div class="flex-1 space-y-2 text-center sm:text-left">
-        <h2 class="brand-font text-xl sm:text-2xl font-bold">📖 Le livre gratuit à découvrir</h2>
-        <p class="text-base font-black text-amber-300">« Adam et la tempête de neige » 🌨️ — le nouveau livre d'Adam et ses amis !</p>
-        <p class="text-sm text-sky-100 leading-relaxed">Gratuit à lire et à écouter — la tempête arrive, on s'entraide !</p>
-        <div class="flex flex-wrap gap-3 justify-center sm:justify-start">
-          <a href="adam-tempete-de-neige.html" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-500 text-slate-900 font-black text-sm rounded-2xl shadow pop-btn">▶ Lire et écouter</a>
-          <button onclick="switchSiteTab('livres')" class="px-5 py-2.5 bg-white/15 border border-white/40 text-white font-black text-sm rounded-2xl shadow pop-btn">Tous les livres gratuits 📚</button>
-        </div>
-      </div>
-      <!-- SPOTLIGHT-LUNDI:END -->
-    </div>
-  </div>
   <div class="bg-white border border-slate-200 rounded-3xl p-4 sm:p-6 shadow-sm">
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-3 gap-2">
       <div>
@@ -2532,7 +2516,7 @@ document.getElementById('book-modal').addEventListener('click',function(e){if(e.
   <button id="lm-voice-btn" onclick="lmToggleVoice()">🔊 Voix : activée</button>
   <button class="lm-btn" onclick="lapinGo('histoire')">📖 Lire une histoire gratuite</button>
   <button class="lm-btn" onclick="lapinGo('jouer')">🎮 Jouer et apprendre</button>
-  <button class="lm-btn" onclick="lapinGo('semaine')">⭐ Le livre gratuit à découvrir</button>
+  <button class="lm-btn" onclick="lapinGo('semaine')">⭐ Voir les livres gratuits</button>
   <div class="lm-log" id="lm-log">
     <div class="lm-msg lm-bot">Salut ! 👋 Je connais tout le site d’Adam et ses amis : les livres gratuits, les jeux, les histoires… Pose-moi une question, ou touche une question ci-dessous !</div>
   </div>
@@ -2562,10 +2546,10 @@ function lapinGo(dest){
   else if(dest==='catalogue'){switchSiteTab('livres');}
   else if(dest==='scenes'){switchSiteTab('apprendre');if(typeof switchLearnTab==='function')switchLearnTab('scenes');}
   else if(dest==='perso'){switchSiteTab('apprendre');if(typeof switchLearnTab==='function')switchLearnTab('perso');}
-  else if(dest==='semaine'){switchSiteTab('accueil');setTimeout(function(){var el=document.getElementById('spotlight-lundi');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},80);}
+  else if(dest==='semaine'){switchSiteTab('livres');}
 }
 function lmNorm(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
-function lmSpotTitle(){var el=document.querySelector('#spotlight-lundi p');return el?el.innerText.replace(/[«»]/g,'').trim():'';}
+function lmSpotTitle(){return '';}
 var LM_QA=[
  {t:'🎄 Livres de Noël',k:['noel','pere noel','santa','lutin'],a:'🎄 Pour Noël : « L’étoile de Noël », « Le premier Noël de Bébé Adam » et « Adam prépare Noël » sont gratuits à lire et à écouter sur le site, avec leur PDF à télécharger. Joyeux Noël !<br><button onclick="lapinGo(\'histoire\')">Voir les livres gratuits</button>'},
  {t:'📖 Livre papier',k:['amazon','broche','papier','livre papier','version papier'],a:'📖 Nos livres sont gratuits et numériques : à lire et à écouter sur le site, et en PDF à télécharger pour les imprimer à la maison. Nous ne vendons pas de livre broché sur le site pour le moment.<br><button onclick="lapinGo(\'catalogue\')">Voir les livres gratuits</button>'},
@@ -2577,7 +2561,7 @@ var LM_QA=[
  {t:'📚 Livres gratuits',k:['gratuit','gratuite','gratuits','gratuites','lire','lecture','histoire','histoires'],a:'📚 Nos livres gratuits, à lire ET à écouter : « Les couleurs de Bébé Adam », « Mon corps », « Les formes », « Les nombres », « Mes premiers mots », « Les animaux et leurs sons », « Bonne nuit, Bébé Adam », « Le premier Noël de Bébé Adam », « L’étoile de Noël », « Adam et la tempête de neige », « Adam à la patinoire », « Adam prépare Noël » et « La citrouille courageuse ».<br><button onclick="lapinGo(\'histoire\')">Voir les livres gratuits</button>'},
  {t:'🔤 Apprendre en jouant',k:['mots','chiffres','nombres','lettres','alphabet','apprendre'],a:'🔤 Dans la section Apprendre : un dictionnaire en images, ABC & 123, des cartes éclair, des jeux et des quiz — et même un certificat pour ton enfant !<br><button onclick="switchSiteTab(\'apprendre\')">Ouvrir Apprendre</button>'},
  {t:'🎮 Jeux en ligne',k:['jeu','jeux','des jeux','jouer','en ligne','multijoueur','code ami','adam man','navale','partie'],a:'🎮 Nos jeux en ligne se jouent avec un code à 4 chiffres à partager avec un ami : Cherche Adam !, Bataille navale, Adam-Man : La chasse aux étoiles et le Jeu de dames. Il y a aussi des petits jeux pour apprendre les mots et les nombres.<br><button onclick="lapinGo(\'jouer\')">Aller aux jeux</button>'},
- {t:'⭐ Livre gratuit à découvrir',k:['semaine','nouveau','nouveaute','prochain','dernier livre','sortie','decouvrir'],a:function(){var t=lmSpotTitle();return '⭐ Voici le livre gratuit à découvrir en ce moment !'+(t?' En ce moment : '+t+'.':'')+'<br><button onclick="lapinGo(\'semaine\')">Découvrir le livre gratuit</button>';}},
+ {t:'⭐ Livre gratuit à découvrir',k:['semaine','nouveau','nouveaute','prochain','dernier livre','sortie','decouvrir'],a:'⭐ Découvre nos livres gratuits, à lire et à écouter !<br><button onclick="lapinGo(\'semaine\')">Voir les livres gratuits</button>'},
  {t:'👶 Pour quel âge ?',k:['age','ans','bebe','petit','convient','maternelle','prescolaire','garderie','pour quel age'],a:'👶 Pour les 0 à 3 ans : la série Bébé Adam (couleurs, animaux, bonne nuit…). 🧒 Pour les 4 à 6 ans : « L’étoile de Noël », « Adam et la tempête de neige », « Adam à la patinoire », « Adam prépare Noël » et « La citrouille courageuse ». Sur la page d’accueil, le bloc « Par où commencer ? » aide à choisir selon l’âge !'},
  {t:'🔊 Écouter les histoires',k:['audio','ecouter','son','narration','voix','entendre','raconte'],a:'🔊 Oui ! Nos livres gratuits se lisent ET s’écoutent : ouvre un livre et appuie sur « Écoute l’histoire ». La narration est lente et claire, avec de vrais sons d’animaux.'},
  {t:'📻 Radio Adam',k:['radio','radio adam','programme radio','emission radio'],a:'📻 « Radio Adam » : un seul programme à écouter en continu — les podcasts d’Adam et du Père Noël, puis d’Adam et de Papa. Comme une vraie radio : quand tu appuies sur lecture, tu rejoins le programme en cours, et ça joue tout seul.<br><a href="radio-adam.html" style="color:#0284c7;font-weight:900">Écouter le programme →</a>'},
@@ -2846,7 +2830,7 @@ if(!('speechSynthesis' in window)){var l1=document.getElementById('pn-listen'),l
 /* ===== PROMO BAR : un message différent toutes les 30 minutes ===== */
 var PROMO_MSGS=[
  {g:'bg-gradient-to-r from-red-700 via-red-600 to-green-700',h:'etoile-de-noel.html',t:'🎄 Noël approche ! Nos deux livres de Noël sont <span class="text-amber-300 font-black">GRATUITS</span> à lire et à écouter 🎁',b:[{t:'⭐ L’étoile de Noël (4-6 ans)',h:'etoile-de-noel.html',c:'px-3 py-1 bg-white text-red-700 text-xs font-black rounded-full shadow pop-btn whitespace-nowrap'},{t:'👶 Le premier Noël de Bébé Adam (0-3 ans)',h:'bebe-adam-noel.html',c:'px-3 py-1 bg-white/20 border border-white/60 text-white text-xs font-black rounded-full pop-btn whitespace-nowrap'}]},
- {g:'bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500',t:'📖 Le livre gratuit à découvrir t’attend !',spot:1,go:'semaine',b:[{t:'⭐ Découvrir le livre',go:'semaine',c:'px-3 py-1 bg-white text-orange-700 text-xs font-black rounded-full shadow pop-btn whitespace-nowrap'}]},
+ {g:'bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500',t:'📖 Des livres gratuits à lire et à écouter !',go:'semaine',b:[{t:'⭐ Voir les livres',go:'semaine',c:'px-3 py-1 bg-white text-orange-700 text-xs font-black rounded-full shadow pop-btn whitespace-nowrap'}]},
  {g:'bg-gradient-to-r from-violet-600 via-purple-500 to-fuchsia-500',go:'perso',t:'✨ Une histoire avec le prénom de ton enfant : 40 histoires gratuites à écouter !',b:[{t:'✨ Créer mon histoire',go:'perso',c:'px-3 py-1 bg-white text-violet-700 text-xs font-black rounded-full shadow pop-btn whitespace-nowrap'}]},
  {g:'bg-gradient-to-r from-emerald-600 via-teal-500 to-cyan-500',go:'scenes',t:'👆 22 scènes interactives pour les tout-petits : touche, écoute, découvre !',b:[{t:'👆 Explorer les scènes',go:'scenes',c:'px-3 py-1 bg-white text-emerald-700 text-xs font-black rounded-full shadow pop-btn whitespace-nowrap'}]},
  {g:'bg-gradient-to-r from-blue-600 via-indigo-500 to-violet-500',go:'jouer',t:'🎮 5 jeux gratuits, en ligne avec un ami ou en solo !',b:[{t:'🎮 Jouer',go:'jouer',c:'px-3 py-1 bg-white text-indigo-700 text-xs font-black rounded-full shadow pop-btn whitespace-nowrap'}]},
@@ -2860,7 +2844,7 @@ function promoRender(){var bar=document.getElementById('promo-bar');if(!bar||bar
  var idx=Math.floor(Date.now()/1800000)%PROMO_MSGS.length;if(idx===promoCur)return;promoCur=idx;var m=PROMO_MSGS[idx];
  bar.className=m.g+' text-white';
  var txt=m.t;
- if(m.spot){var el=document.querySelector('#spotlight-lundi p');var st=el?el.innerText.replace(/[«»]/g,'').trim():'';if(st)txt='📖 Le livre gratuit à découvrir : <span class="text-yellow-200 font-black">'+st+'</span>';}
+ 
  document.getElementById('promo-text').innerHTML=txt;
  var pt=document.getElementById('promo-text');pt.style.cursor='pointer';
  if(m.h){pt.onclick=function(){window.location.href=m.h;};}
