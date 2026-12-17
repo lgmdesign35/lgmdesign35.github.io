@@ -91,6 +91,106 @@ h1,h2,h3,h4,.brand-font{font-family:'Fredoka',sans-serif}
 </style>
 <!-- CHRISTMAS: thème de Noël — supprimer cette ligne pour revenir au thème normal -->
 <link rel="stylesheet" href="christmas.css">
+<style id="lgm-design-v2">
+/* ===== LGMDesign35 — Système de design v2 (2026-12-17) =====
+   Public double : adultes (confiance, clarté) + enfants (joie, couleur).
+   Identité gardée : aquarelle Adam et ses amis, Québec, Fredoka/Quicksand. */
+:root{
+  --lgm-blue:#0055a5; --lgm-blue-deep:#003399; --lgm-sky:#e8f4fd;
+  --lgm-ink:#1e293b; --lgm-ink-soft:#475569;
+  --lgm-cream:#fffaf0; --lgm-sun:#f59e0b; --lgm-rose:#ec4899;
+  --lgm-green:#16a34a; --lgm-violet:#7c3aed;
+  --lgm-radius:1.5rem;
+  --lgm-shadow:0 2px 6px rgba(0,60,120,.06),0 14px 34px -18px rgba(0,60,120,.28);
+  --lgm-shadow-hover:0 4px 10px rgba(0,60,120,.08),0 22px 44px -18px rgba(0,60,120,.38);
+}
+html{scroll-behavior:smooth}
+body{
+  color:var(--lgm-ink);
+  background:
+    radial-gradient(1100px 520px at 85% -120px, rgba(56,189,248,.20), transparent 60%),
+    radial-gradient(900px 480px at -10% 12%, rgba(250,204,21,.16), transparent 55%),
+    radial-gradient(800px 520px at 105% 62%, rgba(244,114,182,.12), transparent 55%),
+    linear-gradient(180deg,#f4faff 0%,var(--lgm-cream) 46%,#fdf4f8 100%);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+::selection{background:#fde68a;color:#78350f}
+
+/* --- Typographie : échelle claire, lisible pour les adultes --- */
+h1,h2,h3,h4,.brand-font{letter-spacing:.01em}
+h1{line-height:1.12}
+h2{line-height:1.2}
+p{line-height:1.65}
+
+/* --- En-tête : verre dépoli doux, ombre légère, marque nette --- */
+header.sticky,header[class*="sticky"]{
+  box-shadow:0 6px 24px -14px rgba(0,60,120,.45)!important;
+  border-bottom-width:3px!important;
+}
+header nav a{transition:background .18s ease,color .18s ease,transform .18s ease}
+header nav a:hover{transform:translateY(-1px)}
+header nav a:focus-visible,a:focus-visible,button:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--lgm-sun); outline-offset:2px; border-radius:.75rem;
+}
+
+/* --- Cartes : rayon constant, ombre douce, liseré fin --- */
+.bg-white.rounded-3xl,.bg-white.rounded-\[2rem\],article.bg-white,section.bg-white{
+  border-radius:var(--lgm-radius)!important;
+  box-shadow:var(--lgm-shadow);
+}
+a .bg-white.rounded-3xl,.group .bg-white.rounded-3xl{transition:transform .2s ease,box-shadow .2s ease}
+.rounded-3xl{border-radius:var(--lgm-radius)}
+img.rounded-3xl,img.rounded-2xl{box-shadow:0 10px 26px -16px rgba(0,60,120,.5)}
+
+/* --- Boutons : cibles tactiles ≥44px, retour visuel net --- */
+button,a[class*="rounded-full"],a[class*="rounded-2xl"],a[class*="rounded-xl"]{
+  -webkit-tap-highlight-color:transparent;
+}
+main button,main a[class*="rounded-full"],main a[class*="rounded-2xl"]{min-height:44px}
+.pop-btn,.btn-bounce{transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+.pop-btn:hover,.btn-bounce:hover{filter:brightness(1.05)}
+.pop-btn:active,.btn-bounce:active{transform:scale(.96)}
+
+/* --- Badges confiance (gratuit / âge) : lisibles, constants --- */
+[class*="rounded-full"][class*="font-black"],[class*="rounded-full"][class*="font-bold"]{
+  letter-spacing:.02em;
+}
+
+/* --- Pied de page : fond profond, liens clairs --- */
+footer{margin-top:auto}
+footer a{transition:color .16s ease,opacity .16s ease}
+footer a:hover{opacity:.85}
+
+/* --- Formulaires : champs doux et lisibles --- */
+input,select,textarea{
+  border-radius:1rem!important;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--lgm-blue)!important;
+  box-shadow:0 0 0 4px rgba(0,85,165,.14)!important; outline:none;
+}
+
+/* --- Détails / accordéons (FAQ) --- */
+details{border-radius:var(--lgm-radius)}
+details summary{cursor:pointer;min-height:44px}
+details summary:focus-visible{outline:3px solid var(--lgm-sun);outline-offset:2px}
+
+/* --- Audio natif arrondi --- */
+audio{border-radius:999px;max-width:100%}
+
+/* --- Mobile 390px : respiration sans débordement --- */
+@media (max-width:480px){
+  h1{font-size:clamp(1.7rem,8vw,2.4rem)}
+  main{padding-left:1rem;padding-right:1rem}
+}
+/* --- Respect du mouvement réduit --- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+@media print{#lgm-design-v2{display:none}}
+</style>
 </head>
 <body class="text-slate-800 flex flex-col min-h-screen overflow-x-hidden">
 <header class="bg-white/95 backdrop-blur-md border-b-4 border-qcblue-600 sticky top-0 z-50 shadow-md">
