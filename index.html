@@ -2504,6 +2504,9 @@ window.addEventListener('load',function(){
   initQuizGame();initMatchGame();initHangmanGame();renderFlashcard();updateScoreboard();
   document.getElementById('cert-date').innerText=new Date().toLocaleDateString('fr-CA');
   initDrawPalette();initColoringPalette();
+  /* Liens profonds : index.html#apprendre-scenes (ou perso/words/cards/certificat/games/abc123/comptines/parents) */
+  var dm=/^#apprendre-([a-z0-9]+)$/.exec(location.hash||'');
+  if(dm&&document.getElementById('ltab-'+dm[1])){switchSiteTab('apprendre');switchLearnTab(dm[1]);window.scrollTo(0,0);}
   /* Le canvas reste à 0 tant que l'Atelier est caché : on le dimensionne à la première ouverture du mode dessin (voir switchMode). */
 });
 window.addEventListener('resize',function(){
