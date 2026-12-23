@@ -228,6 +228,7 @@ audio{border-radius:999px;max-width:100%}
 @media(max-width:480px){.lgm-trust span{font-size:.74rem;padding:.38rem .7rem}}
 </style>
 <link rel="stylesheet" href="design-v3.css">
+<style>@media (max-width:640px){#lapin-guide-btn{height:48px;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:0 12px 0 4px;gap:7px}#lapin-guide-btn img{width:38px;height:38px}#lapin-guide-btn .lgb-label{font-size:13px}#lm-hint{left:10px;bottom:calc(66px + env(safe-area-inset-bottom))}#lapin-menu{left:10px;bottom:calc(64px + env(safe-area-inset-bottom))}body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}</style>
 </head>
 <body class="text-slate-800 flex flex-col min-h-screen overflow-x-hidden">
 
@@ -336,12 +337,12 @@ h2.a-on{background:#eef6ff;border-radius:10px;box-shadow:0 0 0 6px #eef6ff}
   <p style="color:#64748b;font-weight:700;font-size:12px;margin:0 0 6px;display:inline;">Durée : 1 min 24 s</p>
   <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
     <button id="a-main" onclick="aToggle()" aria-label="Lecture ou pause" style="background:#0055a5;color:#fff;border:none;border-radius:9999px;width:46px;height:46px;font-size:20px;cursor:pointer;box-shadow:0 6px 16px rgba(0,85,165,.35);">▶</button>
-    <span id="a-time" style="font-weight:800;color:#1e3a5f;font-size:13.5px;">0:00 / 0:00</span>
+    <span id="a-time" style="font-weight:800;color:#1e3a5f;font-size:13.5px;">0:00 / 1:24</span>
   </div>
   <div id="a-track" onclick="aSeek(event)" style="background:#dbeafe;height:8px;border-radius:9999px;margin:6px 0 5px;cursor:pointer;"><div id="a-fill" style="background:#0055a5;height:10px;border-radius:9999px;width:0%;"></div></div>
   <p id="a-now" style="display:none;">Prêt à écouter</p>
   <div id="a-chips" style="display:none;"></div>
-  <audio id="a-audio" preload="none"></audio>
+  <audio id="a-audio" preload="metadata"></audio>
 </div>
 <script>
 var a_SECTIONS=[{"t": "Bienvenue", "src": "audio/blog/accueil/01.mp3", "d": 84.2}];
@@ -928,7 +929,7 @@ aBuild();
       <div class="flex items-center gap-2 text-xs font-black text-slate-400">
         <span id="cp-cur">0:00</span>
         <input id="cp-range" type="range" min="0" max="100" value="0" class="flex-1 accent-rose-500">
-        <span id="cp-dur">0:00</span>
+        <span id="cp-dur">--:--</span>
       </div>
       <div id="cp-paroles" class="bg-rose-50 border border-rose-100 rounded-2xl px-4 py-3 text-center text-sm sm:text-base font-bold text-slate-600 leading-relaxed">🎤 Les paroles s’affichent ici — chantez en famille !</div>
     </div>
@@ -1402,13 +1403,13 @@ h2.b-on{background:#eef6ff;border-radius:10px;box-shadow:0 0 0 6px #eef6ff}
     <button onclick="bPrev()" aria-label="Chapitre précédent" style="background:#fff;border:2px solid #bfdbfe;border-radius:9999px;width:42px;height:42px;font-size:16px;cursor:pointer;">⏮</button>
     <button id="b-main" onclick="bToggle()" aria-label="Lecture ou pause" style="background:#0055a5;color:#fff;border:none;border-radius:9999px;width:56px;height:56px;font-size:24px;cursor:pointer;box-shadow:0 6px 16px rgba(0,85,165,.35);">▶</button>
     <button onclick="bNext()" aria-label="Chapitre suivant" style="background:#fff;border:2px solid #bfdbfe;border-radius:9999px;width:42px;height:42px;font-size:16px;cursor:pointer;">⏭</button>
-    <span id="b-time" style="font-weight:800;color:#1e3a5f;font-size:13.5px;">0:00 / 0:00</span>
+    <span id="b-time" style="font-weight:800;color:#1e3a5f;font-size:13.5px;">0:00 / 1:58</span>
     <button id="b-speed" onclick="bSpeed()" aria-label="Vitesse de lecture" style="background:#fff;border:2px solid #bfdbfe;color:#1e3a5f;font-weight:900;border-radius:9999px;padding:8px 12px;font-size:13px;cursor:pointer;font-family:inherit;">Vitesse 1×</button>
   </div>
   <div id="b-track" onclick="bSeek(event)" style="background:#dbeafe;height:10px;border-radius:9999px;margin:12px 0 8px;cursor:pointer;"><div id="b-fill" style="background:#0055a5;height:10px;border-radius:9999px;width:0%;"></div></div>
   <p id="b-now" style="font-weight:800;color:#1e3a5f;font-size:13.5px;margin:0 0 10px;">Prêt à écouter</p>
   <div id="b-chips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
-  <audio id="b-audio" preload="none"></audio>
+  <audio id="b-audio" preload="metadata"></audio>
 </div>
 <script>
 var b_SECTIONS=[{"t": "Notre histoire, notre passion", "src": "audio/blog/histoire/01.mp3", "d": 17.3}, {"t": "Qui sommes-nous ?", "src": "audio/blog/histoire/02.mp3", "d": 33.7}, {"t": "Notre Vision au Québec", "src": "audio/blog/histoire/03.mp3", "d": 25.5}, {"t": "Nos Héros Récurrents : Adam et ses amis", "src": "audio/blog/histoire/04.mp3", "d": 19.3}, {"t": "Nos Engagements Qualité", "src": "audio/blog/histoire/05.mp3", "d": 21.7}];
@@ -1556,7 +1557,7 @@ bBuild();
         </ul>
       </div>
       <div class="space-y-4">
-        <h4 class="brand-font text-sm font-bold text-amber-400 uppercase tracking-wider">Pour nous suivre &amp; commander</h4>
+        <h4 class="brand-font text-sm font-bold text-amber-400 uppercase tracking-wider">Pour nous suivre</h4>
         <p class="text-xs text-slate-300 leading-relaxed">Pour la suite et pour découvrir toutes nos nouveautés, visitez nos plateformes :</p>
         <div class="grid grid-cols-2 gap-2 text-xs font-bold">
           <a href="https://www.youtube.com/channel/UCCf-YvrdUnc-TosFoAh7Wvw" target="_blank" rel="noopener" class="flex items-center gap-2 px-3 py-2 bg-slate-800 hover:bg-red-600 text-slate-200 hover:text-white rounded-xl transition-all"><span>▶</span> YouTube</a>

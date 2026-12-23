@@ -237,13 +237,13 @@ h2.ap-on{background:#eef6ff;border-radius:10px;box-shadow:0 0 0 6px #eef6ff}
     <button onclick="apPrev()" aria-label="Chapitre précédent" style="background:#fff;border:2px solid #bfdbfe;border-radius:9999px;width:42px;height:42px;font-size:16px;cursor:pointer;">⏮</button>
     <button id="ap-main" onclick="apToggle()" aria-label="Lecture ou pause" style="background:#0055a5;color:#fff;border:none;border-radius:9999px;width:56px;height:56px;font-size:24px;cursor:pointer;box-shadow:0 6px 16px rgba(0,85,165,.35);">▶</button>
     <button onclick="apNext()" aria-label="Chapitre suivant" style="background:#fff;border:2px solid #bfdbfe;border-radius:9999px;width:42px;height:42px;font-size:16px;cursor:pointer;">⏭</button>
-    <span id="ap-time" style="font-weight:800;color:#1e3a5f;font-size:13.5px;">0:00 / 0:00</span>
+    <span id="ap-time" style="font-weight:800;color:#1e3a5f;font-size:13.5px;">0:00 / 10:11</span>
     <button id="ap-speed" onclick="apSpeed()" aria-label="Vitesse de lecture" style="background:#fff;border:2px solid #bfdbfe;color:#1e3a5f;font-weight:900;border-radius:9999px;padding:8px 12px;font-size:13px;cursor:pointer;font-family:inherit;">Vitesse 1×</button>
   </div>
   <div id="ap-track" onclick="apSeek(event)" style="background:#dbeafe;height:10px;border-radius:9999px;margin:12px 0 8px;cursor:pointer;"><div id="ap-fill" style="background:#0055a5;height:10px;border-radius:9999px;width:0%;"></div></div>
   <p id="ap-now" style="font-weight:800;color:#1e3a5f;font-size:13.5px;margin:0 0 10px;">Prêt à écouter</p>
   <div id="ap-chips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
-  <audio id="ap-audio" preload="none"></audio>
+  <audio id="ap-audio" preload="metadata"></audio>
 </div>
 <script>
 var ap_SECTIONS=[{"t": "Introduction", "src": "audio/blog/livres/01.mp3", "d": 17.2}, {"t": "C'est Noël ! Offrez « L'étoile de Noël »", "src": "audio/blog/livres/02.mp3", "d": 47.1}, {"t": "0 à 3 ans — Tout-petits", "src": "audio/blog/livres/03.mp3", "d": 31.8}, {"t": "4 à 6 ans — Préscolaire", "src": "audio/blog/livres/04.mp3", "d": 266.0}, {"t": "Coloriage — à imprimer", "src": "audio/blog/livres/05.mp3", "d": 88.6}, {"t": "Blogue éducatif — pour les parents du Québec", "src": "audio/blog/livres/06.mp3", "d": 36.1}, {"t": "Nouveau au Québec — à découvrir en famille", "src": "audio/blog/livres/07.mp3", "d": 32.5}, {"t": "Questions fréquentes", "src": "audio/blog/livres/08.mp3", "d": 91.4}];
@@ -612,7 +612,7 @@ apBuild();
         </ul>
       </div>
       <div class="space-y-4">
-        <h4 class="brand-font text-sm font-bold text-amber-400 uppercase tracking-wider">Pour nous suivre &amp; commander</h4>
+        <h4 class="brand-font text-sm font-bold text-amber-400 uppercase tracking-wider">Pour nous suivre</h4>
         <p class="text-xs text-slate-300 leading-relaxed">Pour la suite et pour découvrir toutes nos nouveautés, visitez nos plateformes :</p>
         <div class="grid grid-cols-2 gap-2 text-xs font-bold">
           <a href="https://www.youtube.com/channel/UCCf-YvrdUnc-TosFoAh7Wvw" target="_blank" rel="noopener" class="flex items-center gap-2 px-3 py-2 bg-slate-800 hover:bg-red-600 text-slate-200 hover:text-white rounded-xl transition-all"><span>▶</span> YouTube</a>
