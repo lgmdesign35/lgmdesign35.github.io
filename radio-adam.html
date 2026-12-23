@@ -165,8 +165,8 @@ audio{border-radius:999px;max-width:100%}
     <div class="flex items-center gap-4">
       <div id="now-cover" class="tile w-24 h-24" style="background:linear-gradient(135deg,#fde68a,#fca5a5)">🌟</div>
       <div class="min-w-0 flex-1">
-        <p class="text-xs font-bold tracking-wide uppercase" style="color:#b45309">En cours</p>
-        <h2 id="now-title" class="brand-font text-xl font-semibold leading-snug truncate">Prêt à écouter</h2>
+        <p id="now-state" class="text-xs font-bold tracking-wide uppercase" style="color:#b45309">Prêt à écouter</p>
+        <h2 id="now-title" class="brand-font text-xl font-semibold leading-snug" style="overflow-wrap:break-word">Prêt à écouter</h2>
         <p id="now-badge" class="text-sm font-bold" style="color:#78716c">Appuie sur lecture et laisse jouer</p>
       </div>
     </div>
@@ -359,6 +359,8 @@ document.getElementById('btn-prog').onclick=function(){schedActive=null;countRad
 document.getElementById('vol').oninput=function(){
   var v=parseFloat(this.value);A.volume=v;
 };
+A.addEventListener('play',function(){document.getElementById('now-state').textContent='En cours';});
+A.addEventListener('pause',function(){document.getElementById('now-state').textContent='En pause';});
 A.addEventListener('ended',function(){
   if(schedActive){endSched();}
   else{nextTrack();}
