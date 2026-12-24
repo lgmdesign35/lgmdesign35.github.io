@@ -611,6 +611,16 @@ aBuild();
   .sc-spot.pop{animation:scPop .45s}
   @keyframes scPop{0%{transform:translate(-50%,-50%) scale(1)}40%{transform:translate(-50%,-50%) scale(1.35)}100%{transform:translate(-50%,-50%) scale(1)}}
   @media(min-width:640px){.sc-spot{width:4.1rem;height:4.1rem;font-size:2.3rem}}
+  .sc-cat{margin-top:1.4rem}.sc-cat h4{font-family:Fredoka,Quicksand,sans-serif;font-size:1.25rem;font-weight:700;color:#065f46;margin:0 0 .6rem}
+  .sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}@media(min-width:768px){.sc-grid{grid-template-columns:repeat(3,1fr)}}@media(min-width:1100px){.sc-grid{grid-template-columns:repeat(4,1fr)}}
+  .sc-card{position:relative;text-align:left;background:#fff;border:3px solid #d1fae5;border-radius:1.4rem;overflow:hidden;padding:0;cursor:pointer;box-shadow:0 6px 18px rgba(6,95,70,.10);transition:transform .15s,border-color .15s;min-height:44px;width:100%}
+  .sc-card:hover{transform:translateY(-2px)}.sc-card.on{border-color:#059669;box-shadow:0 8px 22px rgba(5,150,105,.28)}
+  .sc-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+  .sc-card .sc-name{display:flex;align-items:center;justify-content:space-between;gap:.4rem;padding:.55rem .7rem;font-weight:900;color:#065f46;font-size:1.02rem;line-height:1.15}
+  .sc-card .sc-age{position:absolute;top:.5rem;left:.5rem;background:rgba(255,255,255,.95);color:#0369a1;font-size:11px;font-weight:900;padding:.2rem .55rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .sc-card .sc-play{background:#059669;color:#fff;border-radius:999px;padding:.45rem .75rem;font-size:.85rem;white-space:nowrap}
+  .sc-chip{border:2px solid #a7f3d0;background:#fff;color:#065f46;font-weight:900;border-radius:999px;padding:.55rem .9rem;min-height:44px;cursor:pointer}
+  .sc-chip.on{background:#059669;color:#fff;border-color:#059669}
   </style>
   <div id="section-scenes" class="learn-section space-y-6">
     <div class="bg-gradient-to-br from-emerald-500 to-teal-500 rounded-[2rem] p-6 sm:p-8 text-white shadow-xl">
@@ -618,8 +628,7 @@ aBuild();
       <p class="text-emerald-50 font-semibold text-sm sm:text-base">22 scènes à explorer : touche un animal ou un objet dans l’image et écoute son nom — et de vrais sons d’animaux ! Aucune lecture, juste le plaisir de découvrir. 🔊</p>
       <p class="inline-block bg-white/20 rounded-full px-3 py-1 text-xs font-black mt-1">🎯 Domaine langagier — vocabulaire et écoute · Niveau 1</p>
     </div>
-    <div id="sc-list" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2"></div>
-    <div class="bg-white rounded-[2rem] shadow-xl border border-emerald-100 p-3 sm:p-4">
+    <div id="sc-stage" class="bg-white rounded-[2rem] shadow-xl border border-emerald-100 p-3 sm:p-4">
       <div class="relative w-full rounded-[1.5rem] overflow-hidden shadow-inner" style="aspect-ratio:3/2">
         <img id="sc-bg" src="images/scenes/ferme.jpg" alt="Scène interactive" class="absolute inset-0 w-full h-full object-cover">
         <div id="sc-bubble" class="absolute left-1/2 top-3 -translate-x-1/2 bg-white/95 rounded-full px-5 py-2 shadow-lg font-black text-emerald-700 text-base sm:text-xl whitespace-nowrap z-10">👆 Touche un animal !</div>
@@ -630,7 +639,10 @@ aBuild();
         <button onclick="scReset()" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-black text-sm px-4 py-2 rounded-full transition">🔁 Recommencer</button>
       </div>
     </div>
-  </div>
+
+    <div id="sc-filters" class="flex flex-wrap gap-2" role="group" aria-label="Catégories de scènes"></div>
+    <div id="sc-list"></div>
+      </div>
   <!-- Histoire personnalisée -->
   <div id="section-perso" class="learn-section hidden space-y-6">
     <div class="bg-gradient-to-br from-violet-500 to-purple-500 rounded-[2rem] p-6 sm:p-8 text-white shadow-xl">
@@ -2913,10 +2925,10 @@ if(cpA){
 /* SC_DATA : voir donnees-apprendre.js (chargé avant ce script). */
 var scCur='ferme', scFound={}, scA=new Audio();
 function scCount(){var sc=SC_DATA[scCur],n=0;for(var k in scFound[scCur])n++;document.getElementById('sc-count').innerText='⭐ Découverts : '+n+' / '+sc.items.length;}
-function scShow(name){scCur=name;var sc=SC_DATA[name];document.getElementById('sc-bg').src=sc.bg;document.getElementById('sc-bubble').innerText=sc.hint;
+function scShow(name,scroll){scCur=name;var sc=SC_DATA[name];document.getElementById('sc-bg').src=sc.bg;document.getElementById('sc-bubble').innerText=sc.hint;
  if(!scFound[name])scFound[name]={};
- var kids=document.getElementById('sc-list').children;
- for(var j=0;j<kids.length;j++){var on=kids[j].dataset.scene===name;kids[j].className='font-black text-sm px-2 py-2.5 rounded-2xl shadow transition w-full '+(on?'bg-emerald-600 text-white':'bg-white text-emerald-700 border border-emerald-100 hover:bg-emerald-50');}
+ document.querySelectorAll('#sc-list [data-scene]').forEach(function(c){c.classList.toggle('on',c.dataset.scene===name);});
+ if(scroll){var st=document.getElementById('sc-stage');if(st)st.scrollIntoView({behavior:'smooth',block:'start'});}
  var box=document.getElementById('sc-spots');box.innerHTML='';
  sc.items.forEach(function(it,i){var b=document.createElement('button');b.className='sc-spot'+(scFound[name][i]?' found':'');b.style.left=it.x+'%';b.style.top=it.y+'%';b.innerText=it.e;b.setAttribute('aria-label',it.t);b.onclick=function(){scTap(i,b);};box.appendChild(b);});
  scCount();}
@@ -2927,7 +2939,24 @@ function scTap(i,btn){var it=SC_DATA[scCur].items[i];scA.src=it.a;scA.play();var
  else{bub.innerText=it.e+' '+it.t;}
  scCount();}
 function scReset(){scFound[scCur]={};scShow(scCur);}
-function scBuildChooser(){var box=document.getElementById('sc-list');box.innerHTML='';Object.keys(SC_DATA).forEach(function(k){var sc=SC_DATA[k];var b=document.createElement('button');b.dataset.scene=k;b.innerText=sc.icon+' '+sc.label;b.onclick=function(){scShow(k);};box.appendChild(b);});}
+var SC_CATS=[
+ {id:'maison',t:'🏠 À la maison',scenes:['cuisine','chambre','bain','jouets','classe']},
+ {id:'animaux',t:'🐾 Animaux et nature',scenes:['ferme','compagnons','zoo','insectes','foret','jardin']},
+ {id:'dehors',t:'🌤️ Dehors et saisons',scenes:['hiver','automne','mer','plage','nuit','vehicules']},
+ {id:'fetes',t:'🎉 Fêtes et miam',scenes:['fete','noel','halloween','fruits','legumes']}];
+function scFilter(cat){document.querySelectorAll('#sc-filters .sc-chip').forEach(function(c){c.classList.toggle('on',c.dataset.cat===cat);});
+ document.querySelectorAll('#sc-list .sc-cat').forEach(function(sec){sec.style.display=(cat==='toutes'||sec.dataset.cat===cat)?'':'none';});}
+function scBuildChooser(){var box=document.getElementById('sc-list');box.innerHTML='';
+ var fb=document.getElementById('sc-filters');fb.innerHTML='';
+ [{id:'toutes',t:'✨ Toutes'}].concat(SC_CATS).forEach(function(cat){var chip=document.createElement('button');chip.className='sc-chip'+(cat.id==='animaux'?' on':'');chip.dataset.cat=cat.id;chip.innerText=cat.t;chip.onclick=function(){scFilter(cat.id);};fb.appendChild(chip);});
+ SC_CATS.forEach(function(cat){var sec=document.createElement('div');sec.className='sc-cat';sec.dataset.cat=cat.id;if(cat.id!=='animaux')sec.style.display='none';
+  var h=document.createElement('h4');h.innerText=cat.t;sec.appendChild(h);
+  var grid=document.createElement('div');grid.className='sc-grid';
+  cat.scenes.forEach(function(k){var sc=SC_DATA[k];if(!sc)return;var b=document.createElement('button');b.className='sc-card';b.dataset.scene=k;
+   b.setAttribute('aria-label',sc.label+' — 0 à 3 ans');
+   b.innerHTML='<span class="sc-age">0 à 3 ans</span><img src="'+sc.bg+'" alt="'+sc.label+'" loading="lazy"><span class="sc-name"><span>'+sc.icon+' '+sc.label+'</span><span class="sc-play">▶ Jouer</span></span>';
+   b.onclick=function(){scShow(k,true);};grid.appendChild(b);});
+  sec.appendChild(grid);box.appendChild(sec);});}
 scBuildChooser();
 scShow('ferme');
 
