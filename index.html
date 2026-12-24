@@ -277,12 +277,12 @@ audio{border-radius:999px;max-width:100%}
     <div class="max-w-7xl mx-auto px-4 flex items-center text-xs sm:text-sm font-bold overflow-x-auto no-scrollbar">
       <div class="flex gap-1">
       <button onclick="switchSiteTab('accueil')" id="main-accueil" class="main-tab active nav-btn text-slate-700 hover:bg-sky-200 px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap"><span>🏠 Accueil</span></button>
-      <button onclick="switchSiteTab('apprendre')" id="main-apprendre" class="main-tab nav-btn text-slate-700 hover:bg-sky-200 px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap"><span>📚 Apprendre</span></button>
-      <button onclick="switchSiteTab('atelier')" id="main-atelier" class="main-tab nav-btn text-slate-700 hover:bg-sky-200 px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap"><span>🎨 Atelier</span></button>
-      <button onclick="switchSiteTab('livres')" id="main-livres" class="main-tab nav-btn text-slate-700 hover:bg-sky-200 px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap"><span>📖 Nos Livres</span></button>
+      <a href="apprendre.html" id="main-apprendre" class="main-tab nav-btn text-slate-700 hover:bg-sky-200 px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap"><span>📚 Apprendre</span></a>
+      <a href="atelier.html" id="main-atelier" class="main-tab nav-btn text-slate-700 hover:bg-sky-200 px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap"><span>🎨 Atelier</span></a>
+      <a href="livres.html" id="main-livres" class="main-tab nav-btn text-slate-700 hover:bg-sky-200 px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap"><span>📖 Nos Livres</span></a>
       <a href="journal.html" class="nav-btn text-slate-700 hover:bg-sky-200 px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap"><span>🗞️ Journal</span></a>
-      <button onclick="switchSiteTab('histoire')" id="main-histoire" class="main-tab nav-btn text-slate-700 hover:bg-sky-200 px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap"><span>💛 Notre Histoire</span></button>
-      <button onclick="switchSiteTab('contact')" id="main-contact" class="main-tab nav-btn text-slate-700 hover:bg-sky-200 px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap"><span>✉️ Contact</span></button>
+      <a href="notre-histoire.html" id="main-histoire" class="main-tab nav-btn text-slate-700 hover:bg-sky-200 px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap"><span>💛 Notre Histoire</span></a>
+      <a href="contact.html" id="main-contact" class="main-tab nav-btn text-slate-700 hover:bg-sky-200 px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap"><span>✉️ Contact</span></a>
       <a href="blogue.html" class="main-tab nav-btn text-slate-700 hover:bg-sky-200 px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap"><span>✏️ Blogue</span></a>
       </div>
     </div>
@@ -290,12 +290,12 @@ audio{border-radius:999px;max-width:100%}
   <!-- Menu mobile -->
   <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 pt-2 pb-4 space-y-1 text-sm font-bold">
     <button onclick="switchSiteTab('accueil'); toggleMobileMenu();" data-tab="accueil" class="block w-full text-left px-3 py-2 text-slate-700 hover:bg-sky-50 rounded-lg mm-item mm-active">🏠 Accueil</button>
-    <button onclick="switchSiteTab('apprendre'); toggleMobileMenu();" data-tab="apprendre" class="block w-full text-left px-3 py-2 text-slate-700 hover:bg-sky-50 rounded-lg mm-item">📚 Apprendre</button>
-    <button onclick="switchSiteTab('atelier'); toggleMobileMenu();" data-tab="atelier" class="block w-full text-left px-3 py-2 text-slate-700 hover:bg-sky-50 rounded-lg mm-item">🎨 Atelier</button>
-    <button onclick="switchSiteTab('livres'); toggleMobileMenu();" data-tab="livres" class="block w-full text-left px-3 py-2 text-slate-700 hover:bg-sky-50 rounded-lg mm-item">📖 Nos Livres</button>
+    <a href="apprendre.html" data-tab="apprendre" class="block w-full text-left px-3 py-2 text-slate-700 hover:bg-sky-50 rounded-lg mm-item">📚 Apprendre</a>
+    <a href="atelier.html" data-tab="atelier" class="block w-full text-left px-3 py-2 text-slate-700 hover:bg-sky-50 rounded-lg mm-item">🎨 Atelier</a>
+    <a href="livres.html" data-tab="livres" class="block w-full text-left px-3 py-2 text-slate-700 hover:bg-sky-50 rounded-lg mm-item">📖 Nos Livres</a>
     <a href="journal.html" class="block w-full text-left px-3 py-2 text-slate-700 hover:bg-sky-50 rounded-lg mm-item">🗞️ Journal</a>
-    <button onclick="switchSiteTab('histoire'); toggleMobileMenu();" data-tab="histoire" class="block w-full text-left px-3 py-2 text-slate-700 hover:bg-sky-50 rounded-lg mm-item">💛 Notre Histoire</button>
-    <button onclick="switchSiteTab('contact'); toggleMobileMenu();" data-tab="contact" class="block w-full text-left px-3 py-2 text-slate-700 hover:bg-sky-50 rounded-lg mm-item">✉️ Contact</button>
+    <a href="notre-histoire.html" data-tab="histoire" class="block w-full text-left px-3 py-2 text-slate-700 hover:bg-sky-50 rounded-lg mm-item">💛 Notre Histoire</a>
+    <a href="contact.html" data-tab="contact" class="block w-full text-left px-3 py-2 text-slate-700 hover:bg-sky-50 rounded-lg mm-item">✉️ Contact</a>
     <a href="blogue.html" class="block w-full text-left px-3 py-2 text-slate-700 hover:bg-sky-50 rounded-lg">✏️ Blogue</a>
   </div>
 </header>
@@ -310,7 +310,7 @@ audio{border-radius:999px;max-width:100%}
     <img src="images/hero-quebec.jpg" alt="Bienvenue ! Adam et ses amis au Québec, avec Castor et Orignal" class="w-full block h-44 sm:h-auto object-cover object-center" fetchpriority="high">
     <div class="absolute inset-x-0 bottom-0 h-24 sm:h-28 bg-gradient-to-t from-black/35 via-black/10 to-transparent pointer-events-none" aria-hidden="true"></div>
     <div class="absolute inset-x-0 bottom-3 sm:bottom-5 flex flex-wrap justify-center gap-3 sm:gap-4 px-4">
-      <button onclick="switchSiteTab('apprendre');switchLearnTab('games')" class="brand-font px-5 sm:px-8 py-2.5 sm:py-4 min-h-[44px] bg-green-500 hover:bg-green-600 text-white font-black rounded-full shadow-xl pop-btn text-base sm:text-xl">🎮 JOUER !</button>
+      <button onclick="location.href='jeux.html'" class="brand-font px-5 sm:px-8 py-2.5 sm:py-4 min-h-[44px] bg-green-500 hover:bg-green-600 text-white font-black rounded-full shadow-xl pop-btn text-base sm:text-xl">🎮 JOUER !</button>
       <a href="livres.html" class="brand-font px-5 sm:px-8 py-2.5 sm:py-4 min-h-[44px] bg-orange-500 hover:bg-orange-600 text-white font-black rounded-full shadow-xl pop-btn text-base sm:text-xl inline-flex items-center justify-center">📖 DÉCOUVRIR</a>
     </div>
   </div>
@@ -372,13 +372,13 @@ aBuild();
 <div class="bg-white border-2 border-sky-100 rounded-3xl p-3 sm:p-5 shadow-sm space-y-2.5">
     <h2 class="brand-font text-lg sm:text-2xl font-black text-slate-800 text-center">👶🧒 Par où commencer ? Choisis l'âge de ton enfant</h2>
     <div class="grid sm:grid-cols-2 gap-3">
-      <button onclick="filterBooks('2-3')" class="text-left bg-gradient-to-br from-amber-50 to-rose-50 border-2 border-amber-200 hover:border-amber-300 rounded-3xl p-3 shadow-sm pop-btn space-y-1">
+      <button onclick="location.href='livres.html'" class="text-left bg-gradient-to-br from-amber-50 to-rose-50 border-2 border-amber-200 hover:border-amber-300 rounded-3xl p-3 shadow-sm pop-btn space-y-1">
         <span class="text-2xl block">👶</span>
         <span class="brand-font block text-lg font-black text-slate-800">0 à 3 ans — les tout-petits</span>
         <span class="block text-sm font-bold text-slate-500 leading-relaxed">Les livres Bébé Adam : premiers mots, couleurs et sons, gratuits à écouter.</span>
         <span class="inline-block px-4 py-2 bg-amber-400 text-slate-900 text-sm font-extrabold rounded-xl shadow">Voir pour les 0 à 3 ans →</span>
       </button>
-      <button onclick="filterBooks('4-6')" class="text-left bg-gradient-to-br from-sky-50 to-indigo-50 border-2 border-sky-200 hover:border-sky-300 rounded-3xl p-3 shadow-sm pop-btn space-y-1">
+      <button onclick="location.href='livres.html'" class="text-left bg-gradient-to-br from-sky-50 to-indigo-50 border-2 border-sky-200 hover:border-sky-300 rounded-3xl p-3 shadow-sm pop-btn space-y-1">
         <span class="text-2xl block">🧒</span>
         <span class="brand-font block text-lg font-black text-slate-800">4 à 6 ans — les grands explorateurs</span>
         <span class="block text-sm font-bold text-slate-500 leading-relaxed">De vraies histoires d'aventure et des jeux pour grandir en français.</span>
@@ -404,7 +404,7 @@ aBuild();
         <h2 class="brand-font text-xl sm:text-2xl font-bold text-slate-800">NOS COUPS DE CŒUR AU QUÉBEC</h2>
         <p class="text-sm text-slate-500">La collection <strong>Adam et ses amis</strong></p>
       </div>
-      <button onclick="switchSiteTab('livres')" class="text-sky-600 hover:text-sky-800 text-sm font-bold">Voir toute la bibliothèque ➔</button>
+      <button onclick="location.href='livres.html'" class="text-sky-600 hover:text-sky-800 text-sm font-bold">Voir toute la bibliothèque ➔</button>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-3xl mx-auto">
             <div class="border border-slate-100 rounded-2xl p-3 bg-slate-50 flex gap-3 items-center">
@@ -435,7 +435,7 @@ aBuild();
         <p class="text-sm text-emerald-50 leading-relaxed">Trouve Adam et ses amis cachés dans l'image — un jeu d'observation pour les 4 à 6 ans, gratuit et sans publicité.</p>
         <div class="flex flex-wrap gap-3 justify-center sm:justify-start">
           <a href="cherche-adam.html" class="px-5 py-2.5 min-h-[44px] inline-flex items-center bg-amber-400 hover:bg-amber-500 text-slate-900 font-black text-sm rounded-2xl shadow pop-btn">▶ Jouer</a>
-          <button onclick="switchSiteTab('apprendre');switchLearnTab('games')" class="px-5 py-2.5 min-h-[44px] bg-white/15 border border-white/40 text-white font-black text-sm rounded-2xl shadow pop-btn">Voir les 5 jeux gratuits 🎮</button>
+          <button onclick="location.href='jeux.html'" class="px-5 py-2.5 min-h-[44px] bg-white/15 border border-white/40 text-white font-black text-sm rounded-2xl shadow pop-btn">Voir les 5 jeux gratuits 🎮</button>
           <a href="enfant-par-le-jeu.html" class="px-5 py-2.5 min-h-[44px] inline-flex items-center bg-white/15 border border-white/40 text-white font-black text-sm rounded-2xl shadow pop-btn">🎮 L'enfant par le jeu</a>
         </div>
       </div>
@@ -494,33 +494,33 @@ aBuild();
     </div>
     <h4 class="brand-font text-lg sm:text-2xl font-black text-slate-800 max-w-3xl mx-auto w-full mb-3">🧒 Pour les grands <span class="text-qcblue-600">· 4 à 6 ans</span></h4>
     <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto w-full">
-      <button type="button" onclick="switchLearnTab('words')" id="ltab-words" class="learn-tab group block text-left bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 pop-btn focus:outline-none focus:ring-4 focus:ring-sky-300">
+      <a href="dictionnaire.html" id="ltab-words" class="learn-tab group block text-left bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 pop-btn focus:outline-none focus:ring-4 focus:ring-sky-300">
         <span class="relative block"><img src="images/apprendre-dictionnaire.jpg" alt="Dictionnaire en images" loading="lazy" class="w-full aspect-[4/3] object-cover"><span class="absolute top-2 left-2 bg-white/95 text-qcblue-700 text-[11px] sm:text-xs font-black px-2.5 py-1 rounded-full shadow">2 à 6 ans</span></span>
         <span class="block p-3 sm:p-4"><span class="brand-font block text-base sm:text-xl font-black text-slate-800 leading-tight">📖 Dictionnaire</span><span class="block text-xs sm:text-sm font-bold text-slate-500 mt-1 leading-snug">1 031 mots en images à toucher et à écouter.</span><span class="mt-3 flex items-center justify-center min-h-[44px] rounded-2xl bg-qcblue-600 text-white font-black text-sm sm:text-base shadow">▶ Ouvrir</span></span>
-      </button>
-      <button type="button" onclick="switchLearnTab('abc123')" id="ltab-abc123" class="learn-tab group block text-left bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 pop-btn focus:outline-none focus:ring-4 focus:ring-sky-300">
+      </a>
+      <a href="abc-123.html" id="ltab-abc123" class="learn-tab group block text-left bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 pop-btn focus:outline-none focus:ring-4 focus:ring-sky-300">
         <span class="relative block"><img src="images/apprendre-abc123.jpg" alt="ABC et 123" loading="lazy" class="w-full aspect-[4/3] object-cover"><span class="absolute top-2 left-2 bg-white/95 text-qcblue-700 text-[11px] sm:text-xs font-black px-2.5 py-1 rounded-full shadow">3 à 6 ans</span></span>
         <span class="block p-3 sm:p-4"><span class="brand-font block text-base sm:text-xl font-black text-slate-800 leading-tight">🔤 ABC &amp; 123</span><span class="block text-xs sm:text-sm font-bold text-slate-500 mt-1 leading-snug">Les lettres A-Z et les nombres de 1 à 1 000.</span><span class="mt-3 flex items-center justify-center min-h-[44px] rounded-2xl bg-amber-500 text-white font-black text-sm sm:text-base shadow">▶ Ouvrir</span></span>
-      </button>
-      <button type="button" onclick="switchLearnTab('cards')" id="ltab-cards" class="learn-tab group block text-left bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 pop-btn focus:outline-none focus:ring-4 focus:ring-sky-300">
+      </a>
+      <a href="cartes-eclair.html" id="ltab-cards" class="learn-tab group block text-left bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 pop-btn focus:outline-none focus:ring-4 focus:ring-sky-300">
         <span class="relative block"><img src="images/apprendre-cartes.jpg" alt="Cartes éclair" loading="lazy" class="w-full aspect-[4/3] object-cover"><span class="absolute top-2 left-2 bg-white/95 text-qcblue-700 text-[11px] sm:text-xs font-black px-2.5 py-1 rounded-full shadow">3 à 6 ans</span></span>
         <span class="block p-3 sm:p-4"><span class="brand-font block text-base sm:text-xl font-black text-slate-800 leading-tight">🃏 Cartes éclair</span><span class="block text-xs sm:text-sm font-bold text-slate-500 mt-1 leading-snug">Retourne la carte, dis le mot, mémorise en jouant !</span><span class="mt-3 flex items-center justify-center min-h-[44px] rounded-2xl bg-orange-500 text-white font-black text-sm sm:text-base shadow">▶ Ouvrir</span></span>
-      </button>
-      <button type="button" onclick="switchLearnTab('games')" id="ltab-games" class="learn-tab group block text-left bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 pop-btn focus:outline-none focus:ring-4 focus:ring-sky-300">
+      </a>
+      <a href="jeux.html" id="ltab-games" class="learn-tab group block text-left bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 pop-btn focus:outline-none focus:ring-4 focus:ring-sky-300">
         <span class="relative block"><img src="images/jeu-cherche-adam.jpg" alt="Jeux et quiz" loading="lazy" class="w-full aspect-[4/3] object-cover"><span class="absolute top-2 left-2 bg-white/95 text-qcblue-700 text-[11px] sm:text-xs font-black px-2.5 py-1 rounded-full shadow">4 à 6 ans</span></span>
         <span class="block p-3 sm:p-4"><span class="brand-font block text-base sm:text-xl font-black text-slate-800 leading-tight">🎮 Jeux &amp; quiz</span><span class="block text-xs sm:text-sm font-bold text-slate-500 mt-1 leading-snug">Les 5 jeux d’Adam et des quiz de mots et de nombres.</span><span class="mt-3 flex items-center justify-center min-h-[44px] rounded-2xl bg-emerald-600 text-white font-black text-sm sm:text-base shadow">▶ Jouer</span></span>
-      </button>
-      <button type="button" onclick="switchLearnTab('certificat')" id="ltab-certificat" class="learn-tab group block text-left bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 pop-btn focus:outline-none focus:ring-4 focus:ring-sky-300">
+      </a>
+      <a href="mon-certificat.html" id="ltab-certificat" class="learn-tab group block text-left bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 pop-btn focus:outline-none focus:ring-4 focus:ring-sky-300">
         <span class="relative block"><img src="images/apprendre-certificat.jpg" alt="Mon certificat" loading="lazy" class="w-full aspect-[4/3] object-cover"><span class="absolute top-2 left-2 bg-white/95 text-qcblue-700 text-[11px] sm:text-xs font-black px-2.5 py-1 rounded-full shadow">4 à 6 ans</span></span>
         <span class="block p-3 sm:p-4"><span class="brand-font block text-base sm:text-xl font-black text-slate-800 leading-tight">📜 Mon certificat</span><span class="block text-xs sm:text-sm font-bold text-slate-500 mt-1 leading-snug">Un beau diplôme d’explorateur à imprimer, bravo !</span><span class="mt-3 flex items-center justify-center min-h-[44px] rounded-2xl bg-amber-600 text-white font-black text-sm sm:text-base shadow">▶ Ouvrir</span></span>
-      </button>
-      <button type="button" onclick="switchLearnTab('parents')" id="ltab-parents" class="learn-tab group block text-left bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 pop-btn focus:outline-none focus:ring-4 focus:ring-sky-300">
+      </a>
+      <a href="coin-des-parents.html" id="ltab-parents" class="learn-tab group block text-left bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 pop-btn focus:outline-none focus:ring-4 focus:ring-sky-300">
         <span class="relative block"><img src="images/hero-quebec.jpg" alt="Coin des parents" loading="lazy" class="w-full aspect-[4/3] object-cover"><span class="absolute top-2 left-2 bg-white/95 text-qcblue-700 text-[11px] sm:text-xs font-black px-2.5 py-1 rounded-full shadow">Parents</span></span>
         <span class="block p-3 sm:p-4"><span class="brand-font block text-base sm:text-xl font-black text-slate-800 leading-tight">👨‍👩‍👧 Coin des parents</span><span class="block text-xs sm:text-sm font-bold text-slate-500 mt-1 leading-snug">Capsules et repères pour accompagner ton enfant.</span><span class="mt-3 flex items-center justify-center min-h-[44px] rounded-2xl bg-indigo-600 text-white font-black text-sm sm:text-base shadow">▶ Ouvrir</span></span>
-      </button>
+      </a>
     </div>
   </nav>
-  <button onclick="switchLearnTab('comptines')" id="ltab-comptines" class="learn-tab hidden" aria-hidden="true" tabindex="-1">🎵 Comptines</button>
+  <a href="comptines.html" id="ltab-comptines" class="learn-tab hidden" aria-hidden="true" tabindex="-1">🎵 Comptines</a>
 
   <!-- Mots -->
   <div id="section-words" class="learn-section hidden space-y-6">
@@ -1164,10 +1164,10 @@ aBuild();
       <h2 class="text-2xl sm:text-3xl font-extrabold text-indigo-700">L'Atelier des P'tits Artistes 🎨</h2>
       <p class="text-sm sm:text-base text-slate-600">Le studio de dessin &amp; jeux québécois! 🇨🇦✨ Choisis ton activité préférée.</p>
       <div class="flex justify-center gap-2 mt-4 flex-wrap">
-        <button onclick="switchMode('home')" class="btn-bounce bg-slate-700 text-white font-bold px-4 py-2 rounded-2xl shadow text-sm">🏠 Accueil Atelier</button>
-        <button onclick="switchMode('draw')" class="btn-bounce bg-pink-500 hover:bg-pink-600 text-white font-bold px-4 py-2 rounded-2xl shadow text-sm"><i class="fa-solid fa-paintbrush"></i> Dessin Libre</button>
-        <button onclick="switchMode('color')" class="btn-bounce bg-purple-500 hover:bg-purple-600 text-white font-bold px-4 py-2 rounded-2xl shadow text-sm"><i class="fa-solid fa-fill-drip"></i> Livre Coloriage</button>
-        <button onclick="switchMode('games')" class="btn-bounce bg-indigo-500 hover:bg-indigo-600 text-white font-bold px-4 py-2 rounded-2xl shadow text-sm"><i class="fa-solid fa-gamepad"></i> Jeux de Couleurs</button>
+        <button onclick="location.href='atelier.html'" class="btn-bounce bg-slate-700 text-white font-bold px-4 py-2 rounded-2xl shadow text-sm">🏠 Accueil Atelier</button>
+        <button onclick="location.href='dessin-libre.html'" class="btn-bounce bg-pink-500 hover:bg-pink-600 text-white font-bold px-4 py-2 rounded-2xl shadow text-sm"><i class="fa-solid fa-paintbrush"></i> Dessin Libre</button>
+        <button onclick="location.href='coloriage-atelier.html'" class="btn-bounce bg-purple-500 hover:bg-purple-600 text-white font-bold px-4 py-2 rounded-2xl shadow text-sm"><i class="fa-solid fa-fill-drip"></i> Livre Coloriage</button>
+        <button onclick="location.href='jeux-de-couleurs.html'" class="btn-bounce bg-indigo-500 hover:bg-indigo-600 text-white font-bold px-4 py-2 rounded-2xl shadow text-sm"><i class="fa-solid fa-gamepad"></i> Jeux de Couleurs</button>
       </div>
     </div>
 
@@ -1178,20 +1178,20 @@ aBuild();
         <p class="text-base text-slate-600">Qu'est-ce qu'on s'en va créer aujourd'hui ?</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div onclick="switchMode('draw')" class="btn-bounce cursor-pointer bg-gradient-to-b from-pink-400 to-rose-500 rounded-3xl p-6 text-white text-center shadow-xl border-4 border-white flex flex-col items-center">
+        <div onclick="location.href='dessin-libre.html'" class="btn-bounce cursor-pointer bg-gradient-to-b from-pink-400 to-rose-500 rounded-3xl p-6 text-white text-center shadow-xl border-4 border-white flex flex-col items-center">
           <div class="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center text-5xl mb-4 shadow-inner">🎨</div>
           <h3 class="text-2xl font-bold mb-2">Dessin &amp; Peinture</h3>
           <p class="text-pink-100 text-sm mb-4">Dessine ce que tu veux avec des pinceaux magiques, étampes et de belles couleurs !</p>
           <span class="bg-white text-pink-600 font-bold px-6 py-2 rounded-full shadow">C'est parti !</span>
         </div>
-        <div onclick="switchMode('color')" class="btn-bounce cursor-pointer bg-gradient-to-b from-purple-400 to-indigo-500 rounded-3xl p-6 text-white text-center shadow-xl border-4 border-white flex flex-col items-center">
+        <div onclick="location.href='coloriage-atelier.html'" class="btn-bounce cursor-pointer bg-gradient-to-b from-purple-400 to-indigo-500 rounded-3xl p-6 text-white text-center shadow-xl border-4 border-white flex flex-col items-center">
           <div class="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center text-5xl mb-4 shadow-inner">🖌️</div>
           <h3 class="text-2xl font-bold mb-2">Livre de Coloriage</h3>
           <p class="text-purple-100 text-sm mb-4">Colorie le castor québécois, le château, la fusée spatiale et la voiture !</p>
           <span class="bg-white text-purple-600 font-bold px-6 py-2 rounded-full shadow">Colorier !</span>
           <a href="coloriage.html" onclick="event.stopPropagation()" class="mt-3 bg-amber-400 text-slate-900 font-black px-5 py-2 rounded-full shadow text-sm">🎨 100 nouveaux dessins à colorier →</a>
         </div>
-        <div onclick="switchMode('games')" class="btn-bounce cursor-pointer bg-gradient-to-b from-amber-400 to-orange-500 rounded-3xl p-6 text-white text-center shadow-xl border-4 border-white flex flex-col items-center">
+        <div onclick="location.href='jeux-de-couleurs.html'" class="btn-bounce cursor-pointer bg-gradient-to-b from-amber-400 to-orange-500 rounded-3xl p-6 text-white text-center shadow-xl border-4 border-white flex flex-col items-center">
           <div class="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center text-5xl mb-4 shadow-inner">🎈</div>
           <h3 class="text-2xl font-bold mb-2">Jeux de Couleurs</h3>
           <p class="text-amber-100 text-sm mb-4">Joue à éclater les ballons, trier les couleurs et trouver les paires de mémoire !</p>
@@ -2695,15 +2695,8 @@ document.getElementById('book-modal').addEventListener('click',function(e){if(e.
 function toggleLapinMenu(){var m=document.getElementById('lapin-menu');m.classList.toggle('open');if(!m.classList.contains('open')&&('speechSynthesis' in window))window.speechSynthesis.cancel();}
 function lapinGo(dest){
   document.getElementById('lapin-menu').classList.remove('open');
-  if(dest==='histoire'){switchSiteTab('livres');if(typeof filterBooks==='function')filterBooks('2-3');}
-  else if(dest==='jouer'){switchSiteTab('apprendre');if(typeof switchLearnTab==='function')switchLearnTab('games');}
-  else if(dest==='parents'){switchSiteTab('apprendre');if(typeof switchLearnTab==='function')switchLearnTab('parents');}
-  else if(dest==='atelier'){switchSiteTab('atelier');}
-  else if(dest==='comptines'){switchSiteTab('apprendre');if(typeof switchLearnTab==='function')switchLearnTab('comptines');}
-  else if(dest==='catalogue'){switchSiteTab('livres');}
-  else if(dest==='scenes'){switchSiteTab('apprendre');if(typeof switchLearnTab==='function')switchLearnTab('scenes');}
-  else if(dest==='perso'){switchSiteTab('apprendre');if(typeof switchLearnTab==='function')switchLearnTab('perso');}
-  else if(dest==='semaine'){switchSiteTab('livres');}
+  var routes={histoire:'livres.html',jouer:'jeux.html',parents:'coin-des-parents.html',atelier:'atelier.html',comptines:'comptines.html',catalogue:'livres.html',scenes:'touche-et-ecoute.html',perso:'mon-histoire.html',semaine:'livres.html',apprendre:'apprendre.html',dictionnaire:'dictionnaire.html',abc:'abc-123.html',cartes:'cartes-eclair.html',certificat:'mon-certificat.html',dessin:'dessin-libre.html',coloriage:'coloriage.html'};
+  if(routes[dest])window.location.href=routes[dest];
 }
 function lmNorm(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
 function lmSpotTitle(){return '';}
@@ -2716,7 +2709,7 @@ var LM_QA=[
  {t:'✨ Mon histoire personnalisée',k:['prenom','personnalisee','personnaliser','mon histoire','avec son nom'],a:'✨ Oui ! Dans « Mon histoire », écris le prénom de ton enfant, choisis garçon ou fille, et choisis parmi 40 histoires du quotidien — l’histoire se crée avec son prénom et se raconte à voix haute ! Et le prénom ne quitte jamais ton appareil. 💛<br><button onclick="lapinGo(\'perso\')">Créer une histoire personnalisée</button>'},
  {t:'👆 Touche et écoute',k:['touche','scene','scenes','ferme','toucher','animaux'],a:'👆 « Touche et écoute » : 22 scènes à toucher — la ferme, la maison, le parc… Ton enfant touche un animal ou un objet et entend son nom et son vrai son. Parfait pour les tout-petits qui ne lisent pas encore !<br><button onclick="lapinGo(\'scenes\')">Ouvrir les scènes</button>'},
  {t:'📚 Livres gratuits',k:['gratuit','gratuite','gratuits','gratuites','lire','lecture','histoire','histoires'],a:'📚 Nos livres gratuits, à lire ET à écouter : « Les couleurs de Bébé Adam », « Mon corps », « Les formes », « Les nombres », « Les fruits et légumes », « Mes premiers mots », « Les animaux et leurs sons », « Bonne nuit, Bébé Adam », « Le premier Noël de Bébé Adam », « L’étoile de Noël », « Adam et la tempête de neige », « Adam à la patinoire », « Adam prépare Noël » et « La citrouille courageuse ».<br><button onclick="lapinGo(\'histoire\')">Voir les livres gratuits</button>'},
- {t:'🔤 Apprendre en jouant',k:['mots','chiffres','nombres','lettres','alphabet','apprendre'],a:'🔤 Dans la section Apprendre : un dictionnaire en images, ABC & 123, des cartes éclair, des jeux et des quiz — et même un certificat pour ton enfant !<br><button onclick="switchSiteTab(\'apprendre\')">Ouvrir Apprendre</button>'},
+ {t:'🔤 Apprendre en jouant',k:['mots','chiffres','nombres','lettres','alphabet','apprendre'],a:'🔤 Dans la section Apprendre : un dictionnaire en images, ABC & 123, des cartes éclair, des jeux et des quiz — et même un certificat pour ton enfant !<br><button onclick="location.href=\'apprendre.html\'">Ouvrir Apprendre</button>'},
  {t:'🎮 L\'enfant par le jeu',k:['enfant par le jeu','apprendre en jouant','apprendre par le jeu','idee de jeu','idees de jeu','jeu educatif','jeux educatifs'],a:'🎮 Jouer, c\'est apprendre ! Notre page « L\'enfant par le jeu » rassemble nos 5 jeux gratuits, les coloriages, les pictogrammes et des idées de jeu simples pour les 0 à 6 ans.<br><a href="enfant-par-le-jeu.html"><button>Découvrir L\'enfant par le jeu</button></a>'},
  {t:'🎮 Jeux en ligne',k:['jeu','jeux','des jeux','jouer','en ligne','multijoueur','code ami','adam man','navale','partie'],a:'🎮 Nos jeux en ligne se jouent avec un code à 4 chiffres à partager avec un ami : Cherche Adam !, Bataille navale, Adam-Man : La chasse aux étoiles et le Jeu de dames. Il y a aussi des petits jeux pour apprendre les mots et les nombres.<br><button onclick="lapinGo(\'jouer\')">Aller aux jeux</button>'},
  {t:'⭐ Livre gratuit à découvrir',k:['semaine','nouveau','nouveaute','prochain','dernier livre','sortie','decouvrir'],a:'⭐ Découvre nos livres gratuits, à lire et à écouter !<br><button onclick="lapinGo(\'semaine\')">Voir les livres gratuits</button>'},
@@ -2768,11 +2761,11 @@ var LM_QA=[
  {t:'🔍 Cherche Adam !',k:['cherche adam','cherche et trouve','trouve adam','ou est adam','cache-cache'],a:'🔍 « Cherche Adam ! » : Adam se cache dans l’image — à toi de le trouver ! Un jeu d’observation pour les petits et les grands. 👀<br><a href="cherche-adam.html" style="color:#0284c7;font-weight:900">Jouer à Cherche Adam ! →</a>'},
  {t:'🚢 Bataille navale',k:['bataille navale','navale','bateaux','coule','touche coule'],a:'🚢 « Bataille navale » : place tes bateaux et coule ceux de ton ami — en 3 niveaux, seul ou en ligne avec un code à 4 chiffres !<br><a href="bataille-navale.html" style="color:#0284c7;font-weight:900">Jouer à la Bataille navale →</a>'},
  {t:'⭐ Adam-Man : La chasse aux étoiles',k:['adam-man','adam man','chasse aux etoiles','etoiles'],a:'⭐ « Adam-Man : La chasse aux étoiles » : ramasse les étoiles dans le labyrinthe, en 3 niveaux — et ici, on ne perd jamais, on joue pour le plaisir !<br><a href="adam-man.html" style="color:#0284c7;font-weight:900">Jouer à Adam-Man →</a>'},
- {t:'🔤 Dictionnaire en images',k:['dictionnaire','dictionnaire en images','definition','mots en images'],a:'🔤 Le Dictionnaire en images : plus de 1 000 mots à découvrir avec des images — touche un mot pour l’entendre !<br><button onclick="switchSiteTab(\'apprendre\');switchLearnTab(\'words\')">Ouvrir le Dictionnaire</button>'},
- {t:'🔢 ABC & 123',k:['abc','123','abc et 123','apprendre l alphabet','lettres et chiffres'],a:'🔢 ABC & 123 : les lettres et les chiffres en images et en jeux — pour apprendre en s’amusant !<br><button onclick="switchSiteTab(\'apprendre\');switchLearnTab(\'abc123\')">Ouvrir ABC & 123</button>'},
- {t:'🃏 Cartes éclair',k:['cartes eclair','carte eclair','eclair','flashcard','flashcards','memoriser','reviser'],a:'🃏 Les Cartes éclair : on retourne la carte, on dit le mot — parfait pour réviser et mémoriser en jouant !<br><button onclick="switchSiteTab(\'apprendre\');switchLearnTab(\'cards\')">Ouvrir les Cartes éclair</button>'},
+ {t:'🔤 Dictionnaire en images',k:['dictionnaire','dictionnaire en images','definition','mots en images'],a:'🔤 Le Dictionnaire en images : plus de 1 000 mots à découvrir avec des images — touche un mot pour l’entendre !<br><button onclick="location.href=\'dictionnaire.html\'">Ouvrir le Dictionnaire</button>'},
+ {t:'🔢 ABC & 123',k:['abc','123','abc et 123','apprendre l alphabet','lettres et chiffres'],a:'🔢 ABC & 123 : les lettres et les chiffres en images et en jeux — pour apprendre en s’amusant !<br><button onclick="location.href=\'abc-123.html\'">Ouvrir ABC & 123</button>'},
+ {t:'🃏 Cartes éclair',k:['cartes eclair','carte eclair','eclair','flashcard','flashcards','memoriser','reviser'],a:'🃏 Les Cartes éclair : on retourne la carte, on dit le mot — parfait pour réviser et mémoriser en jouant !<br><button onclick="location.href=\'cartes-eclair.html\'">Ouvrir les Cartes éclair</button>'},
  {t:'🧩 Jeux et quiz',k:['quiz','des quiz','devinette','devinettes','jeu de mots','jeu de memoire','memoire','jouer'],a:'🧩 Jeux et quiz : des devinettes, des jeux de mémoire et des jeux de mots pour apprendre en s’amusant !<br><button onclick="lapinGo(\'jouer\')">Aller aux jeux et quiz</button>'},
- {t:'🏅 Mon certificat',k:['certificat','diplome','recompense'],a:'🏅 « Mon certificat » : quand ton enfant finit ses jeux, il gagne un beau certificat à imprimer — bravo ! 🎉<br><button onclick="switchSiteTab(\'apprendre\');switchLearnTab(\'certificat\')">Voir le certificat</button>'},
+ {t:'🏅 Mon certificat',k:['certificat','diplome','recompense'],a:'🏅 « Mon certificat » : quand ton enfant finit ses jeux, il gagne un beau certificat à imprimer — bravo ! 🎉<br><button onclick="location.href=\'mon-certificat.html\'">Voir le certificat</button>'},
  {t:'💛 Coin des parents',k:['coin des parents','pour les parents','section parents','espace parents'],a:'💛 Le Coin des parents : des conseils, les articles du « mercredi des parents » et des idées d’activités à faire avec ton enfant.<br><button onclick="lapinGo(\'parents\')">Ouvrir le Coin des parents</button>'},
  {t:'👨‍👩‍👧 Espace parents',k:['espace parents','page parents','pour les parents','parents'],a:'👨‍👩‍👧 Oui ! La page « Espace parents » regroupe tout pour les familles : la chronique du mercredi, des histoires à personnaliser, des jeux en ligne, la radio, le podcast et des activités à faire ensemble. Tu peux aussi écouter la page !<br><a href="parents.html" style="color:#0284c7;font-weight:900">Ouvrir l’Espace parents →</a>'},
  {t:'🧩 Coloriages, puzzles et vidéos',k:['puzzle','puzzles','casse-tete','video','videos','coloriage en ligne','colorier en ligne'],a:'🧩 Dans l’Atelier : du coloriage en ligne, 81 puzzles avec les images d’Adam et ses amis, et des vidéos à regarder !<br><button onclick="lapinGo(\'atelier\')">Ouvrir l’Atelier</button>'},
@@ -3049,17 +3042,30 @@ setInterval(tick,5000);
 
 <script>
 (function(){
- var q=location.search, h=location.hash||'';
- var jm=/^#jeu-([a-z]+)$/.exec(h);
+ var q=location.search, hash=location.hash||'';
+ var jm=/^#jeu-([a-z]+)$/.exec(hash);
  if(jm && typeof switchGameMode==='function'){switchSiteTab('apprendre');switchLearnTab('games');switchGameMode(jm[1]);window.scrollTo(0,0);}
+ var am=/^#atelier-([a-z]+)$/.exec(hash);
+ if(am && typeof switchMode==='function'){
+   switchSiteTab('atelier');
+   if(am[1]==='draw'||am[1]==='color'||am[1]==='games')switchMode(am[1]);
+   else{switchMode('games');if(typeof startMiniGame==='function')startMiniGame(am[1]);}
+   window.scrollTo(0,0);
+ }
+ if(hash==='#histoire' && typeof switchSiteTab==='function'){switchSiteTab('histoire');window.scrollTo(0,0);}
  if(q.indexOf('embed=1')<0) return;
  document.documentElement.classList.add('embed-mode');
- var st=document.createElement('style');
- st.textContent='.embed-mode .xmas-garland,.embed-mode #xmas-snow,.embed-mode #promo-bar,.embed-mode header,.embed-mode footer,.embed-mode #lapin-guide-btn,.embed-mode #lm-hint,.embed-mode #lapin-menu,.embed-mode #page-apprendre>nav,.embed-mode #ltab-comptines{display:none!important}.embed-mode body{background:#fff8ec}.embed-mode main{padding-top:8px!important}';
- document.head.appendChild(st);
+ var css='.embed-mode .xmas-garland,.embed-mode #xmas-snow,.embed-mode #promo-bar,.embed-mode header,.embed-mode footer,.embed-mode #lapin-guide-btn,.embed-mode #lm-hint,.embed-mode #lapin-menu,.embed-mode #page-apprendre>nav,.embed-mode #ltab-comptines{display:none!important}.embed-mode body{background:#fff8ec}.embed-mode main{padding-top:8px!important}';
+ if(hash==='#apprendre-comptines')css+='.embed-mode #section-comptines{display:block!important}';
+ if(am)css+='.embed-mode #page-atelier>div>div:first-child,.embed-mode #mode-home{display:none!important}';
+ var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
  if(jm){
    var sec=document.getElementById('section-games');
    if(sec){Array.prototype.forEach.call(sec.children,function(el){if(el.id!=='game-'+jm[1]+'-container')el.style.display='none';});}
+ }
+ if(am && am[1]!=='draw' && am[1]!=='color' && am[1]!=='games'){
+   var mg=document.getElementById('mode-games');
+   if(mg){Array.prototype.forEach.call(mg.children,function(el){if(el.id!=='game-'+am[1])el.style.display='none';});}
  }
  window.scrollTo(0,0);
 })();
