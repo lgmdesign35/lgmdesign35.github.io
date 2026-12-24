@@ -46,3 +46,17 @@ footer a{transition:opacity .16s ease}footer a:hover{opacity:.85}
 @media(max-width:480px){h1{font-size:clamp(1.7rem,8vw,2.4rem)}main{padding-left:1rem;padding-right:1rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media print{header,footer{display:none}}
+
+/* Grille livres généralisée (2026-12-24) — même esprit que les jeux */
+.book-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+@media(min-width:640px){.book-grid{gap:1.25rem}}
+@media(min-width:1024px){.book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.book-card{position:relative;padding:.75rem!important}
+@media(min-width:640px){.book-card{padding:1.25rem!important}}
+.book-card img{height:8.5rem!important;width:100%;object-fit:cover}
+@media(min-width:640px){.book-card img{height:12rem!important}}
+.book-card h3{font-size:1rem!important;line-height:1.25}
+.book-card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.book-card a,.book-card button{min-height:44px;display:flex;align-items:center;justify-content:center}
+.age-badge{position:absolute;top:1.25rem;left:1.25rem;background:rgba(255,255,255,.95);color:#0055a5;font-size:11px;font-weight:900;padding:.25rem .65rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,60,120,.25);z-index:2}
+.gift-note{background:#fff7ed;border:2px dashed #f59e0b;border-radius:1.6rem;padding:1rem}
