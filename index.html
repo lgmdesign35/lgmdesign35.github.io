@@ -476,19 +476,51 @@ aBuild();
   <!-- Barre de sélection d'âge (section Apprendre seulement) -->
 
   <!-- Sous-navigation Apprendre -->
-  <nav>
-    <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
-      <button onclick="switchLearnTab('scenes')" id="ltab-scenes" class="learn-tab py-2 px-1 rounded-2xl font-black text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1.5 transition bg-qcblue-600 text-white shadow-md"><span>👆</span> <span>Touche et écoute</span></button>
-<button onclick="switchLearnTab('perso')" id="ltab-perso" class="learn-tab py-2 px-1 rounded-2xl font-black text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1.5 transition bg-white text-violet-700 hover:bg-violet-100 shadow-sm"><span>✨</span> <span>Mon histoire</span></button>
-<button onclick="switchLearnTab('words')" id="ltab-words" class="learn-tab py-2 px-1 rounded-2xl font-black text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1.5 transition bg-white text-slate-600 hover:bg-sky-100 shadow-sm"><span>📖</span> <span>Dictionnaire</span></button>
-<button onclick="switchLearnTab('abc123')" id="ltab-abc123" class="learn-tab py-2 px-1 rounded-2xl font-black text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1.5 transition bg-white text-slate-600 hover:bg-sky-100 shadow-sm"><span>🔤</span> <span>ABC &amp; 123</span></button>
-<button onclick="switchLearnTab('cards')" id="ltab-cards" class="learn-tab py-2 px-1 rounded-2xl font-black text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1.5 transition bg-white text-slate-600 hover:bg-sky-100 shadow-sm"><span>🃏</span> <span>Cartes éclair</span></button>
-<button onclick="switchLearnTab('games')" id="ltab-games" class="learn-tab py-2 px-1 rounded-2xl font-black text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1.5 transition bg-white text-slate-600 hover:bg-sky-100 shadow-sm"><span>🎮</span> <span>Jeux &amp; quiz</span></button>
-<button onclick="switchLearnTab('certificat')" id="ltab-certificat" class="learn-tab py-2 px-1 rounded-2xl font-black text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1.5 transition bg-white text-amber-700 hover:bg-amber-100 shadow-sm"><span>📜</span> <span>Mon certificat</span></button>
-<button onclick="switchLearnTab('parents')" id="ltab-parents" class="learn-tab py-2 px-1 rounded-2xl font-black text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1.5 transition bg-white text-indigo-700 hover:bg-indigo-100 shadow-sm"><span>👨‍👩‍👧</span> <span>Coin des parents</span></button>
-<button onclick="switchLearnTab('comptines')" id="ltab-comptines" class="learn-tab py-2 px-1 rounded-2xl font-black text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1.5 transition bg-white text-rose-600 hover:bg-rose-100 shadow-sm"><span>🎵</span> <span>Comptines</span></button>
+  <nav aria-label="Choisir une activité Apprendre">
+    <div class="text-center space-y-1 mb-4">
+      <h3 class="brand-font text-2xl sm:text-3xl font-black text-slate-800">📚 Apprendre en s’amusant</h3>
+      <p class="text-sm font-bold text-slate-500">Choisis une carte ! Tout est gratuit, en français québécois.</p>
+    </div>
+    <h4 class="brand-font text-lg sm:text-2xl font-black text-slate-800 max-w-3xl mx-auto w-full mb-3">👶 Pour les petits <span class="text-emerald-600">· 0 à 3 ans</span></h4>
+    <div class="grid grid-cols-2 gap-3 sm:gap-4 max-w-3xl mx-auto w-full mb-6">
+      <button type="button" onclick="switchLearnTab('scenes')" id="ltab-scenes" class="learn-tab group block text-left bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 pop-btn focus:outline-none focus:ring-4 focus:ring-sky-300">
+        <span class="relative block"><img src="images/scenes/ferme.jpg" alt="Touche et écoute à la ferme" loading="lazy" class="w-full aspect-[4/3] object-cover"><span class="absolute top-2 left-2 bg-white/95 text-qcblue-700 text-[11px] sm:text-xs font-black px-2.5 py-1 rounded-full shadow">0 à 3 ans</span></span>
+        <span class="block p-3 sm:p-4"><span class="brand-font block text-base sm:text-xl font-black text-slate-800 leading-tight">👆 Touche et écoute</span><span class="block text-xs sm:text-sm font-bold text-slate-500 mt-1 leading-snug">22 scènes : touche un animal et écoute son nom !</span><span class="mt-3 flex items-center justify-center min-h-[44px] rounded-2xl bg-emerald-600 text-white font-black text-sm sm:text-base shadow">▶ Jouer</span></span>
+      </button>
+      <button type="button" onclick="switchLearnTab('perso')" id="ltab-perso" class="learn-tab group block text-left bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 pop-btn focus:outline-none focus:ring-4 focus:ring-sky-300">
+        <span class="relative block"><img src="images/bebe-nuit/page-01.jpg" alt="Mon histoire avec ton prénom" loading="lazy" class="w-full aspect-[4/3] object-cover"><span class="absolute top-2 left-2 bg-white/95 text-qcblue-700 text-[11px] sm:text-xs font-black px-2.5 py-1 rounded-full shadow">0 à 6 ans</span></span>
+        <span class="block p-3 sm:p-4"><span class="brand-font block text-base sm:text-xl font-black text-slate-800 leading-tight">✨ Mon histoire</span><span class="block text-xs sm:text-sm font-bold text-slate-500 mt-1 leading-snug">40 histoires avec le prénom de ton enfant, racontées à voix haute.</span><span class="mt-3 flex items-center justify-center min-h-[44px] rounded-2xl bg-violet-600 text-white font-black text-sm sm:text-base shadow">▶ Ouvrir</span></span>
+      </button>
+    </div>
+    <h4 class="brand-font text-lg sm:text-2xl font-black text-slate-800 max-w-3xl mx-auto w-full mb-3">🧒 Pour les grands <span class="text-qcblue-600">· 4 à 6 ans</span></h4>
+    <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto w-full">
+      <button type="button" onclick="switchLearnTab('words')" id="ltab-words" class="learn-tab group block text-left bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 pop-btn focus:outline-none focus:ring-4 focus:ring-sky-300">
+        <span class="relative block"><img src="images/bebe-premiers-mots/page-01.jpg" alt="Dictionnaire en images" loading="lazy" class="w-full aspect-[4/3] object-cover"><span class="absolute top-2 left-2 bg-white/95 text-qcblue-700 text-[11px] sm:text-xs font-black px-2.5 py-1 rounded-full shadow">2 à 6 ans</span></span>
+        <span class="block p-3 sm:p-4"><span class="brand-font block text-base sm:text-xl font-black text-slate-800 leading-tight">📖 Dictionnaire</span><span class="block text-xs sm:text-sm font-bold text-slate-500 mt-1 leading-snug">1 031 mots en images à toucher et à écouter.</span><span class="mt-3 flex items-center justify-center min-h-[44px] rounded-2xl bg-qcblue-600 text-white font-black text-sm sm:text-base shadow">▶ Ouvrir</span></span>
+      </button>
+      <button type="button" onclick="switchLearnTab('abc123')" id="ltab-abc123" class="learn-tab group block text-left bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 pop-btn focus:outline-none focus:ring-4 focus:ring-sky-300">
+        <span class="relative block"><img src="images/bebe-nombres/page-01.jpg" alt="ABC et 123" loading="lazy" class="w-full aspect-[4/3] object-cover"><span class="absolute top-2 left-2 bg-white/95 text-qcblue-700 text-[11px] sm:text-xs font-black px-2.5 py-1 rounded-full shadow">3 à 6 ans</span></span>
+        <span class="block p-3 sm:p-4"><span class="brand-font block text-base sm:text-xl font-black text-slate-800 leading-tight">🔤 ABC &amp; 123</span><span class="block text-xs sm:text-sm font-bold text-slate-500 mt-1 leading-snug">Les lettres A-Z et les nombres de 1 à 1 000.</span><span class="mt-3 flex items-center justify-center min-h-[44px] rounded-2xl bg-amber-500 text-white font-black text-sm sm:text-base shadow">▶ Ouvrir</span></span>
+      </button>
+      <button type="button" onclick="switchLearnTab('cards')" id="ltab-cards" class="learn-tab group block text-left bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 pop-btn focus:outline-none focus:ring-4 focus:ring-sky-300">
+        <span class="relative block"><img src="images/bebe-formes/page-01.jpg" alt="Cartes éclair" loading="lazy" class="w-full aspect-[4/3] object-cover"><span class="absolute top-2 left-2 bg-white/95 text-qcblue-700 text-[11px] sm:text-xs font-black px-2.5 py-1 rounded-full shadow">3 à 6 ans</span></span>
+        <span class="block p-3 sm:p-4"><span class="brand-font block text-base sm:text-xl font-black text-slate-800 leading-tight">🃏 Cartes éclair</span><span class="block text-xs sm:text-sm font-bold text-slate-500 mt-1 leading-snug">Retourne la carte, dis le mot, mémorise en jouant !</span><span class="mt-3 flex items-center justify-center min-h-[44px] rounded-2xl bg-orange-500 text-white font-black text-sm sm:text-base shadow">▶ Ouvrir</span></span>
+      </button>
+      <button type="button" onclick="switchLearnTab('games')" id="ltab-games" class="learn-tab group block text-left bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 pop-btn focus:outline-none focus:ring-4 focus:ring-sky-300">
+        <span class="relative block"><img src="images/jeu-cherche-adam.jpg" alt="Jeux et quiz" loading="lazy" class="w-full aspect-[4/3] object-cover"><span class="absolute top-2 left-2 bg-white/95 text-qcblue-700 text-[11px] sm:text-xs font-black px-2.5 py-1 rounded-full shadow">4 à 6 ans</span></span>
+        <span class="block p-3 sm:p-4"><span class="brand-font block text-base sm:text-xl font-black text-slate-800 leading-tight">🎮 Jeux &amp; quiz</span><span class="block text-xs sm:text-sm font-bold text-slate-500 mt-1 leading-snug">Les 5 jeux d’Adam et des quiz de mots et de nombres.</span><span class="mt-3 flex items-center justify-center min-h-[44px] rounded-2xl bg-emerald-600 text-white font-black text-sm sm:text-base shadow">▶ Jouer</span></span>
+      </button>
+      <button type="button" onclick="switchLearnTab('certificat')" id="ltab-certificat" class="learn-tab group block text-left bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 pop-btn focus:outline-none focus:ring-4 focus:ring-sky-300">
+        <span class="relative block"><img src="images/etoile/colline.jpg" alt="Mon certificat" loading="lazy" class="w-full aspect-[4/3] object-cover"><span class="absolute top-2 left-2 bg-white/95 text-qcblue-700 text-[11px] sm:text-xs font-black px-2.5 py-1 rounded-full shadow">4 à 6 ans</span></span>
+        <span class="block p-3 sm:p-4"><span class="brand-font block text-base sm:text-xl font-black text-slate-800 leading-tight">📜 Mon certificat</span><span class="block text-xs sm:text-sm font-bold text-slate-500 mt-1 leading-snug">Un beau diplôme d’explorateur à imprimer, bravo !</span><span class="mt-3 flex items-center justify-center min-h-[44px] rounded-2xl bg-amber-600 text-white font-black text-sm sm:text-base shadow">▶ Ouvrir</span></span>
+      </button>
+      <button type="button" onclick="switchLearnTab('parents')" id="ltab-parents" class="learn-tab group block text-left bg-white rounded-3xl overflow-hidden shadow-md border border-slate-100 pop-btn focus:outline-none focus:ring-4 focus:ring-sky-300">
+        <span class="relative block"><img src="images/hero-quebec.jpg" alt="Coin des parents" loading="lazy" class="w-full aspect-[4/3] object-cover"><span class="absolute top-2 left-2 bg-white/95 text-qcblue-700 text-[11px] sm:text-xs font-black px-2.5 py-1 rounded-full shadow">Parents</span></span>
+        <span class="block p-3 sm:p-4"><span class="brand-font block text-base sm:text-xl font-black text-slate-800 leading-tight">👨‍👩‍👧 Coin des parents</span><span class="block text-xs sm:text-sm font-bold text-slate-500 mt-1 leading-snug">Capsules et repères pour accompagner ton enfant.</span><span class="mt-3 flex items-center justify-center min-h-[44px] rounded-2xl bg-indigo-600 text-white font-black text-sm sm:text-base shadow">▶ Ouvrir</span></span>
+      </button>
     </div>
   </nav>
+  <button onclick="switchLearnTab('comptines')" id="ltab-comptines" class="learn-tab hidden" aria-hidden="true" tabindex="-1">🎵 Comptines</button>
 
   <!-- Mots -->
   <div id="section-words" class="learn-section hidden space-y-6">
@@ -1817,9 +1849,9 @@ var NUMBERS_DATA=NUMBERS_RAW.map(function(a){return {n:a[0],fr:a[1],level:a[2]};
 /* ============ APPRENDRE : NAVIGATION ============ */
 function switchLearnTab(tabId){if(window.aStop)aStop();if(window.bStop)bStop();
   if(tabId!=='games')stopCourseTimer();
-  document.querySelectorAll('.learn-tab').forEach(function(b){b.classList.remove('bg-qcblue-600','text-white','shadow-md');if(!b.classList.contains('bg-white'))b.classList.add('bg-white');b.classList.add('text-slate-600');});
+  document.querySelectorAll('.learn-tab').forEach(function(b){b.classList.remove('ring-4','ring-qcblue-600','shadow-xl');});
   var btn=document.getElementById('ltab-'+tabId);
-  if(btn){btn.classList.remove('bg-white','text-slate-600','text-amber-700','text-indigo-700');btn.classList.add('bg-qcblue-600','text-white','shadow-md');}
+  if(btn){btn.classList.add('ring-4','ring-qcblue-600','shadow-xl');}
   document.querySelectorAll('.learn-section').forEach(function(s){s.classList.add('hidden');});
   var sec=document.getElementById('section-'+tabId);if(sec)sec.classList.remove('hidden');
   if(tabId==='cards')renderFlashcard();
