@@ -337,9 +337,9 @@
               <audio id="narration" src="audio/bebe-adam-couleurs-narration.mp3" preload="metadata"></audio>
             </div>
             <div class="reader-controls">
-              <button class="nav-btn" id="prevBtn" type="button" aria-label="Page précédente">← Avant</button>
+              <button class="nav-btn" id="prevBtn" type="button" aria-label="Page précédente">← Précédent</button>
               <span class="page-count" id="pageCount"></span>
-              <button class="nav-btn" id="nextBtn" type="button" aria-label="Page suivante">Après →</button>
+              <button class="nav-btn" id="nextBtn" type="button" aria-label="Page suivante">Suivant →</button>
             </div>
             <div class="dots" id="dots" role="tablist" aria-label="Choisir une page"></div>
           </div>
@@ -515,7 +515,7 @@
         count.textContent = p.num + " sur " + PAGES.length;
         prevBtn.disabled = current === 0;
         nextBtn.disabled = current === PAGES.length - 1;
-        nextBtn.innerHTML = current === PAGES.length - 2 ? "La fin →" : "Après →";
+        nextBtn.innerHTML = current === PAGES.length - 2 ? "La fin →" : "Suivant →";
         var dots = dotsBox.children;
         for (var d = 0; d < dots.length; d++) {
           dots[d].setAttribute("aria-current", d === current ? "true" : "false");
