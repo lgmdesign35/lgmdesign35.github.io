@@ -23,3 +23,13 @@ header .rounded-full{font-weight:700}
 .dot{width:2.4rem!important;height:2.4rem!important;font-size:.85rem!important}
 img{max-width:100%}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* --- Couleurs attractives, équilibrées, contraste sûr pour enfants --- */
+.page-text{background:linear-gradient(135deg,#fff7e6,#e8f6ff);border:2px solid #fde68a;border-radius:18px;padding:.9rem 1rem}
+.page-line1 .page-word{color:#0369a1}
+#btnPrev,.nav-btn:first-of-type{background:#e0f2fe!important;color:#075985!important;border:2px solid #7dd3fc!important}
+#btnNext{background:#0284c7!important;color:#fff!important;border:2px solid #0284c7!important}
+#btnPage{background:#059669!important;color:#fff!important}
+.dot.active{background:#0284c7!important;border-color:#0284c7!important;color:#fff!important}
+header .rounded-full{box-shadow:0 1px 3px rgba(2,132,199,.18)}
+.page-card{border:2px solid #bae6fd!important}
+.page-card p{background:linear-gradient(135deg,#fff7e6,#eef9ff);border-radius:14px;padding:.7rem .9rem}
