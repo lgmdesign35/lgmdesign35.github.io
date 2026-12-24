@@ -611,23 +611,34 @@ aBuild();
   .sc-spot.pop{animation:scPop .45s}
   @keyframes scPop{0%{transform:translate(-50%,-50%) scale(1)}40%{transform:translate(-50%,-50%) scale(1.35)}100%{transform:translate(-50%,-50%) scale(1)}}
   @media(min-width:640px){.sc-spot{width:4.1rem;height:4.1rem;font-size:2.3rem}}
-  .sc-cat{margin-top:1.4rem}.sc-cat h4{font-family:Fredoka,Quicksand,sans-serif;font-size:1.25rem;font-weight:700;color:#065f46;margin:0 0 .6rem}
+  .sc-cat{margin-top:1.2rem}.sc-cat h4{font-family:Fredoka,Quicksand,sans-serif;font-size:1.45rem;font-weight:700;color:#fff;background:linear-gradient(90deg,#059669,#0d9488);border-radius:1rem;padding:.65rem 1rem;margin:0 0 .8rem;box-shadow:0 6px 16px rgba(5,150,105,.25)}.sc-choose{font-family:Fredoka,Quicksand,sans-serif;font-size:1.6rem;font-weight:700;color:#064e3b;margin:.2rem 0 0}.sc-sub{font-weight:800;color:#475569;font-size:1rem;margin:.15rem 0 .7rem}#sc-filters{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}@media(min-width:768px){#sc-filters{grid-template-columns:repeat(5,1fr)}}
   .sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}@media(min-width:768px){.sc-grid{grid-template-columns:repeat(3,1fr)}}@media(min-width:1100px){.sc-grid{grid-template-columns:repeat(4,1fr)}}
   .sc-card{position:relative;text-align:left;background:#fff;border:3px solid #d1fae5;border-radius:1.4rem;overflow:hidden;padding:0;cursor:pointer;box-shadow:0 6px 18px rgba(6,95,70,.10);transition:transform .15s,border-color .15s;min-height:44px;width:100%}
   .sc-card:hover{transform:translateY(-2px)}.sc-card.on{border-color:#059669;box-shadow:0 8px 22px rgba(5,150,105,.28)}
   .sc-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-  .sc-card .sc-name{display:flex;align-items:center;justify-content:space-between;gap:.4rem;padding:.55rem .7rem;font-weight:900;color:#065f46;font-size:1.02rem;line-height:1.15}
-  .sc-card .sc-age{position:absolute;top:.5rem;left:.5rem;background:rgba(255,255,255,.95);color:#0369a1;font-size:11px;font-weight:900;padding:.2rem .55rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-  .sc-card .sc-play{background:#059669;color:#fff;border-radius:999px;padding:.45rem .75rem;font-size:.85rem;white-space:nowrap}
-  .sc-chip{border:2px solid #a7f3d0;background:#fff;color:#065f46;font-weight:900;border-radius:999px;padding:.55rem .9rem;min-height:44px;cursor:pointer}
-  .sc-chip.on{background:#059669;color:#fff;border-color:#059669}
+  .sc-card .sc-name{display:block;padding:.65rem .7rem .75rem;font-weight:900;color:#064e3b;font-size:1.12rem;line-height:1.2;text-align:center}
+  .sc-card .sc-age{position:absolute;top:.5rem;left:.5rem;background:#fff;color:#0369a1;font-size:13px;font-weight:900;padding:.3rem .65rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+  .sc-card .sc-play{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:.55rem;background:#059669;color:#fff;border-radius:1rem;padding:.5rem .75rem;font-size:1rem;white-space:nowrap}
+  .sc-chip{border:3px solid #6ee7b7;background:#fff;color:#065f46;font-weight:900;font-size:1.02rem;line-height:1.15;border-radius:1.2rem;padding:.7rem .5rem;min-height:58px;cursor:pointer;box-shadow:0 4px 12px rgba(6,95,70,.10)}
+  .sc-chip.on{background:#059669;color:#fff;border-color:#047857;box-shadow:0 8px 18px rgba(5,150,105,.35)}
   </style>
   <div id="section-scenes" class="learn-section space-y-6">
-    <div class="bg-gradient-to-br from-emerald-500 to-teal-500 rounded-[2rem] p-6 sm:p-8 text-white shadow-xl">
-      <h3 class="brand-font text-2xl sm:text-3xl font-black">👆 Touche et écoute</h3>
-      <p class="text-emerald-50 font-semibold text-sm sm:text-base">22 scènes à explorer : touche un animal ou un objet dans l’image et écoute son nom — et de vrais sons d’animaux ! Aucune lecture, juste le plaisir de découvrir. 🔊</p>
-      <p class="inline-block bg-white/20 rounded-full px-3 py-1 text-xs font-black mt-1">🎯 Domaine langagier — vocabulaire et écoute · Niveau 1</p>
+    <div class="bg-gradient-to-br from-emerald-600 to-teal-600 rounded-[2rem] p-5 sm:p-7 text-white shadow-xl">
+      <h3 class="brand-font text-3xl sm:text-4xl font-black">👆 Touche et écoute</h3>
+      <p class="font-black text-base sm:text-lg mt-1">22 scènes · 0 à 3 ans · aucun texte à lire 🔊</p>
+      <div class="flex flex-wrap gap-2 mt-3 font-black text-sm sm:text-base">
+        <span class="bg-white text-emerald-800 rounded-full px-3 py-2">1️⃣ Choisis une image</span>
+        <span class="bg-white text-emerald-800 rounded-full px-3 py-2">2️⃣ Touche les animaux</span>
+        <span class="bg-white text-emerald-800 rounded-full px-3 py-2">3️⃣ Écoute leur nom 🎵</span>
+      </div>
     </div>
+    <div>
+      <h4 class="sc-choose">🖼️ Choisis une scène</h4>
+      <p class="sc-sub">Touche une catégorie, puis une grande image pour jouer.</p>
+    <div id="sc-filters" role="group" aria-label="Catégories de scènes"></div>
+    <div id="sc-list"></div>
+    </div>
+    <h4 class="sc-choose">🎵 À toi de jouer !</h4>
     <div id="sc-stage" class="bg-white rounded-[2rem] shadow-xl border border-emerald-100 p-3 sm:p-4">
       <div class="relative w-full rounded-[1.5rem] overflow-hidden shadow-inner" style="aspect-ratio:3/2">
         <img id="sc-bg" src="images/scenes/ferme.jpg" alt="Scène interactive" class="absolute inset-0 w-full h-full object-cover">
@@ -640,8 +651,6 @@ aBuild();
       </div>
     </div>
 
-    <div id="sc-filters" class="flex flex-wrap gap-2" role="group" aria-label="Catégories de scènes"></div>
-    <div id="sc-list"></div>
       </div>
   <!-- Histoire personnalisée -->
   <div id="section-perso" class="learn-section hidden space-y-6">
@@ -2948,9 +2957,9 @@ function scFilter(cat){document.querySelectorAll('#sc-filters .sc-chip').forEach
  document.querySelectorAll('#sc-list .sc-cat').forEach(function(sec){sec.style.display=(cat==='toutes'||sec.dataset.cat===cat)?'':'none';});}
 function scBuildChooser(){var box=document.getElementById('sc-list');box.innerHTML='';
  var fb=document.getElementById('sc-filters');fb.innerHTML='';
- [{id:'toutes',t:'✨ Toutes'}].concat(SC_CATS).forEach(function(cat){var chip=document.createElement('button');chip.className='sc-chip'+(cat.id==='animaux'?' on':'');chip.dataset.cat=cat.id;chip.innerText=cat.t;chip.onclick=function(){scFilter(cat.id);};fb.appendChild(chip);});
+ [{id:'toutes',t:'✨ Toutes'}].concat(SC_CATS).forEach(function(cat){var chip=document.createElement('button');chip.className='sc-chip'+(cat.id==='animaux'?' on':'');chip.dataset.cat=cat.id;chip.innerText=cat.t+(cat.scenes?' ('+cat.scenes.length+')':' (22)');chip.onclick=function(){scFilter(cat.id);};fb.appendChild(chip);});
  SC_CATS.forEach(function(cat){var sec=document.createElement('div');sec.className='sc-cat';sec.dataset.cat=cat.id;if(cat.id!=='animaux')sec.style.display='none';
-  var h=document.createElement('h4');h.innerText=cat.t;sec.appendChild(h);
+  var h=document.createElement('h4');h.innerText=cat.t+' · '+cat.scenes.length+' scènes';sec.appendChild(h);
   var grid=document.createElement('div');grid.className='sc-grid';
   cat.scenes.forEach(function(k){var sc=SC_DATA[k];if(!sc)return;var b=document.createElement('button');b.className='sc-card';b.dataset.scene=k;
    b.setAttribute('aria-label',sc.label+' — 0 à 3 ans');
@@ -3046,7 +3055,7 @@ setInterval(tick,5000);
  if(q.indexOf('embed=1')<0) return;
  document.documentElement.classList.add('embed-mode');
  var st=document.createElement('style');
- st.textContent='.embed-mode #promo-bar,.embed-mode header,.embed-mode footer,.embed-mode #lapin-guide-btn,.embed-mode #lm-hint,.embed-mode #lapin-menu,.embed-mode #page-apprendre>nav,.embed-mode #ltab-comptines{display:none!important}.embed-mode body{background:#fff8ec}.embed-mode main{padding-top:8px!important}';
+ st.textContent='.embed-mode .xmas-garland,.embed-mode #xmas-snow,.embed-mode #promo-bar,.embed-mode header,.embed-mode footer,.embed-mode #lapin-guide-btn,.embed-mode #lm-hint,.embed-mode #lapin-menu,.embed-mode #page-apprendre>nav,.embed-mode #ltab-comptines{display:none!important}.embed-mode body{background:#fff8ec}.embed-mode main{padding-top:8px!important}';
  document.head.appendChild(st);
  if(jm){
    var sec=document.getElementById('section-games');
