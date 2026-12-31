@@ -23,17 +23,17 @@
     box.id = 'xmas-snow';
     box.setAttribute('aria-hidden', 'true');
     var flakes = ['❄', '❅', '❆'];
-    var n = window.innerWidth < 640 ? 18 : 32;
+    var n = window.innerWidth < 640 ? 7 : 12;
     for (var i = 0; i < n; i++) {
       var f = document.createElement('span');
       f.className = 'xmas-flake';
       f.textContent = flakes[i % flakes.length];
-      var size = 10 + Math.random() * 16;
+      var size = 8 + Math.random() * 8;
       f.style.left = (Math.random() * 100).toFixed(2) + '%';
       f.style.fontSize = size.toFixed(0) + 'px';
       f.style.animationDuration = (7 + Math.random() * 8).toFixed(1) + 's';
       f.style.animationDelay = (-Math.random() * 14).toFixed(1) + 's';
-      f.style.opacity = (0.5 + Math.random() * 0.5).toFixed(2);
+      f.style.opacity = (0.22 + Math.random() * 0.28).toFixed(2);
       box.appendChild(f);
     }
     document.body.appendChild(box);

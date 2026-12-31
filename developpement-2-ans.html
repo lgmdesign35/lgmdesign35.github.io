@@ -13,7 +13,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:,">
+<link rel="icon" href="favicon.ico" sizes="any">
 <title>Mon enfant à 2 ans : développement, langage et jeux | LGMDesign35</title>
 <meta name="description" content="Le développement de l’enfant à 2 ans : langage, motricité, émotions, jeu et autonomie, avec des idées simples et des ressources gratuites.">
 <link rel="canonical" href="https://lgmdesign35.com/developpement-2-ans.html">
@@ -73,7 +73,7 @@ h1,h2,h3,h4,.brand-font{font-family:'Fredoka',sans-serif}
     </div>
   </div>
   <nav class="bg-sky-50 border-t border-sky-100 py-1.5">
-    <div class="max-w-7xl mx-auto px-4 flex gap-1 overflow-x-auto no-scrollbar text-xs sm:text-sm"><a href="index.html" class="main-tab nav-btn px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap text-slate-700 hover:bg-sky-200"><span>🏠 Accueil</span></a><a href="livres.html" class="main-tab nav-btn px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap text-slate-700 hover:bg-sky-200"><span>📖 Livres</span></a><a href="histoires-gratuites.html" class="main-tab nav-btn px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap text-slate-700 hover:bg-sky-200"><span>🎁 Histoires gratuites</span></a><a href="videos.html" class="main-tab nav-btn px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap text-slate-700 hover:bg-sky-200"><span>🎬 Vidéos</span></a><a href="blog-parler-francais-quebecois.html" class="main-tab nav-btn px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap text-slate-700 hover:bg-sky-200"><span>✏️ Blogue</span></a><a href="contact.html" class="main-tab nav-btn px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap text-slate-700 hover:bg-sky-200"><span>✉️ Contact</span></a></div>
+    <div class="max-w-7xl mx-auto px-4 flex gap-1 overflow-x-auto no-scrollbar text-xs sm:text-sm"><a href="index.html" class="main-tab nav-btn px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap text-slate-700 hover:bg-sky-200"><span>🏠 Accueil</span></a><a href="livres.html" class="main-tab nav-btn px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap text-slate-700 hover:bg-sky-200"><span>📖 Livres</span></a><a href="histoires-gratuites.html" class="main-tab nav-btn px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap text-slate-700 hover:bg-sky-200"><span>🎁 Histoires gratuites</span></a><a href="videos.html" class="main-tab nav-btn px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap text-slate-700 hover:bg-sky-200"><span>🎬 Vidéos</span></a><a href="blogue.html" class="main-tab nav-btn px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap text-slate-700 hover:bg-sky-200"><span>✏️ Blogue</span></a><a href="contact.html" class="main-tab nav-btn px-3.5 py-1.5 rounded-xl font-extrabold flex items-center gap-1.5 whitespace-nowrap text-slate-700 hover:bg-sky-200"><span>✉️ Contact</span></a></div>
   </nav>
 </header>
 <main class="max-w-6xl mx-auto px-4 py-8 w-full space-y-10 flex-1">
@@ -94,9 +94,9 @@ h2.ap-on{background:#eef6ff;border-radius:10px;box-shadow:0 0 0 6px #eef6ff}
   <p style="font-weight:900;color:#1e3a5f;margin:0 0 2px;font-size:17px;">🎧 Écouter la page</p>
   <p style="color:#64748b;font-weight:700;font-size:13px;margin:0 0 12px;">Touchez un chapitre pour commencer exactement là. Durée totale : 1 min 48 s</p>
   <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-    <button onclick="apPrev()" aria-label="Chapitre précédent" style="background:#fff;border:2px solid #bfdbfe;border-radius:9999px;width:42px;height:42px;font-size:16px;cursor:pointer;">⏮</button>
+    <button onclick="apPrev()" aria-label="Chapitre précédent" style="background:#e0f2fe;border:2px solid #0055a5;color:#0055a5;font-weight:900;border-radius:9999px;width:44px;height:44px;font-size:18px;cursor:pointer;">&#171;</button>
     <button id="ap-main" onclick="apToggle()" aria-label="Lecture ou pause" style="background:#0055a5;color:#fff;border:none;border-radius:9999px;width:56px;height:56px;font-size:24px;cursor:pointer;box-shadow:0 6px 16px rgba(0,85,165,.35);">▶</button>
-    <button onclick="apNext()" aria-label="Chapitre suivant" style="background:#fff;border:2px solid #bfdbfe;border-radius:9999px;width:42px;height:42px;font-size:16px;cursor:pointer;">⏭</button>
+    <button onclick="apNext()" aria-label="Chapitre suivant" style="background:#e0f2fe;border:2px solid #0055a5;color:#0055a5;font-weight:900;border-radius:9999px;width:44px;height:44px;font-size:18px;cursor:pointer;">&#187;</button>
     <span id="ap-time" style="font-weight:800;color:#1e3a5f;font-size:13.5px;">0:00 / 0:00</span>
     <button id="ap-speed" onclick="apSpeed()" aria-label="Vitesse de lecture" style="background:#fff;border:2px solid #bfdbfe;color:#1e3a5f;font-weight:900;border-radius:9999px;padding:8px 12px;font-size:13px;cursor:pointer;font-family:inherit;">Vitesse 1×</button>
   </div>
