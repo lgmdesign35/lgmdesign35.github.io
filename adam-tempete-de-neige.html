@@ -26,57 +26,78 @@
 <meta name="twitter:description" content="Adam et la tempête de neige : histoire gratuite pour les 4 à 6 ans avec narration audio lente. Adam et ses amis s'entraident pendant la tempête.">
 <meta name="twitter:image" content="https://lgmdesign35.com/images/adam-tempete-de-neige/page-01.jpg">
 <script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  body { font-family: 'Segoe UI', system-ui, sans-serif; }
-  .brand-font { font-family: 'Baloo 2', 'Segoe UI', cursive, sans-serif; }
-  .page-card { scroll-margin-top: 90px; }
-  .listen-btn.playing { background: #059669 !important; }
-  .page-card.reading { outline: 4px solid #10b981; outline-offset: 2px; }
-  .prompt-box { background: #e0f2fe; border: 2px dashed #0284c7; }
+  body{font-family:'Nunito',sans-serif;background:linear-gradient(180deg,#FFF9F0 0%,#FDF3E3 55%,#FBEEDD 100%);color:#334155}
+  .brand-font{font-family:'Baloo 2',cursive}
+  .page-text{white-space:pre-line;color:#5B3A29;font-size:clamp(1.15rem,4.2vw,1.45rem)!important;line-height:1.65!important}
+  .dot{width:1.9rem;height:1.9rem;border-radius:9999px;font-size:.72rem;font-weight:800;background:#fff;border:1px solid #E7DCC8;color:#8A6D4F;transition:all .15s}
+  .dot:hover{border-color:#B45309;color:#B45309}
+  .dot.active{background:#059669;border-color:#059669;color:#fff}
+  input[type=range]{accent-color:#059669}
 </style>
-<link rel="stylesheet" href="livre-unifie.css?v=20261224-2">
+<link rel="stylesheet" href="livre-unifie.css?v=20261231-1">
 <link rel="icon" href="favicon.ico" sizes="any"></head>
-<body class="bg-sky-50 text-slate-800">
-
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur shadow-sm">
-  <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-    <a href="index.html" class="brand-font font-black text-xl sm:text-2xl text-slate-800">🌨️ LGMDesign35</a>
-    <nav class="flex gap-2 text-sm">
-      <a href="livres.html" class="px-3 py-2 rounded-full bg-slate-100 hover:bg-slate-200 font-bold">← Tous les livres</a>
-      <a href="pdf/adam-tempete-de-neige.pdf" class="px-3 py-2 rounded-full bg-sky-600 text-white hover:bg-sky-700 font-bold" download>📄 PDF</a>
-    </nav>
+<body class="min-h-screen">
+<header class="max-w-3xl mx-auto px-4 pt-6">
+  <a href="livres.html" class="inline-flex items-center gap-1 text-sm font-bold text-emerald-700 hover:text-emerald-900">← Tous les livres</a>
+  <div class="text-center mt-4">
+    <div class="text-5xl mb-2">🌨️📖</div>
+    <h1 class="brand-font text-3xl sm:text-4xl font-black text-slate-800">Adam et la tempête de neige</h1>
+    <p class="text-sm sm:text-base text-slate-600 mt-3 max-w-xl mx-auto">Une histoire d'Adam et ses amis, à lire, à écouter et à jouer ensemble.</p>
+    <div class="flex flex-wrap justify-center gap-2 mt-4">
+      <span class="px-3 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-full">📖 14 pages</span>
+      <span class="px-3 py-1 bg-sky-100 text-sky-800 text-xs font-bold rounded-full">🎧 Lecture page par page</span>
+      <span class="px-3 py-1 bg-violet-100 text-violet-800 text-xs font-bold rounded-full">🧒 4 à 6 ans — série Adam et ses amis</span>
+      <span class="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full">🎁 100 % gratuit</span>
+    </div>
   </div>
 </header>
 
-<main class="max-w-3xl mx-auto px-4 pb-16">
-
-  <!-- Cover / intro -->
-  <section class="text-center pt-8">
-    <span class="inline-block bg-sky-100 text-sky-700 font-bold text-sm px-4 py-1 rounded-full">🌨️ Hiver • 4 à 6 ans • Gratuit</span>
-    <h1 class="brand-font font-black text-4xl sm:text-5xl mt-4 leading-tight">Adam et la tempête de neige</h1>
-    <p class="text-lg text-slate-600 mt-2">Une histoire d'Adam et ses amis, à lire, à écouter et à jouer ensemble.</p>
-    <img src="images/adam-tempete-de-neige/page-01.jpg" alt="Adam et la tempête de neige — couverture" class="w-full rounded-3xl mt-6 shadow-lg border border-sky-200">
-
-    <!-- Voice + interactive controls -->
-    <div class="bg-white rounded-3xl shadow border border-sky-200 p-5 mt-6 text-left">
-      <h2 class="brand-font font-black text-xl">🎧 Lecture audio interactive — français québécois</h2>
-      <p class="text-sm text-slate-600 mt-1">Une narration lente et claire, page par page, avec un vrai vent de tempête et de vrais applaudissements. À chaque page, une petite question invite votre enfant à répondre, à montrer et à répéter — on continue ensemble !</p>
-      <div class="flex flex-wrap justify-center gap-3 mt-5">
-        <button onclick="speakAll(this)" class="listen-btn px-6 py-3 rounded-full bg-emerald-600 text-white font-black text-lg shadow hover:bg-emerald-700">🔊 Tout écouter</button>
-        <button onclick="stopSpeaking()" class="px-6 py-3 rounded-full bg-slate-200 font-black text-lg hover:bg-slate-300">⏹ Arrêter</button>
-        <a href="pdf/adam-tempete-de-neige.pdf" class="px-6 py-3 rounded-full bg-sky-600 text-white font-black text-lg shadow hover:bg-sky-700" download>⬇ Télécharger le PDF</a>
-      </div>
-      <label class="flex items-center justify-center gap-2 mt-4 font-bold text-sm cursor-pointer">
-        <input type="checkbox" id="interactive-toggle" checked class="w-5 h-5 accent-emerald-600">
-        Mode interactif : poser une question à l'enfant après chaque page
-      </label>
+<main class="max-w-3xl mx-auto px-4 pb-10">
+  <article class="bg-white rounded-3xl shadow-xl border border-amber-100 mt-6 overflow-hidden">
+    <div id="imgWrap" class="bg-[#FFF6E9]">
+      <img id="pageImg" src="" alt="Illustration de la page" class="w-full aspect-square object-cover">
     </div>
-  </section>
+    <div class="bg-[#FFF9F0] px-5 sm:px-8 py-6">
+      <p id="pageText" class="page-text brand-font font-bold text-center"></p>
+      <div id="promptBox" class="bg-amber-50 border-2 border-dashed border-amber-300 rounded-2xl p-4 mt-5 text-center">
+        <p class="font-bold text-amber-800">💬 À toi de jouer !</p>
+        <p id="promptText" class="text-slate-700 mt-1"></p>
+        <button id="btnPrompt" class="mt-3 px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm rounded-xl shadow transition-all">🔊 Écouter la question</button>
+      </div>
+    </div>
+    <div class="px-5 sm:px-8 pb-5">
+      <div id="listenBar" class="bg-emerald-50 border border-emerald-100 rounded-2xl px-4 py-4">
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button id="btnPage" class="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm rounded-xl shadow transition-all">🔊 Écouter cette page</button>
+          <button id="btnStory" class="px-4 py-2.5 bg-red-500 hover:bg-red-600 text-white font-bold text-sm rounded-xl shadow transition-all">▶ Écoute l'histoire</button>
+        </div>
+        <div class="flex items-center gap-3 mt-3">
+          <span id="tCur" class="text-xs font-bold text-slate-500 w-10 text-right">0:00</span>
+          <input id="seek" type="range" min="0" max="100" value="0" class="flex-1">
+          <span id="tDur" class="text-xs font-bold text-slate-500 w-10">0:00</span>
+        </div>
+        <p id="status" class="text-center text-xs font-bold text-emerald-800 mt-2">Prêt à écouter 🎧</p>
+        <label class="flex items-center justify-center gap-2 mt-3 font-bold text-sm cursor-pointer text-slate-600">
+          <input type="checkbox" id="interactive-toggle" checked class="w-5 h-5 accent-emerald-600">
+          Mode interactif : poser une question à l'enfant après chaque page
+        </label>
+      </div>
+      <div class="flex items-center justify-between mt-5">
+        <button id="btnPrev" class="px-4 py-2.5 bg-white border-2 border-amber-200 hover:border-amber-400 text-amber-800 font-bold text-sm rounded-xl transition-all disabled:opacity-40">← Précédent</button>
+        <span id="counter" class="brand-font font-black text-slate-600 text-sm">Page 1 / 14</span>
+        <button id="btnNext" class="px-4 py-2.5 bg-white border-2 border-amber-200 hover:border-amber-400 text-amber-800 font-bold text-sm rounded-xl transition-all disabled:opacity-40">Suivant →</button>
+      </div>
+      <div id="dots" class="flex flex-wrap justify-center gap-1.5 mt-4"></div>
+    </div>
+  </article>
 
-  <!-- Story pages -->
-  <section id="pages" class="mt-10 space-y-8"></section>
-
+  <div class="text-center mt-6 space-y-3">
+    <a href="pdf/adam-tempete-de-neige.pdf" download class="inline-block px-5 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm rounded-2xl shadow transition-all">⬇ Télécharger le PDF du livre</a>
+    <p><a href="livres.html" class="inline-block px-5 py-3 bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm rounded-2xl shadow">← Tous les livres</a></p>
+  </div>
   <!-- Lire avec son enfant -->
   <section class="bg-white rounded-3xl shadow-xl border border-amber-100 mt-10 px-5 sm:px-8 py-6">
     <h2 class="brand-font text-2xl font-black text-slate-800 text-center">💬 Lire avec son enfant</h2>
@@ -99,19 +120,24 @@
     <h3 class="brand-font font-black text-emerald-700 mt-5">À jaser ensemble</h3>
     <p class="mt-2 text-sm sm:text-base text-slate-700">Rester au chaud et s'entraider : parlez d'une fois où votre famille a aidé un voisin, ou où quelqu'un vous a aidés. Ensemble, même une tempête devient plus douce.</p>
   </section>
-  <section class="bg-white rounded-3xl shadow border border-sky-200 mt-10 px-5 sm:px-8 py-6">
+  <section class="bg-white rounded-3xl shadow border border-amber-100 mt-10 px-5 sm:px-8 py-6">
     <h2 class="brand-font text-2xl font-black text-slate-800 text-center">À propos de ce livre</h2>
     <p class="text-sm sm:text-base text-slate-700 mt-3">« Adam et la tempête de neige » est un livre de la série Adam et ses amis, pour les enfants de 4 à 6 ans. Quand la tempête arrive, Adam et ses amis restent bien au chaud, s'entraident, puis dégagent le chemin de Mamie, la voisine. Écrit par LGMDesign35. © LGMDesign35.</p>
     <p class="text-sm text-slate-600 mt-2">Vent (page 3) : enregistrement « Howling wind.ogg » par Tvabutzku1234, Wikimedia Commons, licence CC0 (domaine public). Applaudissements (page 13) : enregistrement « 277021 sandermotions applause-2.wav » par Sandermotions, Wikimedia Commons, domaine public (CC0).</p>
   </section>
   <!-- Closing -->
-  <section class="text-center mt-12 bg-white rounded-3xl shadow p-8 border border-sky-200">
+  <section class="text-center mt-12 bg-white rounded-3xl shadow p-8 border border-amber-100">
     <h2 class="brand-font font-black text-3xl">Après la tempête, le soleil revient ! 🌨️</h2>
     <p class="text-lg text-slate-600 mt-2">Merci d'avoir lu cette histoire avec Adam et ses amis.</p>
     <p class="text-sm text-slate-500 mt-6">Livre gratuit à lire et à écouter • lgmdesign35.com</p>
   </section>
 </main>
 
+<footer class="border-t border-amber-200/60 py-6 text-center text-xs text-slate-500">
+  <p>© LGMDesign35 — Adam et ses amis • Histoires pour enfants de 0 à 6 ans • <a href="index.html" class="font-bold text-emerald-700">lgmdesign35.com</a></p>
+</footer>
+
+<audio id="pa" preload="metadata"></audio>
 <script>
 const PAGES = [
   { img: "images/adam-tempete-de-neige/page-01.jpg", aud: "audio/adam-tempete-de-neige/page-01.mp3", text: "Adam et la tempête de neige. Un livre d'Adam et ses amis, par LGMDesign35.", prompt: "Tu vois qui sur la couverture ? Nomme les amis d'Adam !", rate: 0.85, pitch: 1.0 },
@@ -129,176 +155,46 @@ const PAGES = [
   { img: "images/adam-tempete-de-neige/page-13.jpg", aud: "audio/adam-tempete-de-neige/page-13.mp3", text: "Après le travail, tout le monde boit un chocolat chaud. Bravo, les amis ! Ensemble, on a traversé la tempête.", prompt: "Applaudis avec les amis : bravo, bravo !", rate: 0.85, pitch: 1.0 },
   { img: "images/adam-tempete-de-neige/page-14.jpg", aud: "audio/adam-tempete-de-neige/page-14.mp3", text: "Après la tempête, le soleil revient toujours. Et avec des amis, même l'hiver est doux. À bientôt, les amis !", prompt: "Dis au revoir à Adam et à ses amis : à bientôt !", rate: 0.85, pitch: 1.0 }
 ];
-
-const container = document.getElementById('pages');
-PAGES.forEach((p, i) => {
-  const card = document.createElement('article');
-  card.className = 'page-card bg-white rounded-3xl shadow border border-sky-200 overflow-hidden';
-  card.id = 'page-' + i;
-  card.innerHTML =
-    '<img src="' + p.img + '" alt="Page ' + (i + 1) + ' — Adam et la tempête de neige" class="w-full" loading="lazy">' +
-    '<div class="p-5 sm:p-6">' +
-      '<p class="text-lg leading-relaxed">' + p.text + '</p>' +
-      '<div class="prompt-box rounded-2xl p-4 mt-4">' +
-        '<p class="font-bold text-sky-800">💬 À toi de jouer !</p>' +
-        '<p class="text-slate-700 mt-1">' + p.prompt + '</p>' +
-        '<button onclick="speakPrompt(' + i + ', this)" class="mt-3 px-4 py-2 rounded-full bg-sky-500 text-white font-black text-sm shadow hover:bg-sky-600">🔊 Écouter la question</button>' +
-      '</div>' +
-      '<div class="flex items-center justify-between mt-4">' +
-        '<button onclick="speakPage(' + i + ', this)" class="listen-btn px-5 py-2.5 rounded-full bg-emerald-600 text-white font-black shadow hover:bg-emerald-700">🔊 Écouter la page</button>' +
-        '<span class="text-sm font-bold text-slate-400">Page ' + (i + 1) + ' / 14</span>' +
-      '</div>' +
-    '</div>';
-  container.appendChild(card);
-});
-
-/* ---- Québec French voice selection (silent — best voice picked automatically) ---- */
-let chosenVoice = null;
-function scoreVoice(v) {
-  const lang = (v.lang || '').toLowerCase();
-  const name = (v.name || '').toLowerCase();
-  let s = 0;
-  if (lang === 'fr-ca' || lang === 'fr_ca') s += 100;
-  else if (lang.startsWith('fr-ca')) s += 90;
-  else if (lang === 'fr-fr' || lang === 'fr_fr') s += 40;
-  else if (lang.startsWith('fr')) s += 20;
-  if (name.includes('canada') || name.includes('québec') || name.includes('quebec')) s += 50;
-  if (name.includes('google français (canada)') || name.includes('french (canada)')) s += 40;
-  if (name.includes('amelie') || name.includes('chloe') || name.includes('marie')) s += 5;
-  if (v.default) s += 2;
-  return s;
-}
-function refreshVoices() {
-  if (!('speechSynthesis' in window)) return;
-  const voices = speechSynthesis.getVoices().filter(v => (v.lang || '').toLowerCase().startsWith('fr'));
-  if (!voices.length) { chosenVoice = null; return; }
-  voices.sort((a, b) => scoreVoice(b) - scoreVoice(a));
-  chosenVoice = voices[0];
-}
-if ('speechSynthesis' in window) {
-  refreshVoices();
-  speechSynthesis.onvoiceschanged = refreshVoices;
-}
-
-/* ---- Expressive storytelling (a storyteller, not a robot) ---- */
-/* The voice changes with the emotion: exclamations lift it, questions lift
-   it a little, quiet words lower it, and dialogue sounds like a child.
-   Sentences are spoken one by one with a small dramatic pause between them. */
-let stopAll = false;
-let speakSeq = 0;
-function beginSpeech() {
-  speakSeq++;
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
-  return speakSeq;
-}
-function setPlaying(btn) {
-  document.querySelectorAll('.listen-btn.playing').forEach(b => b.classList.remove('playing'));
-  if (btn) { btn.classList.add('playing'); }
-}
-function clearReading() {
-  document.querySelectorAll('.page-card.reading').forEach(c => c.classList.remove('reading'));
-}
-function sentenceMood(s) {
-  const t = s.toLowerCase();
-  if (/chut|dors bien|bonne nuit|doucement|magique|murmure/.test(t)) return { pitch: -0.1, rate: -0.08 };
-  if (s.trim().endsWith('!')) return { pitch: 0.12, rate: 0.03 };
-  if (s.trim().endsWith('?')) return { pitch: 0.08, rate: 0 };
-  if (s.indexOf('«') >= 0) return { pitch: 0.06, rate: 0.02 };
-  return { pitch: 0, rate: 0 };
-}
-function splitSentences(text) {
-  const parts = text.match(/[^.!?]+[.!?]+["»\s]*/g);
-  return parts ? parts.map(function(s){ return s.trim(); }).filter(Boolean) : [text];
-}
-function speakOne(text, rate, pitch) {
-  return new Promise(function(resolve) {
-    if (!('speechSynthesis' in window)) { resolve(); return; }
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'fr-CA';
-    if (chosenVoice) u.voice = chosenVoice;
-    u.rate = Math.min(1.4, Math.max(0.5, rate || 0.9));
-    u.pitch = Math.min(1.25, Math.max(0.85, pitch || 1));
-    u.onend = function() { resolve(); };
-    u.onerror = function() { resolve(); };
-    speechSynthesis.speak(u);
-  });
-}
-async function speakExpressive(text, baseRate, basePitch, seq) {
-  const sentences = splitSentences(text);
-  for (let i = 0; i < sentences.length; i++) {
-    if (seq !== speakSeq) return;
-    const mood = sentenceMood(sentences[i]);
-    await speakOne(sentences[i], (baseRate || 0.9) + mood.rate, (basePitch || 1) + mood.pitch);
-    if (seq !== speakSeq) return;
-    const pause = sentences[i].trim().endsWith('!') ? 350 : 200;
-    await new Promise(function(r){ setTimeout(r, pause); });
-  }
-}
-let currentAudio = null;
-function playRecorded(src, seq) {
-  return new Promise(function(resolve) {
-    if (currentAudio) { currentAudio.pause(); currentAudio = null; }
-    const a = new Audio(src);
-    currentAudio = a;
-    a.onended = function() { if (currentAudio === a) currentAudio = null; resolve(); };
-    a.onerror = function() { if (currentAudio === a) currentAudio = null; resolve(); };
-    a.play().catch(function() { resolve(); });
-  });
-}
-function speakPage(i, btn) {
-  if (!('speechSynthesis' in window)) { alert("La lecture audio n'est pas disponible sur cet appareil."); return; }
-  stopAll = true;
-  const seq = beginSpeech();
-  clearReading();
-  setPlaying(btn);
-  const card = document.getElementById('page-' + i);
-  if (card) card.classList.add('reading');
-  playRecorded(PAGES[i].aud, seq).then(function() {
-    setPlaying(null);
-    if (card) card.classList.remove('reading');
-  });
-}
-function speakPrompt(i, btn) {
-  if (!('speechSynthesis' in window)) { alert("La lecture audio n'est pas disponible sur cet appareil."); return; }
-  const seq = beginSpeech();
-  speakExpressive(PAGES[i].prompt, 0.95, 1.15, seq);
-}
-async function speakAll(btn) {
-  if (!('speechSynthesis' in window)) { alert("La lecture audio n'est pas disponible sur cet appareil."); return; }
-  stopAll = false;
-  const seq = beginSpeech();
-  clearReading();
-  setPlaying(btn);
-  const interactive = document.getElementById('interactive-toggle').checked;
-  for (let i = 0; i < PAGES.length; i++) {
-    if (stopAll || seq !== speakSeq) break;
-    const card = document.getElementById('page-' + i);
-    if (card) {
-      clearReading();
-      card.classList.add('reading');
-      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    await playRecorded(PAGES[i].aud, seq);
-    if (stopAll || seq !== speakSeq) break;
-    if (interactive) {
-      await new Promise(function(r){ setTimeout(r, 400); });
-      await speakExpressive(PAGES[i].prompt, 0.95, 1.15, seq);
-      await new Promise(function(r){ setTimeout(r, 1200); });
-    }
-    if (stopAll || seq !== speakSeq) break;
-  }
-  clearReading();
-  setPlaying(null);
-}
-function stopSpeaking() {
-  stopAll = true;
-  speakSeq++;
-  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
-  setPlaying(null);
-  clearReading();
-}
+const au=document.getElementById('pa');
+const imgEl=document.getElementById('pageImg'),txtEl=document.getElementById('pageText'),
+counter=document.getElementById('counter'),btnPrev=document.getElementById('btnPrev'),btnNext=document.getElementById('btnNext'),
+btnPage=document.getElementById('btnPage'),btnStory=document.getElementById('btnStory'),seek=document.getElementById('seek'),
+tCur=document.getElementById('tCur'),tDur=document.getElementById('tDur'),statusEl=document.getElementById('status'),
+dotsEl=document.getElementById('dots'),promptText=document.getElementById('promptText'),btnPrompt=document.getElementById('btnPrompt'),
+toggle=document.getElementById('interactive-toggle');
+let cur=0,story=false,seq=0;
+PAGES.forEach((p,i)=>{const b=document.createElement('button');b.className='dot';b.textContent=i+1;b.title='Page '+(i+1);b.onclick=()=>go(i);dotsEl.appendChild(b);});
+function fmt(t){if(!isFinite(t))return'0:00';t=Math.max(0,Math.floor(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');}
+let voice=null;
+function pickVoice(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices().filter(v=>(v.lang||'').toLowerCase().startsWith('fr'));vs.sort((a,b)=>((b.lang.toLowerCase()==='fr-ca')-(a.lang.toLowerCase()==='fr-ca')));voice=vs[0]||null;}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function speak(text,done){if(!('speechSynthesis' in window)){if(done)done();return;}const my=++seq;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='fr-CA';if(voice)u.voice=voice;u.rate=0.85;u.onend=()=>{if(my===seq&&done)done();};u.onerror=()=>{if(my===seq&&done)done();};speechSynthesis.speak(u);}
+function stopAll(){seq++;au.pause();if('speechSynthesis' in window)speechSynthesis.cancel();}
+function afterPage(){if(toggle.checked&&PAGES[cur].prompt){statusEl.textContent='💬 À toi de jouer !';speak(PAGES[cur].prompt,()=>{if(story)advance();});}else if(story)advance();}
+function advance(){if(cur<PAGES.length-1){cur++;render(true);}else{story=false;btnStory.textContent="▶ Écoute l'histoire";statusEl.textContent='🎉 Fin de l\u2019histoire — Bravo !';}}
+function playPage(){const p=PAGES[cur];stopAll();statusEl.textContent=(story?'📖 Écoute de l\u2019histoire':'🔊 Lecture')+' : page '+(cur+1)+' sur '+PAGES.length;
+  if(p.aud){au.src=p.aud;au.load();au.play().catch(()=>{});}
+  else speak(p.text,()=>{btnPage.textContent='🔊 Écouter cette page';afterPage();});}
+function render(play){const p=PAGES[cur];stopAll();imgEl.src=p.img;txtEl.textContent=p.text;promptText.textContent=p.prompt||'';
+  counter.textContent='Page '+(cur+1)+' / '+PAGES.length;btnPrev.disabled=cur===0;btnNext.disabled=cur===PAGES.length-1;
+  [...dotsEl.children].forEach((d,i)=>d.classList.toggle('active',i===cur));
+  seek.value=0;tCur.textContent='0:00';tDur.textContent='0:00';
+  btnPage.textContent='🔊 Écouter cette page';btnStory.textContent=story?'⏸ Arrêter l\u2019écoute':"▶ Écoute l'histoire";
+  statusEl.textContent='Prêt à écouter 🎧';if(play)playPage();}
+function go(i){cur=Math.max(0,Math.min(PAGES.length-1,i));render(story);}
+btnPrev.onclick=()=>go(cur-1);btnNext.onclick=()=>go(cur+1);
+btnPrompt.onclick=()=>{stopAll();speak(PAGES[cur].prompt);};
+btnPage.onclick=()=>{if(PAGES[cur].aud&&!au.paused){au.pause();btnPage.textContent='🔊 Écouter cette page';statusEl.textContent='⏸ Pause — page '+(cur+1);return;}
+  if('speechSynthesis' in window&&speechSynthesis.speaking){stopAll();btnPage.textContent='🔊 Écouter cette page';return;}
+  story=false;btnStory.textContent="▶ Écoute l'histoire";btnPage.textContent='⏸ Pause';playPage();};
+btnStory.onclick=()=>{story=!story;if(story){render(true);}else{stopAll();btnStory.textContent="▶ Écoute l'histoire";statusEl.textContent='⏸ Pause — page '+(cur+1);}};
+au.addEventListener('loadedmetadata',()=>{tDur.textContent=fmt(au.duration);});
+au.addEventListener('timeupdate',()=>{if(au.duration)seek.value=(au.currentTime/au.duration)*100;tCur.textContent=fmt(au.currentTime);});
+seek.addEventListener('input',()=>{if(au.duration)au.currentTime=(seek.value/100)*au.duration;});
+au.addEventListener('ended',()=>{btnPage.textContent='🔊 Écouter cette page';afterPage();});
+let tx=null;imgEl.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+imgEl.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(dx<-40)go(cur+1);else if(dx>40)go(cur-1);tx=null;},{passive:true});
+render(false);
 </script>
-<script data-goatcounter="https://lgmdesign35.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
