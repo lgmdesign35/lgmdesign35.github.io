@@ -1240,6 +1240,13 @@ aBuild();
       <div id="game-memory" class="hidden bg-purple-50 rounded-3xl border-4 border-purple-300 p-6 shadow-xl text-center space-y-4 flex-col">
         <div class="bg-white rounded-2xl p-3 inline-block shadow border border-purple-200"><h3 class="text-xl font-bold text-purple-800">Trouve toutes les paires de couleurs identiques ! 🧠</h3></div>
         <div id="memory-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-4 max-w-lg mx-auto w-full"></div>
+        <p id="memory-pairs-count" class="font-extrabold text-purple-800">Paires trouvées : 0 / 6</p>
+        <div id="memory-win" class="hidden bg-emerald-50 border-4 border-emerald-400 rounded-3xl p-5 shadow-xl">
+          <div class="text-5xl mb-2">🏆🎉</div>
+          <p class="text-2xl font-black text-emerald-800">Bravo, champion !</p>
+          <p class="font-bold text-emerald-700 mt-1">Tu as trouvé toutes les paires de couleurs !</p>
+          <button onclick="initMemoryGame()" class="mt-4 px-6 py-3 min-h-[48px] bg-emerald-500 hover:bg-emerald-600 text-white text-lg font-black rounded-2xl shadow btn-bounce">🔄 Rejouer</button>
+        </div>
       </div>
 
       <div id="game-sort" class="hidden bg-emerald-50 rounded-3xl border-4 border-emerald-300 p-4 sm:p-6 shadow-xl flex-col justify-between min-h-[450px]">
@@ -2560,7 +2567,7 @@ function nextBalloonRound(){
 var memoryColors=['#ef4444','#3b82f6','#22c55e','#eab308','#a855f7','#f97316'];
 var flippedCards=[],matchedPairs=0;
 function initMemoryGame(){
-  var grid=document.getElementById('memory-grid');grid.innerHTML='';flippedCards=[];matchedPairs=0;
+  var grid=document.getElementById('memory-grid');grid.innerHTML='';flippedCards=[];matchedPairs=0;document.getElementById('memory-win').classList.add('hidden');document.getElementById('memory-pairs-count').innerText='Paires trouvées : 0 / '+memoryColors.length;
   var deck=memoryColors.concat(memoryColors).sort(function(){return Math.random()-0.5;});
   deck.forEach(function(hex){
     var card=document.createElement('div');
@@ -2575,8 +2582,8 @@ function handleMemoryFlip(card){
   playSound('pop');card.style.backgroundColor=card.dataset.color;card.innerHTML='';flippedCards.push(card);
   if(flippedCards.length===2){
     var c1=flippedCards[0],c2=flippedCards[1];
-    if(c1.dataset.color===c2.dataset.color){playSound('cheer');c1.classList.add('matched','border-green-400');c2.classList.add('matched','border-green-400');flippedCards=[];matchedPairs++;addStars(1);
-      if(matchedPairs===memoryColors.length){setTimeout(function(){speakQuebec('Champion ! Tu as trouvé toutes les paires ! 🏆');triggerConfetti();},400);}
+    if(c1.dataset.color===c2.dataset.color){playSound('cheer');c1.classList.add('matched','border-green-400');c2.classList.add('matched','border-green-400');flippedCards=[];matchedPairs++;addStars(1);document.getElementById('memory-pairs-count').innerText='Paires trouvées : '+matchedPairs+' / '+memoryColors.length;
+      if(matchedPairs===memoryColors.length){setTimeout(function(){var w=document.getElementById('memory-win');w.classList.remove('hidden');w.scrollIntoView({behavior:'smooth',block:'center'});speakQuebec('Bravo champion ! Tu as trouvé toutes les paires de couleurs !');triggerConfetti();},400);}
     }else{playSound('wrong');setTimeout(function(){c1.style.backgroundColor='#ffffff';c1.innerHTML='❓';c2.style.backgroundColor='#ffffff';c2.innerHTML='❓';flippedCards=[];},800);}
   }
 }
