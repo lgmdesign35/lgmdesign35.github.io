@@ -155,7 +155,7 @@ audio{border-radius:999px;max-width:100%}
    </header>
 
   <section class="pt-4 pb-2">
-    <img src="images/radio-adam-hero.jpg" alt="Adam et Lapin écoutent la radio près du sapin de Noël" class="w-full rounded-3xl border-4 border-amber-200 shadow-md" loading="lazy">
+    <img src="images/radio-adam-hero.jpg" alt="Adam et Lapin écoutent la radio en hiver au Québec" class="w-full rounded-3xl border-4 border-amber-200 shadow-md" loading="lazy">
     <h1 class="brand-font text-4xl sm:text-5xl font-bold mt-4 text-center" style="color:#7c2d12">📻 Radio Adam</h1>
     <p class="mt-2 font-semibold text-center" style="color:#78716c">Les podcasts d'Adam et Papa, à écouter en continu.</p>
   </section>
@@ -195,7 +195,7 @@ audio{border-radius:999px;max-width:100%}
   <!-- C'est quoi, Radio Adam ? -->
   <section class="mt-8 bg-white rounded-3xl shadow-sm border border-amber-100 p-5 sm:p-6">
     <h2 class="brand-font text-2xl font-semibold" style="color:#7c2d12">🎧 C'est quoi, Radio Adam ?</h2>
-    <p class="font-semibold mt-2 leading-relaxed" style="color:#57534e">Un seul programme à écouter en continu : Adam et Papa racontent, chantent et découvrent le Québec ensemble (les premiers épisodes étaient avec le Père Noël). Appuie sur lecture : tu rejoins le programme en cours, comme une vraie radio. Il enchaîne tout seul, puis recommence du début.</p>
+    <p class="font-semibold mt-2 leading-relaxed" style="color:#57534e">Un seul programme à écouter en continu : Adam et Papa racontent, chantent et découvrent l'hiver québécois ensemble : la patinoire, le grand froid, la forêt et le Carnaval qui s'en vient. Appuie sur lecture : tu rejoins le programme en cours, comme une vraie radio. Il enchaîne tout seul, puis recommence du début.</p>
   </section>
 
   <!-- Écouter ailleurs : Spotify -->
@@ -236,9 +236,9 @@ var TRACKS=[
 {id:'au-revoir',t:'Au revoir, les amis !',k:'Chanson',papa:false,src:'audio/podcast/au-revoir.mp3',tile:'👋',bg:'linear-gradient(135deg,#fde68a,#fef3c7)',d:117.66,link:null},
 {id:'adam-fin',t:'À lundi prochain !',k:'Adam',papa:false,src:'audio/podcast/adam-fin-lundi.mp3',tile:'⭐',bg:'linear-gradient(135deg,#fde68a,#fca5a5)',d:6.48,link:null}
 ];
-var PROG={0:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],1:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],2:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],3:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],4:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],5:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],6:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]};
+var PROG={0:[15,18,11,17,16,9,13,3,2,8,6,12,0,1,4,5,7,10,14,19,20],1:[15,18,11,17,16,9,13,3,2,8,6,12,0,1,4,5,7,10,14,19,20],2:[15,18,11,17,16,9,13,3,2,8,6,12,0,1,4,5,7,10,14,19,20],3:[15,18,11,17,16,9,13,3,2,8,6,12,0,1,4,5,7,10,14,19,20],4:[15,18,11,17,16,9,13,3,2,8,6,12,0,1,4,5,7,10,14,19,20],5:[15,18,11,17,16,9,13,3,2,8,6,12,0,1,4,5,7,10,14,19,20],6:[15,18,11,17,16,9,13,3,2,8,6,12,0,1,4,5,7,10,14,19,20]};
 var DAYS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
-var FULL=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+var FULL=[15,18,11,17,16,9,13,3,2,8,6,12,0,1,4,5,7,10,14,19,20];
 var A=document.getElementById('player');
 var queue=FULL.slice(),qi=-1;
 var pendingSeek=null;
