@@ -233,11 +233,11 @@ audio{border-radius:999px;max-width:100%}
 <body class="text-slate-800 flex flex-col min-h-screen overflow-x-hidden">
 
 <!-- PROMO-BAR:BEGIN — Bandeau saisonnier, mis à jour chaque saison -->
-<div id="promo-bar" class="bg-gradient-to-r from-sky-700 via-sky-600 to-teal-600 text-white">
+<div id="promo-bar" class="bg-gradient-to-r from-red-700 via-red-600 to-green-700 text-white">
   <div class="max-w-6xl mx-auto px-3 py-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center">
-    <span id="promo-text" class="text-xs sm:text-sm font-bold">❄️ L’hiver au Québec : des histoires douces à lire et à écouter en famille</span>
-    <span id="promo-btns" class="contents"><a href="adam-tempete-de-neige.html" class="px-3 py-1 bg-white text-sky-700 text-xs font-black rounded-full shadow pop-btn whitespace-nowrap">❄️ La tempête de neige (4-6 ans)</a>
-    <a href="bibliotheque.html" class="px-3 py-1 bg-white/20 border border-white/60 text-white text-xs font-black rounded-full pop-btn whitespace-nowrap">📚 La bibliothèque · 15 livres</a></span>
+    <span id="promo-text" class="text-xs sm:text-sm font-bold">🎉 Bonne année 2027 ! Nos livres de Noël sont à lire et à écouter en famille 🎁</span>
+    <span id="promo-btns" class="contents"><a href="etoile-de-noel.html" class="px-3 py-1 bg-white text-red-700 text-xs font-black rounded-full shadow pop-btn whitespace-nowrap">⭐ L'étoile de Noël (4-6 ans)</a>
+    <a href="bebe-adam-noel.html" class="px-3 py-1 bg-white/20 border border-white/60 text-white text-xs font-black rounded-full pop-btn whitespace-nowrap">👶 Le premier Noël de Bébé Adam (0-3 ans)</a></span>
     <button onclick="document.getElementById('promo-bar').style.display='none'" aria-label="Fermer" class="text-white/80 hover:text-white font-black text-sm leading-none px-1">✕</button>
   </div>
 </div>
@@ -325,7 +325,13 @@ audio{border-radius:999px;max-width:100%}
   </div>
   <p class="text-center text-sm sm:text-base font-bold text-slate-600">15 livres à lire et à écouter, des jeux et des coloriages en français québécois pour les 0 à 6 ans.</p>
 
-  <!-- ===== Lecteur audio enregistré (voix Aria) ===== -->
+  <!-- Carte des fêtes (saisonnier, retirer après les fêtes) -->
+  <a href="carte-des-fetes.html" class="block overflow-hidden rounded-3xl shadow-lg border-4 border-white pop-btn" aria-label="Voir la carte des fêtes d'Adam et ses amis">
+    <img src="images/carte-joyeuses-fetes.jpg" alt="Joyeuses Fêtes ! Adam, Lapin, Castor et Orignal dans la neige au Québec" class="w-full block h-56 sm:h-80 object-contain" style="background:#fdf6e9" loading="lazy">
+    <span class="flex items-center justify-center gap-2 bg-red-600 text-white brand-font font-black text-base sm:text-xl min-h-[48px] px-4 py-2 text-center">🎉 Bonne année 2027 ! Voir notre carte des fêtes →</span>
+  </a>
+
+<!-- ===== Lecteur audio enregistré (voix Aria) ===== -->
 <style>
 #a-card{scroll-margin-top:90px}
 .a-chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid #dbeafe;color:#1e3a5f;font-weight:800;font-size:12.5px;border-radius:9999px;padding:6px 11px;cursor:pointer;font-family:inherit}
@@ -703,7 +709,7 @@ var lmGreet=document.querySelector('#lm-log .lm-bot');if(lmGreet)lmAttachSpk(lmG
 <script>
 /* ===== PROMO BAR : un message différent toutes les 30 minutes ===== */
 var PROMO_MSGS=[
- {g:'bg-gradient-to-r from-sky-700 via-sky-600 to-teal-600',h:'etoile-de-noel.html',t:'❄️ L’hiver au Québec : des histoires douces à lire et à écouter en famille',b:[{t:'⭐ L’étoile de Noël (4-6 ans)',h:'etoile-de-noel.html',c:'px-3 py-1 bg-white text-red-700 text-xs font-black rounded-full shadow pop-btn whitespace-nowrap'},{t:'📚 La bibliothèque · 15 livres',h:'bebe-adam-noel.html',c:'px-3 py-1 bg-white/20 border border-white/60 text-white text-xs font-black rounded-full pop-btn whitespace-nowrap'}]},
+ {g:'bg-gradient-to-r from-red-700 via-red-600 to-green-700',h:'etoile-de-noel.html',t:'🎉 Bonne année 2027 ! Nos livres de Noël sont à lire et à écouter en famille 🎁',b:[{t:'⭐ L’étoile de Noël (4-6 ans)',h:'etoile-de-noel.html',c:'px-3 py-1 bg-white text-red-700 text-xs font-black rounded-full shadow pop-btn whitespace-nowrap'},{t:'👶 Le premier Noël de Bébé Adam (0-3 ans)',h:'bebe-adam-noel.html',c:'px-3 py-1 bg-white/20 border border-white/60 text-white text-xs font-black rounded-full pop-btn whitespace-nowrap'}]},
  {g:'bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500',t:'📖 Des livres gratuits à lire et à écouter !',go:'semaine',b:[{t:'⭐ Voir les livres',go:'semaine',c:'px-3 py-1 bg-white text-orange-700 text-xs font-black rounded-full shadow pop-btn whitespace-nowrap'}]},
  {g:'bg-gradient-to-r from-violet-600 via-purple-500 to-fuchsia-500',go:'perso',t:'✨ Une histoire avec le prénom de ton enfant : 40 histoires personnalisées à écouter, en plus des 15 livres !',b:[{t:'✨ Créer mon histoire',go:'perso',c:'px-3 py-1 bg-white text-violet-700 text-xs font-black rounded-full shadow pop-btn whitespace-nowrap'}]},
  {g:'bg-gradient-to-r from-emerald-600 via-teal-500 to-cyan-500',go:'scenes',t:'👆 22 scènes interactives pour les tout-petits : touche, écoute, découvre !',b:[{t:'👆 Explorer les scènes',go:'scenes',c:'px-3 py-1 bg-white text-emerald-700 text-xs font-black rounded-full shadow pop-btn whitespace-nowrap'}]},
@@ -742,5 +748,5 @@ setInterval(tick,5000);
 })();
 </script>
 
-</body>
+<script src="christmas.js" defer></script></body>
 </html>
