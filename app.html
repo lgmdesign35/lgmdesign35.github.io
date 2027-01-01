@@ -1237,15 +1237,28 @@ aBuild();
         <div id="balloon-container" class="relative w-full h-[350px] my-4 overflow-hidden"></div>
       </div>
 
-      <div id="game-memory" class="hidden bg-purple-50 rounded-3xl border-4 border-purple-300 p-6 shadow-xl text-center space-y-4 flex-col">
-        <div class="bg-white rounded-2xl p-3 inline-block shadow border border-purple-200"><h3 class="text-xl font-bold text-purple-800">Trouve toutes les paires de couleurs identiques ! 🧠</h3></div>
+      <div id="game-memory" class="hidden bg-purple-50 rounded-3xl border-4 border-purple-300 p-4 sm:p-6 shadow-xl text-center space-y-4 flex-col">
+        <div class="bg-white rounded-2xl p-3 inline-block shadow border border-purple-200"><h3 class="text-xl font-bold text-purple-800">🧠 Mémoire des couleurs — le voyage de Lapin 🐰</h3>
+        <p class="text-sm font-bold text-purple-600">50 niveaux, du plus facile au plus difficile !</p></div>
+        <p id="memory-level-title" class="text-lg font-black text-purple-900"></p>
         <div id="memory-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-4 max-w-lg mx-auto w-full"></div>
-        <p id="memory-pairs-count" class="font-extrabold text-purple-800">Paires trouvées : 0 / 6</p>
-        <div id="memory-win" class="hidden bg-emerald-50 border-4 border-emerald-400 rounded-3xl p-5 shadow-xl">
-          <div class="text-5xl mb-2">🏆🎉</div>
-          <p class="text-2xl font-black text-emerald-800">Bravo, champion !</p>
-          <p class="font-bold text-emerald-700 mt-1">Tu as trouvé toutes les paires de couleurs !</p>
-          <button onclick="initMemoryGame()" class="mt-4 px-6 py-3 min-h-[48px] bg-emerald-500 hover:bg-emerald-600 text-white text-lg font-black rounded-2xl shadow btn-bounce">🔄 Rejouer</button>
+        <p id="memory-pairs-count" class="font-extrabold text-purple-800"></p>
+        <details class="bg-white/70 rounded-3xl border-2 border-purple-200 p-3 max-w-lg mx-auto w-full">
+          <summary class="font-black text-purple-800 cursor-pointer min-h-[44px] flex items-center justify-center">🗺️ La carte du voyage (50 niveaux)</summary>
+          <div id="memory-map" class="grid grid-cols-5 gap-2 mt-3 max-h-72 overflow-y-auto p-1"></div>
+          <p class="text-xs font-bold text-purple-500 mt-2">✅ terminé &nbsp; ⭐ niveau actuel &nbsp; 🔒 à débloquer</p>
+        </details>
+        <div id="memory-win" class="hidden fixed inset-0 z-[90] bg-black/50 items-center justify-center p-4">
+          <div class="bg-white rounded-[2rem] border-4 border-emerald-400 p-6 shadow-2xl max-w-sm w-full text-center">
+            <img src="images/mascotte-lapin.png" alt="Lapin qui applaudit" class="w-32 h-32 object-contain mx-auto animate-bounce">
+            <div class="text-4xl">👏🎉👏</div>
+            <p id="memory-win-title" class="text-2xl font-black text-emerald-800 mt-1">Bravo, champion !</p>
+            <p id="memory-win-text" class="font-bold text-emerald-700 mt-1"></p>
+            <div class="flex flex-col gap-3 mt-5">
+              <button id="memory-next-btn" onclick="memoryNextLevel()" class="px-6 py-3 min-h-[52px] bg-emerald-500 hover:bg-emerald-600 text-white text-lg font-black rounded-2xl shadow btn-bounce">➡️ Niveau suivant</button>
+              <button onclick="initMemoryGame(memoryLevel)" class="px-6 py-3 min-h-[52px] bg-amber-400 hover:bg-amber-500 text-amber-950 text-lg font-black rounded-2xl shadow btn-bounce">🔄 Rejouer ce niveau</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -2564,27 +2577,73 @@ function nextBalloonRound(){
     container.appendChild(b);
   })();}
 }
-var memoryColors=['#ef4444','#3b82f6','#22c55e','#eab308','#a855f7','#f97316'];
-var flippedCards=[],matchedPairs=0;
-function initMemoryGame(){
-  var grid=document.getElementById('memory-grid');grid.innerHTML='';flippedCards=[];matchedPairs=0;document.getElementById('memory-win').classList.add('hidden');document.getElementById('memory-pairs-count').innerText='Paires trouvées : 0 / '+memoryColors.length;
-  var deck=memoryColors.concat(memoryColors).sort(function(){return Math.random()-0.5;});
+var memoryPalette=['#ef4444','#3b82f6','#22c55e','#eab308','#a855f7','#f97316','#ec4899','#14b8a6','#92400e','#64748b','#84cc16','#06b6d4'];
+var flippedCards=[],matchedPairs=0,memoryLevel=1,memoryMaxLevel=1,memoryPairs=2,memoryLock=false;
+try{memoryMaxLevel=Math.min(50,Math.max(1,parseInt(localStorage.getItem('lgmMemoireNiveauMax')||'1',10)||1));memoryLevel=Math.min(memoryMaxLevel,Math.max(1,parseInt(localStorage.getItem('lgmMemoireNiveau')||'1',10)||1));}catch(e){}
+function memoryLevelParams(n){return{pairs:Math.min(12,2+Math.floor((n-1)*10/49)),preview:Math.max(0,4-Math.floor((n-1)/10)),flipBack:Math.max(600,1000-(n-1)*8)};}
+function renderMemoryMap(){
+  var map=document.getElementById('memory-map');if(!map)return;map.innerHTML='';
+  for(var n=1;n<=50;n++){(function(n){
+    var b=document.createElement('button');
+    var done=n<memoryMaxLevel||(n===50&&memoryMaxLevel===50&&localStorage.getItem('lgmMemoireFini')==='1');
+    var locked=n>memoryMaxLevel,current=n===memoryLevel;
+    b.innerHTML=locked?'🔒':(done&&!current?'✅':n);
+    b.title='Niveau '+n;b.disabled=locked;
+    b.className='min-h-[48px] rounded-full font-black text-sm shadow border-4 '+(current?'bg-amber-400 border-amber-600 text-amber-950 scale-110':done?'bg-emerald-400 border-emerald-600 text-white':locked?'bg-slate-200 border-slate-300 text-slate-400':'bg-white border-purple-300 text-purple-800');
+    if(Math.floor((n-1)/5)%2===1)b.style.transform=(current?'scale(1.1) ':'')+'translateY(6px)';
+    b.onclick=function(){initMemoryGame(n);};
+    map.appendChild(b);
+  })(n);}
+}
+function initMemoryGame(level){
+  if(level)memoryLevel=Math.min(50,Math.max(1,level));
+  try{localStorage.setItem('lgmMemoireNiveau',String(memoryLevel));}catch(e){}
+  var prm=memoryLevelParams(memoryLevel);memoryPairs=prm.pairs;
+  var grid=document.getElementById('memory-grid');grid.innerHTML='';flippedCards=[];matchedPairs=0;memoryLock=false;
+  var win=document.getElementById('memory-win');win.classList.add('hidden');win.classList.remove('flex');
+  document.getElementById('memory-level-title').innerText='⭐ Niveau '+memoryLevel+' / 50';
+  document.getElementById('memory-pairs-count').innerText='Paires trouvées : 0 / '+memoryPairs;
+  grid.className='grid gap-2 sm:gap-3 max-w-lg mx-auto w-full '+(memoryPairs<=3?'grid-cols-3':memoryPairs<=6?'grid-cols-3 sm:grid-cols-4':'grid-cols-4 sm:grid-cols-6');
+  var colors=memoryPalette.slice(0,memoryPairs);
+  var deck=colors.concat(colors).sort(function(){return Math.random()-0.5;});
   deck.forEach(function(hex){
     var card=document.createElement('div');
-    card.className='w-full h-24 sm:h-28 bg-white rounded-2xl shadow-md border-4 border-purple-200 cursor-pointer flex items-center justify-center text-3xl font-bold btn-bounce';
+    card.className='w-full '+(memoryPairs>8?'h-16 sm:h-20':'h-20 sm:h-24')+' bg-white rounded-2xl shadow-md border-4 border-purple-200 cursor-pointer flex items-center justify-center text-3xl font-bold btn-bounce';
     card.dataset.color=hex;card.innerHTML='❓';
     card.onclick=function(){handleMemoryFlip(card);};
     grid.appendChild(card);
   });
+  renderMemoryMap();
+  if(prm.preview>0){
+    memoryLock=true;
+    document.getElementById('memory-pairs-count').innerText='👀 Regarde bien les couleurs...';
+    Array.prototype.forEach.call(grid.children,function(c){c.style.backgroundColor=c.dataset.color;c.innerHTML='';});
+    setTimeout(function(){
+      Array.prototype.forEach.call(grid.children,function(c){if(!c.classList.contains('matched')){c.style.backgroundColor='#ffffff';c.innerHTML='❓';}});
+      memoryLock=false;
+      document.getElementById('memory-pairs-count').innerText='Paires trouvées : 0 / '+memoryPairs;
+    },prm.preview*1000);
+  }
 }
+function memoryNextLevel(){initMemoryGame(Math.min(50,memoryLevel+1));document.getElementById('game-memory').scrollIntoView({behavior:'smooth',block:'start'});}
 function handleMemoryFlip(card){
-  if(flippedCards.length>=2||card.classList.contains('matched')||flippedCards.indexOf(card)>=0)return;
+  if(memoryLock||flippedCards.length>=2||card.classList.contains('matched')||flippedCards.indexOf(card)>=0)return;
   playSound('pop');card.style.backgroundColor=card.dataset.color;card.innerHTML='';flippedCards.push(card);
   if(flippedCards.length===2){
     var c1=flippedCards[0],c2=flippedCards[1];
-    if(c1.dataset.color===c2.dataset.color){playSound('cheer');c1.classList.add('matched','border-green-400');c2.classList.add('matched','border-green-400');flippedCards=[];matchedPairs++;addStars(1);document.getElementById('memory-pairs-count').innerText='Paires trouvées : '+matchedPairs+' / '+memoryColors.length;
-      if(matchedPairs===memoryColors.length){setTimeout(function(){var w=document.getElementById('memory-win');w.classList.remove('hidden');w.scrollIntoView({behavior:'smooth',block:'center'});speakQuebec('Bravo champion ! Tu as trouvé toutes les paires de couleurs !');triggerConfetti();},400);}
-    }else{playSound('wrong');setTimeout(function(){c1.style.backgroundColor='#ffffff';c1.innerHTML='❓';c2.style.backgroundColor='#ffffff';c2.innerHTML='❓';flippedCards=[];},800);}
+    if(c1.dataset.color===c2.dataset.color){playSound('cheer');c1.classList.add('matched','border-green-400');c2.classList.add('matched','border-green-400');c1.innerHTML='✅';c2.innerHTML='✅';flippedCards=[];matchedPairs++;addStars(1);document.getElementById('memory-pairs-count').innerText='Paires trouvées : '+matchedPairs+' / '+memoryPairs;
+      if(matchedPairs===memoryPairs){setTimeout(function(){
+        if(memoryLevel>=memoryMaxLevel&&memoryLevel<50){memoryMaxLevel=memoryLevel+1;}
+        if(memoryLevel===50){try{localStorage.setItem('lgmMemoireFini','1');}catch(e){}}
+        try{localStorage.setItem('lgmMemoireNiveauMax',String(memoryMaxLevel));}catch(e){}
+        renderMemoryMap();
+        document.getElementById('memory-win-title').innerText=memoryLevel===50?'🏆 Voyage terminé !':'Bravo, champion !';
+        document.getElementById('memory-win-text').innerText=memoryLevel===50?'Lapin applaudit : tu as fini les 50 niveaux !':'Lapin applaudit ! Niveau '+memoryLevel+' terminé. On continue le voyage ?';
+        document.getElementById('memory-next-btn').style.display=memoryLevel===50?'none':'';
+        var w=document.getElementById('memory-win');w.classList.remove('hidden');w.classList.add('flex');
+        speakQuebec('Bravo champion ! Lapin applaudit ! Niveau '+memoryLevel+' terminé !');triggerConfetti();
+      },450);}
+    }else{playSound('wrong');memoryLock=true;setTimeout(function(){c1.style.backgroundColor='#ffffff';c1.innerHTML='❓';c2.style.backgroundColor='#ffffff';c2.innerHTML='❓';flippedCards=[];memoryLock=false;},memoryLevelParams(memoryLevel).flipBack);}
   }
 }
 var sortItems=[
