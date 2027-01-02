@@ -595,11 +595,33 @@ aBuild();
         <img id="sc-bg" src="images/scenes/ferme.jpg" alt="Scène interactive" class="absolute inset-0 w-full h-full object-cover">
         <div id="sc-bubble" class="absolute left-1/2 top-3 -translate-x-1/2 bg-white/95 rounded-full px-5 py-2 shadow-lg font-black text-emerald-700 text-base sm:text-xl whitespace-nowrap z-10">👆 Touche un animal !</div>
         <div id="sc-spots" class="absolute inset-0"></div>
+        <div id="sc-win" class="absolute inset-0 z-20 hidden items-center justify-center" style="background:rgba(255,251,235,.88)">
+          <div class="text-center px-4">
+            <style>@keyframes scLapinJump{0%,100%{transform:translateY(0) rotate(-3deg)}30%{transform:translateY(-26px) rotate(3deg)}55%{transform:translateY(0) rotate(-2deg)}75%{transform:translateY(-14px) rotate(2deg)}}
+@keyframes scClap{0%,100%{transform:scale(1) rotate(-12deg)}50%{transform:scale(1.35) rotate(12deg)}}
+.sc-lapin-jump{animation:scLapinJump .72s ease-in-out infinite;transform-origin:50% 90%}
+.sc-clap{display:inline-block;animation:scClap .36s ease-in-out infinite}
+.sc-clap-r{animation-delay:.18s}
+@media (prefers-reduced-motion:reduce){.sc-lapin-jump,.sc-clap{animation:none}}</style>
+            <div class="flex items-end justify-center gap-1"><span class="sc-clap text-3xl sm:text-4xl" aria-hidden="true">👏</span><img src="images/mascotte-lapin.png" alt="Lapin qui saute et applaudit" class="sc-lapin-jump w-24 h-24 sm:w-32 sm:h-32 object-contain"><span class="sc-clap sc-clap-r text-3xl sm:text-4xl" aria-hidden="true">👏</span></div>
+            <div class="brand-font text-2xl sm:text-3xl font-black text-emerald-700">🎉 Bravo ! Tout découvert !</div>
+            <div id="sc-win-next" class="font-black text-slate-600 mt-1 text-sm sm:text-base"></div>
+            <div class="flex flex-wrap justify-center gap-2 mt-3">
+              <button onclick="scGoNext()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-black px-5 py-3 rounded-full shadow" style="min-height:48px">▶ Scène suivante</button>
+              <button onclick="scStay()" class="bg-white border-2 border-emerald-300 text-emerald-800 font-black px-5 py-3 rounded-full shadow" style="min-height:48px">⏸ Rester ici</button>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="flex items-center justify-between mt-3 px-1">
         <div id="sc-count" class="font-black text-slate-600 text-sm sm:text-base">⭐ Découverts : 0 / 10</div>
-        <button onclick="scReset()" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-black text-sm px-4 py-2 rounded-full transition">🔁 Recommencer</button>
+        <button onclick="scReset()" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-black text-sm px-4 py-2 rounded-full transition" style="min-height:44px">🔁 Recommencer</button>
       </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 mt-2 px-1">
+        <div id="sc-progress" class="font-black text-emerald-700 text-sm sm:text-base"></div>
+        <button id="sc-auto-btn" onclick="scToggleAuto()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-sm px-4 py-2 rounded-full transition" style="min-height:44px" aria-pressed="true">⏩ Automatique : oui</button>
+      </div>
+      <div class="mx-1 mt-2 h-3 rounded-full bg-emerald-100 overflow-hidden"><div id="sc-bar" class="h-full bg-emerald-500 rounded-full transition-all" style="width:0%"></div></div>
     </div>
 
       </div>
@@ -2938,22 +2960,43 @@ if(cpA){
  cpBuild();
 /* ===== SCÈNES TOUCHE ET ÉCOUTE ===== */
 /* SC_DATA : voir donnees-apprendre.js (chargé avant ce script). */
-var scCur='ferme', scFound={}, scA=new Audio();
-function scCount(){var sc=SC_DATA[scCur],n=0;for(var k in scFound[scCur])n++;document.getElementById('sc-count').innerText='⭐ Découverts : '+n+' / '+sc.items.length;}
-function scShow(name,scroll){scCur=name;var sc=SC_DATA[name];document.getElementById('sc-bg').src=sc.bg;document.getElementById('sc-bubble').innerText=sc.hint;
+var scCur='ferme', scFound={}, scA=new Audio(), scDone={}, scTimer=null, scAuto=true;
+try{scAuto=localStorage.getItem('sc-auto')!=='0';}catch(e){}
+function scOrder(){var o=[];SC_CATS.forEach(function(c){c.scenes.forEach(function(k){if(SC_DATA[k])o.push(k);});});var i=o.indexOf('ferme');return i>0?o.slice(i).concat(o.slice(0,i)):o;}
+function scNextKey(){var o=scOrder(),i=o.indexOf(scCur);return o[(i+1)%o.length];}
+function scCancelAuto(){if(scTimer){clearTimeout(scTimer);scTimer=null;}var w=document.getElementById('sc-win');if(w){w.classList.add('hidden');w.classList.remove('flex');}}
+function scPaintAuto(){var b=document.getElementById('sc-auto-btn');if(b){b.innerText=scAuto?'⏩ Automatique : oui':'⏸ Automatique : non';b.setAttribute('aria-pressed',scAuto?'true':'false');}}
+function scToggleAuto(){scAuto=!scAuto;try{localStorage.setItem('sc-auto',scAuto?'1':'0');}catch(e){}scPaintAuto();if(!scAuto)scCancelAuto();}
+function scStay(){scCancelAuto();}
+function scGoNext(){var n=scNextKey();scCancelAuto();scShow(n,true);}
+function scComplete(){scDone[scCur]=1;scCount();triggerConfetti();
+ var nk=scNextKey(),nx=SC_DATA[nk];
+ var w=document.getElementById('sc-win'),t=document.getElementById('sc-win-next');
+ if(t)t.innerText=scAuto?('Lapin applaudit ! 👏 Prochaine scène : '+nx.icon+' '+nx.label+'…'):('Lapin applaudit ! 👏 Prochaine scène : '+nx.icon+' '+nx.label);
+ if(w){w.classList.remove('hidden');w.classList.add('flex');}
+ speakQuebec('Bravo ! Tu as tout découvert !');
+ if(scAuto){scTimer=setTimeout(function(){scGoNext();},3800);}}
+function scCount(){var sc=SC_DATA[scCur],n=0;for(var k in scFound[scCur])n++;document.getElementById('sc-count').innerText='⭐ Découverts : '+n+' / '+sc.items.length;
+ var o=scOrder(),pos=o.indexOf(scCur)+1,d=0;for(var j in scDone)d++;
+ var p=document.getElementById('sc-progress');if(p)p.innerText='🖼️ Scène '+pos+' / '+o.length+' · ✅ '+d+' terminée'+(d>1?'s':'');
+ var bar=document.getElementById('sc-bar');if(bar)bar.style.width=Math.round(d/o.length*100)+'%';}
+function scShow(name,scroll){scCancelAuto();scCur=name;var sc=SC_DATA[name];document.getElementById('sc-bg').src=sc.bg;document.getElementById('sc-bubble').innerText=sc.hint;
  if(!scFound[name])scFound[name]={};
  document.querySelectorAll('#sc-list [data-scene]').forEach(function(c){c.classList.toggle('on',c.dataset.scene===name);});
  if(scroll){var st=document.getElementById('sc-stage');if(st)st.scrollIntoView({behavior:'smooth',block:'start'});}
  var box=document.getElementById('sc-spots');box.innerHTML='';
  sc.items.forEach(function(it,i){var b=document.createElement('button');b.className='sc-spot'+(scFound[name][i]?' found':'');b.style.left=it.x+'%';b.style.top=it.y+'%';b.innerText=it.e;b.setAttribute('aria-label',it.t);b.onclick=function(){scTap(i,b);};box.appendChild(b);});
  scCount();}
-function scTap(i,btn){var it=SC_DATA[scCur].items[i];scA.src=it.a;scA.play();var bub=document.getElementById('sc-bubble');
- if(!scFound[scCur][i]){scFound[scCur][i]=1;btn.classList.add('found');btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');}
+function scTap(i,btn){var it=SC_DATA[scCur].items[i];var wasNew=!scFound[scCur][i];scA.src=it.a;scA.play();var bub=document.getElementById('sc-bubble');
+ if(wasNew){scFound[scCur][i]=1;btn.classList.add('found');btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');}
  var n=0;for(var k in scFound[scCur])n++;
- if(n>=SC_DATA[scCur].items.length){bub.innerText='🎉 Bravo ! Tu as tout découvert !';}
+ if(n>=SC_DATA[scCur].items.length){bub.innerText='🎉 Bravo ! Tu as tout découvert !';
+  if(wasNew&&!scTimer){var done=false;var go=function(){if(done)return;done=true;scComplete();};
+   scA.onended=function(){setTimeout(go,700);};
+   scTimer=setTimeout(go,4500);}}
  else{bub.innerText=it.e+' '+it.t;}
  scCount();}
-function scReset(){scFound[scCur]={};scShow(scCur);}
+function scReset(){scFound[scCur]={};delete scDone[scCur];scShow(scCur);}
 var SC_CATS=[
  {id:'maison',t:'🏠 À la maison',scenes:['cuisine','chambre','bain','jouets','classe']},
  {id:'animaux',t:'🐾 Animaux et nature',scenes:['ferme','compagnons','zoo','insectes','foret','jardin']},
@@ -2973,6 +3016,7 @@ function scBuildChooser(){var box=document.getElementById('sc-list');box.innerHT
    b.onclick=function(){scShow(k,true);};grid.appendChild(b);});
   sec.appendChild(grid);box.appendChild(sec);});}
 scBuildChooser();
+scPaintAuto();
 scShow('ferme');
 
 /* ===== HISTOIRE PERSONNALISÉE ===== */
