@@ -671,6 +671,7 @@ function onFound(el){
     $("ovSub").textContent = "Tu as maintenant " + stars + (stars > 1 ? " étoiles" : " étoile") + " ⭐";
     $("btnNext").textContent = "Cherche encore !";
     $("overlay").hidden = false;
+    if(window.LGMVoyage)setTimeout(function(){$("overlay").hidden=true;LGMVoyage.celebrate(round,{next:function(n){renderScene(genScene(n))},replay:function(n){renderScene(genScene(n))}})},900);
   } else if (role === "host"){
     if (!roundActive) return;
     endOnlineRound("host");
@@ -748,7 +749,7 @@ $("btnSolo").addEventListener("click", function(){
   stars = 0; round = 1;
   lastThemeKey = null; lastTargetName = null;
   showScreen("screen-game");
-  renderScene(genScene(1));
+  renderScene(genScene(window.LGMVoyage?LGMVoyage.state().current:1));
 });
 
 $("btnQuit").addEventListener("click", function(){
@@ -974,5 +975,5 @@ if(vis()){d=Date.now();}
 setInterval(tick,5000);
 })();
 </script>
-</body>
+<script src="voyage-jeux.js?v=20270101"></script><script>LGMVoyage.init({id:"cherche-adam",title:"Cherche Adam !",total:20,onSelect:function(n){mode="solo";showScreen("screen-game");renderScene(genScene(n))}});</script></body>
 </html>

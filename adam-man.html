@@ -633,6 +633,7 @@
           floater(sx + 10, sy + 46, f + ' Merci, Adam !', 17, '#1d5cb3');
         }
       }
+      if(G.mode === 'solo' && window.LGMVoyage && !G.voyageDone && G.score >= 8 + LGMVoyage.state().current*2){G.voyageDone=true;var vl=LGMVoyage.state().current;setTimeout(function(){LGMVoyage.celebrate(vl,{next:function(n){setLevel(Math.ceil(n/4));startSolo()},replay:function(n){setLevel(Math.ceil(n/4));startSolo()}})},600)}
       if(G.mode === 'solo'){
         if(G.score >= G.lastEncourage + 10){
           G.lastEncourage += 10;
@@ -1152,5 +1153,5 @@ if(vis()){d=Date.now();}
 setInterval(tick,5000);
 })();
 </script>
-</body>
+<script src="voyage-jeux.js?v=20270101"></script><script>LGMVoyage.init({id:"adam-man",title:"Adam-Man",total:12,onSelect:function(n){setLevel(Math.ceil(n/4));startSolo()}});</script></body>
 </html>

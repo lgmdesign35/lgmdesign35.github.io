@@ -724,6 +724,7 @@
 
     /* ================= Fin de partie ================= */
     function endGame(winner, draw){
+      if(winner===1&&G.mode==="solo"&&window.LGMVoyage){var vl=LGMVoyage.state().current;setTimeout(function(){LGMVoyage.celebrate(vl,{next:function(n){newGame("solo",n>5?"difficile":"facile")},replay:function(n){newGame("solo",n>5?"difficile":"facile")}})},1000)}
       var humanWon = (G.mode === "duo") || (G.mode === "online" ? winner === G.myPlayer : winner === 1);
       if (draw){
         sndDraw();
@@ -943,5 +944,5 @@ if(vis()){d=Date.now();}
 setInterval(tick,5000);
 })();
 </script>
-</body>
+<script src="voyage-jeux.js?v=20270101"></script><script>LGMVoyage.init({id:"jeu-de-dames",title:"Jeu de dames",total:10,onSelect:function(n){scores={p1:0,p2:0};newGame("solo",n>5?"difficile":"facile")}});</script></body>
 </html>

@@ -733,6 +733,7 @@
     /* ================= Fin de partie ================= */
     function endGame(iWon){
       G.over = true; G.phase = "over";
+      if(iWon&&G.mode==="solo"&&window.LGMVoyage){var vl=LGMVoyage.state().current;setTimeout(function(){LGMVoyage.celebrate(vl,{next:function(n){selectedLevel=Math.ceil(n/3);startPlacement("solo",null,selectedLevel)},replay:function(n){selectedLevel=Math.ceil(n/3);startPlacement("solo",null,selectedLevel)}})},1000)}
       if (iWon){ scores.me++; sndWin(); confetti(); }
       else { scores.foe++; sndLose(); }
       updateScore();
@@ -933,5 +934,5 @@ if(vis()){d=Date.now();}
 setInterval(tick,5000);
 })();
 </script>
-</body>
+<script src="voyage-jeux.js?v=20270101"></script><script>LGMVoyage.init({id:"bataille-navale",title:"Bataille navale",total:9,onSelect:function(n){selectedLevel=Math.ceil(n/3);startPlacement("solo",null,selectedLevel)}});</script></body>
 </html>
